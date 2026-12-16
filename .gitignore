@@ -19,3 +19,7 @@ npm-debug.log*
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+
+# Copilot Superpowers — installed skills (local only, not tracked by git)
+.agent/skills/
+.agent/skills-catalog.md

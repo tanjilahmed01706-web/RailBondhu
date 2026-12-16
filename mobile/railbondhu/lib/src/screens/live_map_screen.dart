@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -8,10 +8,7 @@ import 'package:latlong2/latlong.dart';
 import '../design/components.dart';
 import '../design/theme.dart';
 import '../design/tokens.dart';
-import '../data/models.dart';
 import '../../l10n/app_localizations.dart';
-import '../navigation/app_router.dart';
-import '../navigation/nav_provider.dart';
 
 /// Screen 8 — Live Train Tracking Map.
 ///
@@ -33,13 +30,13 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
   Timer? _tickTimer;
 
   // Demo train position data.
-  TrainStatus _status = TrainStatus.onTime;
-  String _nextStation = 'Cumilla';
-  String _eta = '10:42 AM';
-  double _speed = 68.0;
-  double _freshness = 0.95; // 0..1, 1 = fresh, 0 = stale
-  String _confidence = 'estimated';
-  String _source = 'demo';
+  final TrainStatus _status = TrainStatus.onTime;
+  final String _nextStation = 'Cumilla';
+  final String _eta = '10:42 AM';
+  final double _speed = 68.0;
+  final double _freshness = 0.95; // 0..1, 1 = fresh, 0 = stale
+  final String _confidence = 'estimated';
+  final String _source = 'demo';
   DateTime _lastUpdate = DateTime.now();
 
   @override
@@ -77,11 +74,6 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
     return route[index];
   }
 
-  String _getFreshnessLabel() {
-    final l10n = AppLocalizations.of(context)!;
-    return l10n.staleBn;
-  }
-
   Color _getFreshnessColor() {
     final colors = RBColors.of(context);
     if (_freshness > 0.8) return colors.success;
@@ -117,7 +109,7 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     final trainPos = _pointAt(_route, _progress);
 
@@ -156,7 +148,12 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
               // Station markers.
               MarkerLayer(
                 markers: [
-                  for (final station in ['dhaka', 'joydebpur', 'tangail', 'chittagong'])
+                  for (final _ in [
+                    'dhaka',
+                    'joydebpur',
+                    'tangail',
+                    'chittagong',
+                  ])
                     Marker(
                       point: LatLng(23.73518, 90.42605),
                       width: 22,
@@ -185,7 +182,12 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
             right: 0,
             child: Card(
               elevation: 0,
-              margin: const EdgeInsets.fromLTRB(RBSpace.m, RBSpace.m, RBSpace.m, 0),
+              margin: const EdgeInsets.fromLTRB(
+                RBSpace.m,
+                RBSpace.m,
+                RBSpace.m,
+                0,
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(RBSpace.m),
                 child: Row(
@@ -207,9 +209,8 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
                           ),
                           Text(
                             '#726 · Intercity · Dhaka → Chattogram',
-                            style: RBTypography.caption(context).copyWith(
-                              color: colors.onSurfaceMuted,
-                            ),
+                            style: RBTypography.caption(context)
+                                .copyWith(color: colors.onSurfaceMuted),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -275,18 +276,16 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
                         Expanded(
                           child: Text(
                             _confidenceLabel,
-                            style: RBTypography.caption(context).copyWith(
-                              color: colors.onSurfaceMuted,
-                            ),
+                            style: RBTypography.caption(context)
+                                .copyWith(color: colors.onSurfaceMuted),
                           ),
                         ),
                         const SizedBox(width: RBSpace.s),
                         Text(
                           _source == 'demo' ? l10n.demoDataBn : l10n.liveBn,
-                          style: RBTypography.caption(context).copyWith(
-                            color: colors.onSurfaceDim,
-                            fontSize: 11,
-                          ),
+                          style: RBTypography.caption(
+                            context,
+                          ).copyWith(color: colors.onSurfaceDim, fontSize: 11),
                         ),
                       ],
                     ),
@@ -371,10 +370,8 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
                     // Last update timestamp.
                     Text(
                       '${l10n.lastUpdatedBn}: ${_formatTimeDiff()}',
-                      style: RBTypography.caption(context).copyWith(
-                        color: colors.onSurfaceDim,
-                        fontSize: 11,
-                      ),
+                      style: RBTypography.caption(context)
+                          .copyWith(color: colors.onSurfaceDim, fontSize: 11),
                     ),
                   ],
                 ),
@@ -385,19 +382,10 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
       ),
     );
   }
-
-  @override
-  void _initState() {
-    super.initState();
-  }
 }
 
 class _MapButton extends StatelessWidget {
-  const _MapButton({
-    required this.icon,
-    this.color,
-    required this.onTap,
-  });
+  const _MapButton({required this.icon, this.color, required this.onTap});
 
   final IconData icon;
   final Color? color;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../design/components.dart';
@@ -7,7 +7,6 @@ import '../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../data/models.dart';
 import '../data/repositories.dart';
-import '../navigation/app_router.dart';
 import '../navigation/screen_constants.dart';
 import '../navigation/nav_provider.dart';
 import '../data/failures.dart';
@@ -23,7 +22,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final trainRepo = ref.watch(trainRepositoryProvider);
 
     return Scaffold(

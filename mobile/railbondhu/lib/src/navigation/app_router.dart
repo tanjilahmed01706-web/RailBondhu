@@ -10,14 +10,12 @@
 // tab, scroll position, pushed detail) is preserved by
 // StatefulShellRoute.indexedStack.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'nav_provider.dart';
 import 'screen_constants.dart';
-import '../design/theme.dart';
-import '../design/components.dart';
 
 // Import actual screen implementations.
 import '../screens/splash_screen.dart';
@@ -30,6 +28,12 @@ import '../screens/live_map_screen.dart';
 import '../screens/saved_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/admin_screen.dart';
+import '../screens/login_screen.dart';
+import '../screens/register_screen.dart';
+import '../screens/forgot_password_screen.dart';
+import '../screens/verify_email_screen.dart';
+import '../screens/logged_out_screen.dart';
+import '../tracking/tracking_session.dart';
 
 /// Builds the single [GoRouter]. Guards watch live Riverpod state through
 /// [ref], and the redirect is re-run whenever the auth/onboarding provider
@@ -39,7 +43,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(refresh.dispose);
 
   // Re-run the redirect guard whenever auth/onboarding state changes.
-  ref.listen(authNotifierProvider, (_, __) => refresh.value++);
+  ref.listen(authNotifierProvider, (_, _) => refresh.value++);
 
   return GoRouter(
     initialLocation: AppRoutes.splash,
@@ -141,9 +145,10 @@ final List<RouteBase> _routes = [
   ),
   GoRoute(
     path: AppRoutes.trackingSession(':id'),
-    builder: (context, state) => const Scaffold(
-      body: Center(child: Text('Tracking Session Screen - TODO')),
-    ),
+    builder: (context, state) {
+      final trainId = state.pathParameters['id']!;
+      return TrackingSessionScreen(trainId: trainId);
+    },
   ),
 
   // ── Profile flows ───────────────────────────────────────────────────
@@ -251,42 +256,7 @@ class _AppShellState extends State<AppShell> {
   }
 }
 
-// ── Auth flow placeholder screens ───────────────────────────────────────
-// These screens exist for the router but are not yet implemented.
-// They render a simple branded placeholder until full implementation.
-
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const _AuthScreen(title: 'Login');
-}
-
-class RegisterScreen extends StatelessWidget {
-  const RegisterScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const _AuthScreen(title: 'Register');
-}
-
-class ForgotPasswordScreen extends StatelessWidget {
-  const ForgotPasswordScreen({super.key});
-  @override
-  Widget build(BuildContext context) =>
-      const _AuthScreen(title: 'Forgot password');
-}
-
-class VerifyEmailScreen extends StatelessWidget {
-  const VerifyEmailScreen({super.key});
-  @override
-  Widget build(BuildContext context) =>
-      const _AuthScreen(title: 'Verify email');
-}
-
-class LoggedOutScreen extends StatelessWidget {
-  const LoggedOutScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const _AuthScreen(title: 'Logged out');
-}
-
+// ── Profile flows (placeholder screens) ─────────────────────────────────
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
   @override
@@ -309,11 +279,11 @@ class SecurityScreen extends StatelessWidget {
 // ── 404 screen ───────────────────────────────────────────────────────────
 
 class _NotFoundScreen extends StatelessWidget {
-  const _NotFoundScreen({super.key});
+  const _NotFoundScreen();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       body: const Center(child: Icon(Icons.error_outline)),
     );
   }
@@ -321,25 +291,8 @@ class _NotFoundScreen extends StatelessWidget {
 
 // ── Helper placeholder screens ───────────────────────────────────────────
 
-class _AuthScreen extends StatelessWidget {
-  const _AuthScreen({super.key, required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Text(title, style: Theme.of(context).textTheme.headlineMedium),
-        ),
-      ),
-    );
-  }
-}
-
 class _BrandScreen extends StatelessWidget {
-  const _BrandScreen({super.key, required this.title});
+  const _BrandScreen({required this.title});
 
   final String title;
 

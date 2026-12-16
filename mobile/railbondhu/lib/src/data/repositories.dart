@@ -18,6 +18,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'failures.dart';
 import 'models.dart';
 import 'supabase_client.dart';
+import '../navigation/nav_provider.dart';
 
 // ┌─────────────────────────────────────────────────────────────────────┐
 // │ Abstract repository interfaces                                      │
@@ -59,6 +60,131 @@ abstract class SavedJourneyRepository {
 
 abstract class GpsReportRepository {
   Future<Result<GpsReport, Failure>> submitReport(GpsReport report);
+}
+
+abstract class TrackingSessionRepository {
+  /// Create a new tracking session.
+  Future<Result<TrackingSession, Failure>> createSession(
+    TrackingSession session,
+  );
+
+  /// Stop an active tracking session.
+  Future<Result<void, Failure>> stopSession(String id);
+
+  /// Get a tracking session by ID.
+  Future<Result<TrackingSession, Failure>> getSession(String id);
+
+  /// Stream tracking session updates (realtime).
+  Stream<Result<TrackingSession, Failure>> streamSession(String id);
+}
+
+abstract class AuthRepository {
+  /// Current authenticated user, or null if not signed in.
+  User? get currentUser;
+
+  /// Stream of auth state changes.
+  Stream<User?> get authStateChanges;
+
+  /// Sign in with email and password.
+  Future<Result<User, Failure>> signInWithPassword({
+    required String email,
+    required String password,
+  });
+
+  /// Register a new account with email and password.
+  Future<Result<User, Failure>> signUpWithPassword({
+    required String email,
+    required String password,
+  });
+
+  /// Send a password reset email.
+  Future<Result<void, Failure>> resetPassword(String email);
+
+  /// Sign out.
+  Future<Result<void, Failure>> signOut();
+}
+
+class SupabaseAuthRepository implements AuthRepository {
+  SupabaseAuthRepository(this._supabase);
+
+  final SupabaseConnector _supabase;
+
+  @override
+  User? get currentUser => _supabase.client.auth.currentUser;
+
+  @override
+  Stream<User?> get authStateChanges =>
+      _supabase.client.auth.onAuthStateChange.map((_) => currentUser);
+
+  @override
+  Future<Result<User, Failure>> signInWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await _supabase.client.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
+      final user = response.user;
+      if (user == null) {
+        return const Err<User, Failure>(
+          AuthFailure(
+            code: 'auth_error',
+            message: 'Sign in failed — no user returned',
+          ),
+        );
+      }
+      return Ok<User, Failure>(user);
+    } on Exception catch (error, stack) {
+      return Err<User, Failure>(_mapFailure(error, stack));
+    }
+  }
+
+  @override
+  Future<Result<User, Failure>> signUpWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await _supabase.client.auth.signUp(
+        email: email,
+        password: password,
+      );
+      final user = response.user;
+      if (user == null) {
+        return const Err<User, Failure>(
+          AuthFailure(
+            code: 'auth_error',
+            message: 'Sign up failed — no user returned',
+          ),
+        );
+      }
+      return Ok<User, Failure>(user);
+    } on Exception catch (error, stack) {
+      return Err<User, Failure>(_mapFailure(error, stack));
+    }
+  }
+
+  @override
+  Future<Result<void, Failure>> resetPassword(String email) async {
+    try {
+      await _supabase.client.auth.resetPasswordForEmail(email);
+      return const Ok<void, Failure>(null);
+    } on Exception catch (error, stack) {
+      return Err<void, Failure>(_mapFailure(error, stack));
+    }
+  }
+
+  @override
+  Future<Result<void, Failure>> signOut() async {
+    try {
+      await _supabase.client.auth.signOut();
+      return const Ok<void, Failure>(null);
+    } on Exception catch (error, stack) {
+      return Err<void, Failure>(_mapFailure(error, stack));
+    }
+  }
 }
 
 // ┌─────────────────────────────────────────────────────────────────────┐
@@ -329,6 +455,95 @@ class SupabaseGpsReportRepository implements GpsReportRepository {
   }
 }
 
+class SupabaseTrackingSessionRepository implements TrackingSessionRepository {
+  SupabaseTrackingSessionRepository(this._supabase);
+
+  final SupabaseConnector _supabase;
+
+  @override
+  Future<Result<TrackingSession, Failure>> createSession(
+    TrackingSession session,
+  ) async {
+    try {
+      final row = await _supabase.client
+          .from(Database.trackingSessions)
+          .insert(_trackingSessionToMap(session))
+          .select()
+          .single();
+      return Ok<TrackingSession, Failure>(_trackingSessionFromMap(row));
+    } on Exception catch (error, stack) {
+      return Err<TrackingSession, Failure>(_mapFailure(error, stack));
+    }
+  }
+
+  @override
+  Future<Result<void, Failure>> stopSession(String id) async {
+    try {
+      await _supabase.client
+          .from(Database.trackingSessions)
+          .update({
+            'status': 'stopped',
+            'stopped_at': DateTime.now().toIso8601String(),
+          })
+          .eq(Database.id, id);
+      return const Ok<void, Failure>(null);
+    } on Exception catch (error, stack) {
+      return Err<void, Failure>(_mapFailure(error, stack));
+    }
+  }
+
+  @override
+  Future<Result<TrackingSession, Failure>> getSession(String id) async {
+    try {
+      final row = await _supabase.client
+          .from(Database.trackingSessions)
+          .select()
+          .eq(Database.id, id)
+          .single();
+      return Ok<TrackingSession, Failure>(_trackingSessionFromMap(row));
+    } on Exception catch (error, stack) {
+      return Err<TrackingSession, Failure>(_mapFailure(error, stack));
+    }
+  }
+
+  @override
+  Stream<Result<TrackingSession, Failure>> streamSession(String id) {
+    final controller = StreamController<Result<TrackingSession, Failure>>();
+
+    Future<void> refresh() async {
+      final result = await getSession(id);
+      if (!controller.isClosed) controller.add(result);
+    }
+
+    final channel = _supabase.client.channel('tracking_session_$id');
+    channel.onPostgresChanges(
+      event: PostgresChangeEvent.update,
+      schema: 'public',
+      table: Database.trackingSessions,
+      callback: (_) => unawaited(refresh()),
+    );
+    channel.subscribe((status, error) {
+      if (status != RealtimeSubscribeStatus.subscribed) {
+        if (!controller.isClosed) {
+          controller.add(
+            Err<TrackingSession, Failure>(
+              ServerFailure(cause: error, stackTrace: StackTrace.current),
+            ),
+          );
+        }
+      } else {
+        unawaited(refresh());
+      }
+    });
+
+    controller.onCancel = () {
+      _supabase.client.removeChannel(channel);
+    };
+
+    return controller.stream;
+  }
+}
+
 // ┌─────────────────────────────────────────────────────────────────────┐
 // │ Row → domain model mapping                                          │
 // └─────────────────────────────────────────────────────────────────────┘
@@ -445,6 +660,35 @@ Map<String, dynamic> _gpsReportToMap(GpsReport report) => <String, dynamic>{
     'progress_estimate': report.progressEstimate,
 };
 
+Map<String, dynamic> _trackingSessionToMap(TrackingSession session) =>
+    <String, dynamic>{
+      if (session.userId != null) 'user_id': session.userId,
+      if (session.trainId != null) 'train_id': session.trainId,
+      if (session.routeKey != null) 'route_key': session.routeKey,
+      'status': session.status,
+      'started_at': session.startedAt.toIso8601String(),
+      if (session.stoppedAt != null)
+        'stopped_at': session.stoppedAt!.toIso8601String(),
+      if (session.expiresAt != null)
+        'expires_at': session.expiresAt!.toIso8601String(),
+      'consent_version': session.consentVersion,
+    };
+
+TrackingSession _trackingSessionFromMap(Map<String, dynamic> row) =>
+    TrackingSession(
+      id: row['id'] as String,
+      userId: row['user_id'] as String?,
+      trainId: row['train_id'] as String?,
+      routeKey: row['route_key'] as String?,
+      status: row['status'] as String? ?? 'active',
+      startedAt: _toDateTime(row['started_at']) ?? DateTime.now(),
+      stoppedAt: _toDateTime(row['stopped_at']),
+      expiresAt: _toDateTime(row['expires_at']),
+      consentVersion: row['consent_version'] as String? ?? '1.0',
+      createdAt: _toDateTime(row['created_at']),
+      updatedAt: _toDateTime(row['updated_at']),
+    );
+
 /// Parses a Supabase timestamp that may arrive as a `DateTime` or an ISO
 /// `String`, returning `null` when absent.
 DateTime? _toDateTime(dynamic value) {
@@ -535,4 +779,29 @@ final savedJourneyRepositoryProvider = Provider<SavedJourneyRepository>((ref) {
 
 final gpsReportRepositoryProvider = Provider<GpsReportRepository>((ref) {
   return SupabaseGpsReportRepository(ref.watch(supabaseClientProvider));
+});
+
+final trackingSessionRepositoryProvider = Provider<TrackingSessionRepository>((
+  ref,
+) {
+  return SupabaseTrackingSessionRepository(ref.watch(supabaseClientProvider));
+});
+
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  return SupabaseAuthRepository(ref.watch(supabaseClientProvider));
+});
+
+/// Subscribes to Supabase auth state changes and pushes them into
+/// [AuthNotifier] so the router guard and UI stay in sync.
+final authStateSubscriptionProvider = Provider((ref) {
+  final repo = ref.watch(authRepositoryProvider);
+  final notifier = ref.read(authNotifierProvider.notifier);
+  final sub = repo.authStateChanges.listen((user) {
+    if (user == null) {
+      notifier.setSignedOut();
+    } else {
+      notifier.setSignedIn(onboarded: true);
+    }
+  });
+  ref.onDispose(sub.cancel);
 });

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../design/components.dart';
@@ -8,8 +8,6 @@ import '../data/failures.dart';
 import '../data/models.dart';
 import '../data/repositories.dart';
 import '../../l10n/app_localizations.dart';
-import '../navigation/app_router.dart';
-import '../navigation/nav_provider.dart';
 import '../tracking/tracking_session.dart';
 
 /// Screen 5 — Train Details.
@@ -29,7 +27,6 @@ class TrainDetailsScreen extends ConsumerStatefulWidget {
 class _TrainDetailsScreenState extends ConsumerState<TrainDetailsScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
-  String _selectedTrainId = '';
   Train? _train;
   List<TrainStop> _stops = [];
 
@@ -53,7 +50,6 @@ class _TrainDetailsScreenState extends ConsumerState<TrainDetailsScreen>
       case Ok(value: final train):
         setState(() {
           _train = train;
-          _selectedTrainId = train.id;
         });
         _loadStops(train.id);
       case Err():
@@ -77,7 +73,7 @@ class _TrainDetailsScreenState extends ConsumerState<TrainDetailsScreen>
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     final train = _train;
 
@@ -164,7 +160,7 @@ class _ScheduleTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     if (train == null) {
       return RBLoadingState(message: l10n.loadingBn);
@@ -465,7 +461,7 @@ class _AboutTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(RBSpace.m),
@@ -481,11 +477,11 @@ class _AboutTab extends ConsumerWidget {
                 children: [
                   Text(l10n.aboutAppBn, style: RBTypography.heading3(context)),
                   const SizedBox(height: RBSpace.m),
-                  _InfoRow(context, l10n.trainNoBn, train?.trainNo ?? ''),
-                  _InfoRow(context, l10n.categoryBn, train?.category ?? ''),
-                  _InfoRow(context, l10n.routeBn, 'Dhaka → Chattogram'),
-                  _InfoRow(context, 'Duration', train?.duration ?? ''),
-                  _InfoRow(context, 'Operator', 'Bangladesh Railway'),
+                  _infoRow(context, l10n.trainNoBn, train?.trainNo ?? ''),
+                  _infoRow(context, l10n.categoryBn, train?.category ?? ''),
+                  _infoRow(context, l10n.routeBn, 'Dhaka → Chattogram'),
+                  _infoRow(context, 'Duration', train?.duration ?? ''),
+                  _infoRow(context, 'Operator', 'Bangladesh Railway'),
                 ],
               ),
             ),
@@ -522,7 +518,7 @@ class _AboutTab extends ConsumerWidget {
     );
   }
 
-  Widget _InfoRow(BuildContext context, String label, String value) {
+  Widget _infoRow(BuildContext context, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: RBSpace.xs),
       child: Row(

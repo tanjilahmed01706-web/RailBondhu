@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../design/components.dart';
 import '../design/theme.dart';
 import '../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
-import '../navigation/app_router.dart';
 import '../navigation/screen_constants.dart';
 import '../navigation/nav_provider.dart';
 import '../tracking/location_permission.dart';
@@ -22,7 +21,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -45,7 +44,7 @@ class SettingsScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Profile/account section.
-                    _SectionTitle(context, l10n.accountInformationBn),
+                    _sectionTitle(context, l10n.accountInformationBn),
                     const SizedBox(height: RBSpace.m),
                     Card(
                       elevation: 0,
@@ -98,7 +97,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: RBSpace.l),
                     // Appearance section.
-                    _SectionTitle(context, l10n.appearanceBn),
+                    _sectionTitle(context, l10n.appearanceBn),
                     const SizedBox(height: RBSpace.m),
                     _SettingsCard(
                       title: l10n.languageBn,
@@ -131,7 +130,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: RBSpace.l),
                     // Notifications section.
-                    _SectionTitle(context, l10n.notificationsBn),
+                    _sectionTitle(context, l10n.notificationsBn),
                     const SizedBox(height: RBSpace.m),
                     _SettingsCard(
                       title: l10n.notificationsBn,
@@ -140,18 +139,18 @@ class SettingsScreen extends ConsumerWidget {
                         onChanged: (v) {
                           // Toggle notifications.
                         },
-                        activeColor: colors.accent,
+                        activeThumbColor: colors.accent,
                       ),
                       onTap: null,
                     ),
                     const SizedBox(height: RBSpace.l),
                     // Location permission — shows active state with stop control.
-                    _SectionTitle(context, l10n.locationPermissionBn),
+                    _sectionTitle(context, l10n.locationPermissionBn),
                     const SizedBox(height: RBSpace.m),
                     _LocationPermissionCard(),
                     const SizedBox(height: RBSpace.l),
                     // Privacy and Security section.
-                    _SectionTitle(context, l10n.privacyBn),
+                    _sectionTitle(context, l10n.privacyBn),
                     const SizedBox(height: RBSpace.m),
                     _SettingsCard(
                       title: l10n.privacyBn,
@@ -172,7 +171,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: RBSpace.l),
                     // Help & Support section.
-                    _SectionTitle(context, l10n.helpBn),
+                    _sectionTitle(context, l10n.helpBn),
                     const SizedBox(height: RBSpace.m),
                     _SettingsCard(
                       title: l10n.helpBn,
@@ -248,7 +247,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   void _showLogoutDialog(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -303,7 +302,7 @@ void _onNavTap(int index) {
   // Settings tab is already active; no navigation needed.
 }
 
-Widget _SectionTitle(BuildContext context, String text) {
+Widget _sectionTitle(BuildContext context, String text) {
   return Text(
     text,
     style: Theme.of(context).textTheme.labelSmall?.copyWith(
@@ -348,7 +347,7 @@ class _LocationPermissionCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final session = ref.watch(trackingSessionNotifierProvider);
     final permission = ref.watch(locationPermissionNotifierProvider);
 

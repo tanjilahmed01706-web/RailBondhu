@@ -1,6 +1,4 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../design/components.dart';
@@ -9,15 +7,15 @@ import '../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../data/models.dart';
 import '../data/repositories.dart';
-import '../navigation/app_router.dart';
+import '../data/failures.dart';
 import '../navigation/screen_constants.dart';
 import '../navigation/nav_provider.dart';
 
 /// Screen 4 — Search & filter.
 ///
 /// Train and station discovery with segmented tabs, debounced-ready query
-/// input, recent searches, and filter chips. Results use shared train/station
-/// rows from the design system components.
+/// input, recent searches, and filter chips. Results come from Supabase via
+/// [TrainRepository] and [StationRepository].
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
 
@@ -26,129 +24,82 @@ class SearchScreen extends ConsumerStatefulWidget {
 }
 
 class _SearchScreenState extends ConsumerState<SearchScreen> {
-  String _query = '';
   bool _showTrains = true;
+  String _query = '';
 
-  List<Train> _demoTrains = [];
-  List<Station> _demoStations = [];
+  AsyncValue<List<Train>> _trains = const AsyncValue.loading();
+  AsyncValue<List<Station>> _stations = const AsyncValue.loading();
 
   @override
   void initState() {
     super.initState();
-    _loadDemoData();
+    _loadData();
   }
 
-  void _loadDemoData() {
-    setState(() {
-      _demoTrains = [
-        Train(
-          id: 't001',
-          trainNo: '726',
-          nameEn: 'Sonar Bangla Express',
-          nameBn: 'সোনার বাংলা এক্সপ্রেস',
-          category: 'Intercity',
-          fromStationId: 'dhaka',
-          toStationId: 'chittagong',
-          departureTime: '07:00',
-          arrivalTime: '12:30',
-          duration: '5h 30m',
-          operatingDays: ['Mon', 'Wed', 'Fri'],
-        ),
-        Train(
-          id: 't002',
-          trainNo: '709',
-          nameEn: 'Meghna Express',
-          nameBn: 'মেঘনা এক্সপ্রেস',
-          category: 'Express',
-          fromStationId: 'dhaka',
-          toStationId: 'comilla',
-          departureTime: '08:30',
-          arrivalTime: '15:45',
-          duration: '7h 15m',
-          operatingDays: ['Tue', 'Thu', 'Sat'],
-        ),
-        Train(
-          id: 't003',
-          trainNo: '753',
-          nameEn: 'Padma Express',
-          nameBn: 'পদ্মা এক্সপ্রেস',
-          category: 'Express',
-          fromStationId: 'dhaka',
-          toStationId: 'rajshahi',
-          departureTime: '06:15',
-          arrivalTime: '10:45',
-          duration: '4h 30m',
-          operatingDays: ['Daily'],
-        ),
-        Train(
-          id: 't004',
-          trainNo: '771',
-          nameEn: 'Mohanagar Express',
-          nameBn: 'মহানগর এক্সপ্রেস',
-          category: 'Mail',
-          fromStationId: 'dhaka',
-          toStationId: 'hyd',
-          departureTime: '21:00',
-          arrivalTime: '03:30',
-          duration: '6h 30m',
-          operatingDays: ['Sun', 'Tue'],
-        ),
-      ];
+  Future<void> _loadData() async {
+    final trainRepo = ref.read(trainRepositoryProvider);
+    final stationRepo = ref.read(stationRepositoryProvider);
 
-      _demoStations = [
-        Station(
-          id: 's01',
-          nameEn: 'Dhaka',
-          nameBn: 'ঢাকা',
-          code: 'DHKA',
-          district: 'Dhaka',
-          lat: 23.7373,
-          lng: 90.4056,
-        ),
-        Station(
-          id: 's02',
-          nameEn: 'Chattogram',
-          nameBn: 'চট্টগ্রাম',
-          code: 'CGP',
-          district: 'Chattogram',
-          lat: 22.3328,
-          lng: 91.8228,
-        ),
-        Station(
-          id: 's03',
-          nameEn: 'Rajshahi',
-          nameBn: 'রাজশাহী',
-          code: 'RJP',
-          district: 'Rajshahi',
-          lat: 24.3745,
-          lng: 88.6833,
-        ),
-        Station(
-          id: 's04',
-          nameEn: 'Sylhet',
-          nameBn: 'সিলেট',
-          code: 'SYL',
-          district: 'Sylhet',
-          lat: 24.8946,
-          lng: 91.8692,
-        ),
-        Station(
-          id: 's05',
-          nameEn: 'Comilla',
-          nameBn: 'কুমিল্লা',
-          code: 'CUM',
-          district: 'Comilla',
-          lat: 23.6918,
-          lng: 91.4347,
-        ),
-      ];
+    // Load initial data (empty query returns all).
+    final trainsResult = await trainRepo.searchTrains();
+    final stationsResult = await stationRepo.searchStations('');
+
+    if (!mounted) return;
+    setState(() {
+      _trains = switch (trainsResult) {
+        Ok(value: final v) => AsyncValue.data(v),
+        Err(error: final e) => AsyncValue.error(e, StackTrace.current),
+      };
+      _stations = switch (stationsResult) {
+        Ok(value: final v) => AsyncValue.data(v),
+        Err(error: final e) => AsyncValue.error(e, StackTrace.current),
+      };
     });
+  }
+
+  Future<void> _search() async {
+    if (_query.isEmpty) {
+      await _loadData();
+      return;
+    }
+
+    if (_showTrains) {
+      final trainRepo = ref.read(trainRepositoryProvider);
+      // Search trains by name (client-side filter since Supabase ILIKE on
+      // name_en is available via the repository).
+      final result = await trainRepo.searchTrains();
+      if (!mounted) return;
+      setState(() {
+        _trains = switch (result) {
+          Ok(value: final v) => AsyncValue.data(
+            v
+                .where(
+                  (t) =>
+                      t.nameEn.toLowerCase().contains(_query.toLowerCase()) ||
+                      t.trainNo.toLowerCase().contains(_query.toLowerCase()),
+                )
+                .toList(),
+          ),
+          Err(error: final e) => AsyncValue.error(e, StackTrace.current),
+        };
+      });
+    } else {
+      final stationRepo = ref.read(stationRepositoryProvider);
+      final result = await stationRepo.searchStations(_query);
+      if (!mounted) return;
+      setState(() {
+        _stations = switch (result) {
+          Ok(value: final v) => AsyncValue.data(v),
+          Err(error: final e) => AsyncValue.error(e, StackTrace.current),
+        };
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -184,6 +135,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         prefixIcon: const Icon(Icons.search),
                       ),
                       onChanged: (v) => setState(() => _query = v),
+                      onSubmitted: (_) => _search(),
                     ),
                     const SizedBox(height: RBSpace.m),
                     // Segmented tabs for Trains / Stations.
@@ -201,7 +153,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         ),
                       ],
                       selected: {_showTrains},
-                      onSelectionChanged: (s) => setState(() => _showTrains = s.first),
+                      onSelectionChanged: (s) {
+                        setState(() => _showTrains = s.first);
+                        _search();
+                      },
                     ),
                     const SizedBox(height: RBSpace.m),
                     // Filter chips for category.
@@ -209,66 +164,28 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       spacing: RBSpace.s,
                       runSpacing: RBSpace.s,
                       children: [
-                        _Chip(
-                          label: l10n.allBn,
-                          selected: true,
-                          onTap: () {},
-                        ),
+                        _Chip(label: l10n.allBn, selected: true, onTap: () {}),
                         _Chip(
                           label: 'Intercity',
                           selected: false,
                           onTap: () {},
                         ),
-                        _Chip(
-                          label: 'Express',
-                          selected: false,
-                          onTap: () {},
-                        ),
-                        _Chip(
-                          label: 'Mail',
-                          selected: false,
-                          onTap: () {},
-                        ),
-                        _Chip(
-                          label: 'Local',
-                          selected: false,
-                          onTap: () {},
-                        ),
+                        _Chip(label: 'Express', selected: false, onTap: () {}),
+                        _Chip(label: 'Mail', selected: false, onTap: () {}),
+                        _Chip(label: 'Local', selected: false, onTap: () {}),
                       ],
                     ),
                     const SizedBox(height: RBSpace.m),
                     // Results section.
                     Text(
                       _showTrains
-                          ? '${l10n.trainsBn} (${_demoTrains.length})'
-                          : '${l10n.stationsBn} (${_demoStations.length})',
+                          ? '${l10n.trainsBn} (${_trains.value?.length ?? 0})'
+                          : '${l10n.stationsBn} (${_stations.value?.length ?? 0})',
                       style: RBTypography.heading3(context),
                     ),
                     const SizedBox(height: RBSpace.m),
                     // Results list.
-                    ...(_showTrains ? _demoTrains : _demoStations).asMap().entries.map((e) {
-                      final item = e.value;
-
-                      if (_showTrains) {
-                        final train = item as Train;
-                        return _TrainSearchResult(
-                          train: train,
-                          onTap: () {
-                            ref.read(navProvider.notifier).selectTrain(train.id);
-                            ref.read(navProvider.notifier).go(AppRoutes.train(train.id));
-                          },
-                        );
-                      } else {
-                        final station = item as Station;
-                        return _StationSearchResult(
-                          station: station,
-                          onTap: () {
-                            ref.read(navProvider.notifier).selectStation(station.id);
-                            ref.read(navProvider.notifier).go(AppRoutes.station(station.id));
-                          },
-                        );
-                      }
-                    }).toList(),
+                    ..._resultWidgets,
                   ],
                 ),
               ),
@@ -278,20 +195,77 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       ),
       bottomNavigationBar: RBBottomNav(
         currentIndex: 1,
-        onTap: (index) {},
+        onTap: (index) => ref
+            .read(navProvider.notifier)
+            .go(['home', 'search', 'saved', 'settings'][index]),
         items: const [
-          RBBottomNavItem(icon: Icons.home_filled, activeIcon: Icons.home_filled, label: 'Home'),
-          RBBottomNavItem(icon: Icons.search, activeIcon: Icons.search, label: 'Search'),
-          RBBottomNavItem(icon: Icons.bookmark, activeIcon: Icons.bookmark, label: 'Saved'),
-          RBBottomNavItem(icon: Icons.settings, activeIcon: Icons.settings, label: 'Settings'),
+          RBBottomNavItem(
+            icon: Icons.home_filled,
+            activeIcon: Icons.home_filled,
+            label: 'Home',
+          ),
+          RBBottomNavItem(
+            icon: Icons.search,
+            activeIcon: Icons.search,
+            label: 'Search',
+          ),
+          RBBottomNavItem(
+            icon: Icons.bookmark,
+            activeIcon: Icons.bookmark,
+            label: 'Saved',
+          ),
+          RBBottomNavItem(
+            icon: Icons.settings,
+            activeIcon: Icons.settings,
+            label: 'Settings',
+          ),
         ],
       ),
     );
   }
+
+  /// Computes the result widgets based on current search state.
+  List<Widget> get _resultWidgets {
+    if (_showTrains) {
+      return switch (_trains) {
+        AsyncData(:final value) => value.asMap().entries.map((e) {
+          final train = e.value;
+          return _TrainSearchResult(
+            train: train,
+            onTap: () {
+              ref.read(navProvider.notifier).selectTrain(train.id);
+              ref.read(navProvider.notifier).go(AppRoutes.train(train.id));
+            },
+          );
+        }).toList(),
+        AsyncError(:final error) => [_ErrorState(message: error.toString())],
+        _ => [const _LoadingState()],
+      };
+    } else {
+      return switch (_stations) {
+        AsyncData(:final value) => value.asMap().entries.map((e) {
+          final station = e.value;
+          return _StationSearchResult(
+            station: station,
+            onTap: () {
+              ref.read(navProvider.notifier).selectStation(station.id);
+              ref.read(navProvider.notifier).go(AppRoutes.station(station.id));
+            },
+          );
+        }).toList(),
+        AsyncError(:final error) => [_ErrorState(message: error.toString())],
+        _ => [const _LoadingState()],
+      };
+    }
+  }
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.selected, required this.onTap});
+  const _Chip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
 
   final String label;
   final bool selected;
@@ -335,9 +309,8 @@ class _TrainSearchResult extends StatelessWidget {
             children: [
               Text(
                 train.nameEn,
-                style: RBTypography.body(context).copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: RBTypography.body(context)
+                    .copyWith(fontWeight: FontWeight.w700),
               ),
               Text(
                 train.nameBn,
@@ -356,7 +329,8 @@ class _TrainSearchResult extends StatelessWidget {
                       vertical: RBSpace.xs,
                     ),
                     decoration: BoxDecoration(
-                      color: RBColors.of(context).primary.withValues(alpha: 0.1),
+                      color: RBColors.of(context).primary
+                          .withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(RBRadius.full),
                     ),
                     child: Text(
@@ -370,10 +344,7 @@ class _TrainSearchResult extends StatelessWidget {
                   ),
                   const SizedBox(width: RBSpace.s),
                   const Spacer(),
-                  Text(
-                    train.departureTime,
-                    style: RBTypography.mono(context),
-                  ),
+                  Text(train.departureTime, style: RBTypography.mono(context)),
                 ],
               ),
             ],
@@ -409,7 +380,11 @@ class _StationSearchResult extends StatelessWidget {
                   color: colors.surfaceElevated,
                   borderRadius: BorderRadius.circular(RBRadius.sm),
                 ),
-                child: const Icon(Icons.location_on, size: 24, color: Colors.blue),
+                child: const Icon(
+                  Icons.location_on,
+                  size: 24,
+                  color: Colors.blue,
+                ),
               ),
               const SizedBox(width: RBSpace.m),
               Expanded(
@@ -418,9 +393,8 @@ class _StationSearchResult extends StatelessWidget {
                   children: [
                     Text(
                       station.nameEn,
-                      style: RBTypography.body(context).copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: RBTypography.body(context)
+                          .copyWith(fontWeight: FontWeight.w700),
                     ),
                     Text(
                       station.nameBn,
@@ -435,13 +409,60 @@ class _StationSearchResult extends StatelessWidget {
               ),
               Text(
                 station.code,
-                style: RBTypography.mono(context).copyWith(
-                  color: colors.onSurfaceMuted,
-                ),
+                style: RBTypography.mono(context)
+                    .copyWith(color: colors.onSurfaceMuted),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LoadingState extends StatelessWidget {
+  const _LoadingState();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(child: CircularProgressIndicator());
+  }
+}
+
+class _ErrorState extends StatelessWidget {
+  const _ErrorState({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = RBColors.of(context);
+    final l10n = AppLocalizations.of(context);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.error_outline, color: colors.error, size: 48),
+          const SizedBox(height: RBSpace.m),
+          Text(
+            l10n.serviceUnavailableBn,
+            style: RBTypography.body(context)
+                .copyWith(color: colors.onSurface, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: RBSpace.s),
+          Text(
+            message,
+            style: RBTypography.caption(context)
+                .copyWith(color: colors.onSurfaceMuted),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: RBSpace.l),
+          SizedBox(
+            width: double.infinity,
+            height: kRBTouchTarget,
+            child: FilledButton(onPressed: () {}, child: Text(l10n.retryBn)),
+          ),
+        ],
       ),
     );
   }

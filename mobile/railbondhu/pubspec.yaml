@@ -46,6 +46,7 @@ dependencies:
 
   # Icons (consistent stroke family — Material Icons built in; brand SVG icons via flutter_svg)
   flutter_svg: ^2.0.10
+  cupertino_ui: any
 
 dev_dependencies:
   flutter_test:

@@ -118,3 +118,25 @@ class Err<T, F extends Failure> extends Result<T, F> {
   @override
   String toString() => 'Err($error)';
 }
+
+/// Convenience extension for exhaustive pattern matching on [Result].
+///
+/// Usage:
+///   result.when(
+///     onOk: (value) => handle(value),
+///     onErr: (failure) => showError(failure),
+///   );
+extension ResultWhen<T, F extends Failure> on Result<T, F> {
+  void when({
+    required void Function(T value) onOk,
+    required void Function(F error) onErr,
+  }) {
+    if (this is Ok<T, F>) {
+      // ignore: unnecessary_cast
+      onOk((this as Ok<T, F>).value);
+    } else {
+      // ignore: unnecessary_cast
+      onErr((this as Err<T, F>).error);
+    }
+  }
+}

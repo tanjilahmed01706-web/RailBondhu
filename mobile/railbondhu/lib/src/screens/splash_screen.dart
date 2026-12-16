@@ -1,12 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../design/components.dart';
 import '../design/theme.dart';
 import '../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
-import '../navigation/app_router.dart';
-import '../navigation/nav_provider.dart';
 
 /// Screen 1 — Splash / launch.
 ///
@@ -36,7 +33,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -51,7 +48,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               width: 150,
               height: 150,
               fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => Container(
+              errorBuilder: (_, _, _) => Container(
                 width: 150,
                 height: 150,
                 decoration: BoxDecoration(

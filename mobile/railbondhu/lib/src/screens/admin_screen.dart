@@ -1,12 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../design/components.dart';
 import '../design/theme.dart';
 import '../design/tokens.dart';
 import '../../l10n/app_localizations.dart';
-import '../navigation/app_router.dart';
-import '../navigation/nav_provider.dart';
 
 /// Screen 10 — Admin Dashboard.
 ///
@@ -38,7 +36,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen>
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -92,7 +90,7 @@ class _StationsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(RBSpace.m),
@@ -163,7 +161,7 @@ class _TrainsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(RBSpace.m),

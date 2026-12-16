@@ -1,22 +1,36 @@
 // Supabase client singleton and generated-type stub.
 //
-// Configure the two placeholder constants below with your Supabase project
-// credentials, then call [SupabaseConnector.initialize] before any repository
-// is used (typically in `main()`).
+// Configuration is supplied at compile time so no credential placeholder is
+// shipped in source:
+// flutter run --dart-define=SUPABASE_URL=https://project.supabase.co \
+//   --dart-define=SUPABASE_ANON_KEY=your-public-anon-key
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// ┌─────────────────────────────────────────────────────────────────────┐
-// │ CONFIGURE THESE                                                     │
-// └─────────────────────────────────────────────────────────────────────┘
-/// Supabase project URL (env: VITE_SUPABASE_URL).
-const String kSupabaseUrl = 'https://wphpwrmonefzixozpppq.supabase.co';
+const _supabaseKeyPlaceholder = 'VITE_SUPABASE_ANON_KEY_PLACEHOLDER';
 
-/// Supabase anon/public key (env: VITE_SUPABASE_ANON_KEY).
-///
-/// Replace with the real anon key from your Supabase project settings. This
-/// is a client-side public key and is safe to ship in the app bundle.
-const String kSupabaseAnonKey = 'VITE_SUPABASE_ANON_KEY_PLACEHOLDER';
+/// Immutable Supabase connection configuration.
+final class SupabaseConfig {
+  const SupabaseConfig({required this.url, required this.anonKey});
+
+  /// Reads `SUPABASE_URL` and `SUPABASE_ANON_KEY` compile-time definitions.
+  const SupabaseConfig.fromEnvironment()
+    : url = const String.fromEnvironment('SUPABASE_URL'),
+      anonKey = const String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  final String url;
+  final String anonKey;
+
+  /// Whether the values are safe to pass to Supabase initialization.
+  bool get isConfigured {
+    final uri = Uri.tryParse(url);
+    return uri != null &&
+        uri.scheme == 'https' &&
+        uri.host.isNotEmpty &&
+        anonKey.isNotEmpty &&
+        anonKey != _supabaseKeyPlaceholder;
+  }
+}
 
 /// Singleton access to the initialized Supabase client.
 ///
@@ -30,14 +44,16 @@ class SupabaseConnector {
   /// The underlying Supabase client. Must not be used before [initialize].
   SupabaseClient get client => Supabase.instance.client;
 
-  /// Initializes the Supabase Flutter client.
-  ///
-  /// Call once in `main()` before `runApp`.
-  static Future<void> initialize() async {
-    await Supabase.initialize(
-      url: kSupabaseUrl,
-      publishableKey: kSupabaseAnonKey,
-    );
+  /// Initializes Supabase once before repositories are used.
+  static Future<void> initialize([
+    SupabaseConfig config = const SupabaseConfig.fromEnvironment(),
+  ]) async {
+    if (!config.isConfigured) {
+      throw const FormatException(
+        'Set SUPABASE_URL and SUPABASE_ANON_KEY with --dart-define.',
+      );
+    }
+    await Supabase.initialize(url: config.url, publishableKey: config.anonKey);
   }
 }
 

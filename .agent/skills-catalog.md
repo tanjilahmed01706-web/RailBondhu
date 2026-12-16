@@ -1,6 +1,6 @@
 # AI Agent Skills — Full Catalog
 
-> Auto-generated. Total: **3815 skills** across **151 categories**.
+> Auto-generated. Total: **3828 skills** across **151 categories**.
 > When asked "what skill should I use?", browse this file and suggest the most relevant skill IDs.
 > Install a skill: `Ctrl+Shift+/` → search for the skill ID → press Enter.
 
@@ -249,7 +249,6 @@ Chat widget, Messages, PromptInput, Avatar, LLM _(risk: unknown)_
 - **brave-man**: Runs a structured clarifying interview for new project requests before building. Instead of writing code, it outputs a fully specified prompt.md for a fresh agent session to execute, preventing expensive mistakes. _(risk: critical)_
 - **claude-api**: Build apps with the Claude API or Anthropic SDK. TRIGGER when: code imports `anthropic`/`@anthropic-ai/sdk`/`claude_agent_sdk`, or user asks to use Claude API, Anthropic SDKs, or Agent SDK. DO NOT TRIGGER when: code imports `openai`/other AI SDK, general programming, or ML/data-science tasks. _(risk: critical)_
 - **context-engineering**: Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project. _(risk: critical)_
-- **ejentum-reasoning-harness**: MCP server exposing four cognitive harness modes (reasoning, code, anti-deception, memory). Each call returns an engineered scaffold (failure pattern, procedure, suppression vectors, falsification test) the agent ingests before generating. _(risk: critical)_
 - **faf-go**: Guided interview to Gold Code (100% AI-Readiness). Use when helping users improve their .faf file through questions. Leverages Claude Code's AskUserQuestion for seamless integration. Just type /faf-go and answer questions till done. _(risk: critical)_
 - **hf-cli**: Use the Hugging Face hf CLI to inspect Hub repositories, manage local downloads or prepare an authorized upload. _(risk: critical)_
 - **hf-mcp**: Use Hugging Face Hub via MCP server tools. Search models, datasets, Spaces, papers. Get repo details, fetch documentation, run compute jobs, and use Gradio Spaces as AI tools. Available when connected to the HF MCP server. _(risk: critical)_
@@ -1230,6 +1229,7 @@ market, solution, financials, and strategy
 - **datacircle**: Compare GTM API plans from a dated Datacircle export, normalizing price, units, coverage and missing fields for a specified workload. _(risk: critical)_
 - **datawebot**: Find products for sale across online shops, list returned sellers' prices with direct links, and run Amazon and Shopify extraction Jobs through the hosted datawebot MCP server. _(risk: critical)_
 - **dealport-us-company-filings**: Query cited US private company, 50-state parcel, and public-filing records via Dealport MCP or CLI. Use when sizing SMB markets, screening deeds, or resolving corporate owners. _(risk: critical)_
+- **difftorule**: Infer deterministic business rules and restricted SQL from before/after CSV/XLSX diffs, resolve ambiguity with Q(x), and gate 3-lane updates. _(risk: safe)_
 - **duckdb-analytics**: Query, aggregate, and transform Parquet, Arrow, and Polars datasets with DuckDB. Verify Hive partition pruning, tune memory spill limits, and isolate worker cursors. _(risk: safe)_
 - **duckdb-timestamptz-day-bounds**: Fix DuckDB TIMESTAMPTZ filters whose results change with the session time zone. Define calendar-day bounds explicitly and verify DST and boundary rows. _(risk: critical)_
 - **footval-follow-matches-and-tables**: Football scores, fixtures, match centres and league tables through FootVal: live and past results, a team's next or last matches, events, statistics, line-ups and standings. _(risk: safe)_
@@ -1263,6 +1263,7 @@ market, solution, financials, and strategy
 - **onnx-opset-compatibility-audit**: Audit ONNX graph validity, IR/opset domain boundaries, CPU ONNX Runtime session creation, known-output numerical assertions, and custom-op limits offline. _(risk: safe)_
 - **optim-agent**: Guide agent-driven parameter optimization for configurable systems with measurable objectives. Use for HPO, inference tuning, simulations, or RL/control experiments. _(risk: safe)_
 - **pangolinfo-amazon-data-research**: Plan and run read-only Amazon product, review, category, seller, and market research through Pangolinfo's documented MCP bridge. _(risk: safe)_
+- **parlayapi-archive-coverage**: Check historical sports odds coverage for an exact sport and source in ParlayAPI. Use before a backtest to catch empty source filters, date gaps and rows without verified prices. _(risk: safe)_
 - **pinnfeed-pinnacle-odds**: Read Pinnacle prematch and live odds, no-vig fair prices, price drops and closing lines through the PinnFeed REST API or hosted MCP server. Use when the user chooses PinnFeed. _(risk: critical)_
 - **postgres-readonly-queries**: Execute safe read-only SQL queries against PostgreSQL databases with multi-connection support and defense-in-depth write protection. _(risk: critical)_
 - **pyarrow-parquet-datasets**: Use when Python Parquet datasets lose columns after schema changes, alter zero-padded Hive partition IDs, or scan unexpected files in PyArrow. _(risk: critical)_
@@ -1273,6 +1274,7 @@ market, solution, financials, and strategy
 - **scrapingbee-cli**: Fetch web pages, crawl sites and get Google, Amazon, Walmart and YouTube data as JSON with the ScrapingBee CLI. Use when a task needs content from a website that plain HTTP returns empty. _(risk: critical)_
 - **sql-sentinel**: Audit SQL for the cost & performance anti-patterns that burn warehouse credits. Scores warehouse health 0-100 and outputs a prioritized cost-reduction plan for BigQuery, Snowflake, Redshift, and Postgres. _(risk: critical)_
 - **stac-catalog-validation**: Validate STAC Items, Catalogs, and Collections offline across 1.0.0 and 1.1.0 schemas, temporal rules, geometry/bbox bounds, collection links, local assets, and extensions. _(risk: safe)_
+- **takhrij**: Verify Quranic verses, classical Arabic hadith citations, and known fabrications offline before emitting or merging text using the takhrij CLI or MCP. _(risk: safe)_
 - **tweetapi**: Look up public Twitter/X profiles, tweets, search results, lists, communities and Spaces with TweetAPI's REST API or hosted MCP server. Read-only: no posting or account access. _(risk: safe)_
 - **us-watchlist-alerts**: Evaluate a US equity watchlist against user-defined price thresholds and report timestamped observations. _(risk: safe)_
 - **warehouse**: Plan and review read-only data warehouse analysis with explicit scope, privacy, provenance, and validation checks. _(risk: critical)_
@@ -1604,6 +1606,7 @@ api docs, reference,... _(risk: unknown)_
 - **agent-harness-fault-injection**: Use when an agent workflow needs deterministic recovery evidence for sandbox, MCP/tool, worker, checkpoint, memory, or orchestration failures. _(risk: safe)_
 - **agent-instructions**: Writing or restructuring AGENTS.md or CLAUDE.md, adding a rule ('remember this'), or after an agent ignored a rule it had: make each rule get met when it applies. _(risk: safe)_
 - **agent-storefront-lint**: Lint storefront discovery documents and advertised free routes before release. _(risk: safe)_
+- **agentapigate-web-data-mcp**: Query live Google SERP, news, B2B company firmographics, ATS jobs, and e-commerce prices in normalized JSON via AgentAPIGate's read-only MCP server. _(risk: critical)_
 - **agentsvc**: Call pay-per-call agentsvc.io web tools (URL to Markdown, screenshots, PDF/OCR, email, VAT, sanctions, token risk) paid per call in USDC via x402 or a prepaid credit token. _(risk: critical)_
 - **agenttrace-session-audit**: Audit local AI coding-agent sessions with agenttrace for cost, tool failures, latency, anomalies, health, diffs, and CI gates. _(risk: safe)_
 - **ai-code-review-triage**: Review AI-authored pull requests when line-by-line reading no longer scales; separate defect detection, product-context checks, and scoped human sign-off. _(risk: safe)_
@@ -1629,6 +1632,7 @@ api docs, reference,... _(risk: unknown)_
 - **blockvectra-docs**: Answer BlockVectra RPC, indexed-data, and Robinhood Chain integration questions from cited documentation. Use for source guidance, not blockchain execution. _(risk: safe)_
 - **boost-asio-pro**: Use when writing asynchronous C++ networking code with Boost.Asio or standalone Asio — TCP/UDP servers and clients, SSL/TLS, timers, strands, composed async ops. Covers io_context, co_spawn, awaitable, async_read/async_write, asio::spawn, yield_context, and pre-C++20 callback styles. _(risk: safe)_
 - **brooks-lint**: AI code reviewer grounded in classic software engineering books for catching design smells, coupling issues, and architectural risks. _(risk: safe)_
+- **browser-dst-fold-check**: Check whether a browser agenda distinguishes two bookings in the repeated hour when daylight saving time ends. Use when the same local time appears twice or a slot seems missing. _(risk: safe)_
 - **browser-extension-launch**: Builds, tests, packages, and prepares Chrome extensions for store launch from a plain-language idea; use for new extensions, fixes, releases, and submission recovery. _(risk: critical)_
 - **btai**: Install and run tested one-shot CLI tools for document and data chores through the btai command. Use when the agent must create or convert files and you want a tool that was tested before it shipped. _(risk: critical)_
 - **ccc**: Semantic code search over the current repo with the ccc CLI: AST chunks, local or cloud embeddings, incremental index. Use for 'search the codebase', 'find code related to', 'update the index'. _(risk: critical)_
@@ -1762,6 +1766,7 @@ api docs, reference,... _(risk: unknown)_
 - **incremental-implementation**: Delivers changes incrementally. Use when implementing any feature or change that touches more than one file. Use when you're about to write a large amount of code at once, or when a task feels too big to land in one step. _(risk: critical)_
 - **independent-review**: Before 'ship it', a deploy or release, for 'an independent review', and after each fix until a round is clean: a fresh reviewer that never saw the build. _(risk: critical)_
 - **inline-svg-fragment-ids**: Fix repeated inline SVG instances that share clip paths, masks, or gradients. Verify per-instance IDs and rendered output when icons interfere. _(risk: critical)_
+- **inspect-ai-regression-check**: Compare two saved Inspect AI evaluation logs against a planned roster. Find regressions hidden by unchanged accuracy, account for missing scores and optionally make a replay for review. _(risk: safe)_
 - **instructree**: Map, explain, and lint repository-scoped coding-agent instructions before changing code. _(risk: safe)_
 - **intended-vs-implemented**: Auditing AI-built code against its docs: where it does what the docs or permissions don't say, access control against documented roles, cited both sides. _(risk: safe)_
 - **ios-appstore-preflight**: Run a 12-rule pre-submission App Store Review audit on Swift/SwiftUI and Info.plist files to catch common Guideline 2.1, 3.1.1, and 5.1.1 rejections. _(risk: safe)_
@@ -1776,6 +1781,7 @@ api docs, reference,... _(risk: unknown)_
 - **layer-guard**: Set up Layer Guard for AI coding tools when the user wants to reject misplaced new files before a write. Verify the local rules, MCP receipts and the host’s pre-write hook. _(risk: critical)_
 - **legal-pages**: Privacy policy, terms, a cookie banner, consent at sign-up, a public front door: legal pages drafted from what the code does, held to it by a test, with the owner's facts and sign-off. _(risk: safe)_
 - **lemmaly**: Algorithm-first discipline: state Big-O, data structure, and algorithm family BEFORE writing loops, queries, or recursion. Catches O(n^2), N+1, and brute-force defaults. _(risk: safe)_
+- **light-rsi**: Keep acceptance criteria and review prompts with a project, then have fresh sessions check raw results across repeated rounds. _(risk: critical)_
 - **lightweight-charts-react-components**: Build and debug React financial charts with realtime candles, viewport-preserving history, indicator panes, markers, and chart API refs using lightweight-charts-react-components. _(risk: critical)_
 - **lintlang-audit**: Lint SKILL.md, AGENTS.md, CLAUDE.md, Cursor rules and Python prompts. Audit agent instructions for direct conflicts and check tool descriptions and schemas in named local files. _(risk: safe)_
 - **logic-explain**: Explain what a specific piece of code actually does for a given input by producing a step-by-step execution trace (interprocedural, with name resolution and type transitions). _(risk: safe)_
@@ -1811,6 +1817,7 @@ api docs, reference,... _(risk: unknown)_
 - **ocfl-inventory-sidecar-fixity-verification**: Verify a SHA-512 OCFL inventory sidecar against the exact staged inventory bytes, including line endings. _(risk: safe)_
 - **ocfl-inventory-version-lineage-audit**: Compare OCFL 1.1 inventory version keys, actual directory names and head while preserving padding semantics. _(risk: safe)_
 - **ocfl-object-root-declaration-audit**: Verify the OCFL 1.1 object root marker name and NAMASTE bytes before selecting inventory rules. _(risk: safe)_
+- **og-social-card-audit**: Audit a web repository's OpenGraph/Twitter social preview cards, favicon/PWA icon matrix (180x180, 192x192, 512x512), relative og:image bugs, and oversized (>500 KB) LCP images offline before launch. _(risk: safe)_
 - **ola-animation**: Smooth rapidly changing numeric targets with Ola while preserving the authoritative input state. _(risk: safe)_
 - **ontoly-software-graph**: Use Ontoly's deterministic Software Graph, MCP server, and agent skills for architecture review, request tracing, impact analysis, and dependency analysis. _(risk: critical)_
 - **openhook**: Creates and joins private Openhook channels so people and their AI agents can exchange messages. Use for an Openhook invite, collaboration with another person’s agent, or listening for channel messages. _(risk: critical)_
@@ -1857,6 +1864,7 @@ api docs, reference,... _(risk: unknown)_
 - **rayden-code**: Generate React code with Rayden UI components using correct props, tokens, and premium layout patterns _(risk: safe)_
 - **re-create**: Completely delete and rewrite a file or module from scratch when structural rot makes patching impossible. _(risk: critical)_
 - **react-doctor-verified-cleanup**: Fix verified React Doctor findings. Reproduce effect bugs, profile expensive updates, and confirm entry points before removing dead modules. _(risk: critical)_
+- **receipts**: Review, rate, or honestly assess a coding project: verified how-done, remaining agent-hours, hell zone, and next steps. _(risk: safe)_
 - **release-gate**: Before 'push it', 'ship it', a deploy, release or go-live, or calling a stage done: the gate, the owner's preview, go/no-go, promote, prove it serves, roll back. _(risk: critical)_
 - **remotion-elements**: Plan the integration of a reusable Remotion Element without replacing local components or breaking timing. _(risk: safe)_
 - **remotion-license**: Prepare a Remotion licensing question with project facts, official references and unresolved terms. _(risk: safe)_
@@ -2977,6 +2985,7 @@ strategy and planning.
 - **ai-photo-restyler**: Install and use the official Photo to Anime package, pinned by digest, for paid hosted work on the Beatra service. _(risk: critical)_
 - **ai-podcast-voiceover**: Install and use the official AI Podcast Voiceover package, pinned by digest, for paid hosted work on the Beatra service. _(risk: critical)_
 - **ai-storyboard-generator**: Install and use the official AI Storyboard Generator package, pinned by digest, for paid hosted work on the Beatra service. _(risk: critical)_
+- **astra-video-rough-cut-budget-guard**: Pre-chunk long raw videos locally with FFmpeg/FFprobe (or the zero-dependency MIT astra-video-guard CLI) to stay under GPT-6.3 Astra's 272K input-token pricing cliff, produce bounded rough-cut EDLs, cut directly from the high-res master non-destructively, and verify -14 LUFS & 9:16 safe zones. _(risk: critical)_
 - **atlas-cloud-media**: Generate Atlas Cloud images and videos through its asynchronous media API with schema-first model selection and credential-safe polling. _(risk: critical)_
 - **beatra**: Install and use the official AI Media Generator package, pinned by digest, for paid hosted work on the Beatra service. _(risk: critical)_
 - **beatra-ai-video-studio**: Install and use the official Beatra AI Video Studio package, pinned by digest, for paid text-to-video, image-to-video, and video edit or extend jobs on the hosted Beatra service. _(risk: critical)_
@@ -3002,6 +3011,7 @@ strategy and planning.
 - **music-generation-studio**: Install and use the official AI Music Generator package, pinned by digest, for paid hosted work on the Beatra service. _(risk: critical)_
 - **nsfw-ai-spicyapi**: Generate adult (18+) images, image-to-video clips and image edits through the SpicyAPI API, with a cost quote before every paid run and adults-only / consent rules. _(risk: critical)_
 - **openshorts-local-clip-pipeline**: Deploy and operate mutonby/openshorts (MIT) locally via Docker Compose for watermark-free long-to-short 9:16 video clipping, active face-tracking or split-screen podcast framing, and FFmpeg safe-zone/loudness QA. _(risk: critical)_
+- **podcast-splitscreen-916-reframe**: Convert 16:9 two-speaker podcasts into 1080x1920 (9:16) stacked split-screen Shorts locally via FFmpeg with distortion-free 1080x960 halves, 1-frame alignment proof, -14 LUFS loudness, and non-destructive (-n) writes. _(risk: critical)_
 - **poster-design-studio**: Install and use the official AI Poster Maker package, pinned by digest, for paid hosted work on the Beatra service. _(risk: critical)_
 - **pro-motion**: Make a motion-graphics launch, brand or promo film audio first: plan the music, then render the film in code (canvas to MP4) cut to the track. Use for 发布视频, 宣传片, TVC, BGM, Suno prompts. _(risk: safe)_
 - **product-photo-studio**: Install and use the official AI Product Photography package, pinned by digest, for paid hosted work on the Beatra service. _(risk: critical)_
@@ -3011,6 +3021,7 @@ strategy and planning.
 - **remotion-docs**: Search Remotion documentation _(risk: unknown)_
 - **remotion-interactivity**: Structure Remotion markup for interactivity _(risk: unknown)_
 - **remotion-render**: Export a Remotion video _(risk: unknown)_
+- **runware-media**: Generate images, videos, audio and 3D through the Runware API: read the model's public schema and price, estimate the price, get approval, submit once as an async task, poll and download. _(risk: critical)_
 - **screenstudio-alt**: Open-source headless Screen Studio alternative: auto speed-up of idle, auto-zoom on click clusters, keystroke overlay chips, smoothed synthetic cursor, and 9:16 vertical export that follows the action — post-production for screen recordings from the CLI. _(risk: critical)_
 - **sfxmint**: Find and add free CC0 sound effects to an app, game or video by event, set or description over a keyless API or MCP; generate a missing sound with an API key. _(risk: safe)_
 - **soundza**: Find, audition and add free sound effects, ambience or music to a game, video or app with Soundza, or generate a new sound effect from a prompt, over MCP or a REST API. _(risk: safe)_
@@ -3300,6 +3311,7 @@ add data to Google Sheets, find a spreadsheet, check sheet...
 - **mdpr-skill**: Review MDPR Markdown presentation workflows with semantic hints, visual checks, and deterministic renderer boundaries. _(risk: safe)_
 - **meeting-distiller-pro**: Transform messy meeting notes and transcripts into structured action items, decisions, and follow-ups, with gaps flagged for confirmation. _(risk: unknown)_
 - **meeting-notes**: Turn rough notes into minutes with conclusions, decisions, action items and open questions. Flag unknown owners and deadlines without inventing commitments. _(risk: safe)_
+- **nidooffice**: Create, read, audit, convert and edit local DOCX, XLSX, PPTX and PDF files via NidoOffice CLI and MCP without cloud uploads. _(risk: critical)_
 - **no-obvious-questions**: Filter every question before asking the user: skip ones answerable from context, tools, common sense or prior authorization; send the rest once, with a recommendation.
 - **obsidian-bases**: Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, filters, or formulas in Obsidian. _(risk: critical)_
 - **obsidian-cli**: Use the Obsidian CLI to read, create, search, and manage vault content, or to develop and debug Obsidian plugins and themes from the command line. _(risk: critical)_
@@ -4113,6 +4125,7 @@ calculations
 - **defold-core**: Builds and debugs Defold 1.14 games in Lua: collections, game objects, input focus, msg.post messaging, factories, collection proxies and Bob builds. _(risk: critical)_
 - **diagram-animation**: Use for diagram animation requests such as “animate this diagram”, “build a flowchart that reveals step by step”. _(risk: critical)_
 - **dialogue-systems**: Builds engine-neutral branching dialogue with Ink, Yarn Spinner or a small JSON graph runner: lines, choices, conditions, variables and localization IDs. _(risk: critical)_
+- **ejentum-reasoning-harness**: MCP server exposing four cognitive harness modes (reasoning, code, anti-deception, memory). Each call returns an engineered scaffold (failure pattern, procedure, suppression vectors, falsification test) for optional review. _(risk: critical)_
 - **explainer-video**: Use for explainer video requests such as “make an explainer video”, “a 30-second explainer”. _(risk: critical)_
 - **exploded-view**: Builds interactive 3D explainers of how a machine or product works, in three.js, with a staged exploded view driven by a slider or scroll, x-ray shells, a section cut through the casing. _(risk: safe)_
 - **figma-designer**: Create structured Figma screens and libraries with ELAYA spacing, radius, semantic color variables, text styles, auto layout, and component states. _(risk: critical)_

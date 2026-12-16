@@ -10,7 +10,7 @@
 // (search term, active tab, scroll position). `state.extra` is only ever an
 // optional pre-fetch optimisation — every screen renders correctly with
 // `extra == null`.
-library railbondhu.navigation.screen_constants;
+library;
 
 abstract final class AppRoutes {
   AppRoutes._();

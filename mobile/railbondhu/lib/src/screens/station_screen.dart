@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -10,8 +10,6 @@ import '../data/failures.dart';
 import '../data/models.dart';
 import '../data/repositories.dart';
 import '../../l10n/app_localizations.dart';
-import '../navigation/app_router.dart';
-import '../navigation/nav_provider.dart';
 
 /// Screen 6 — Station Information.
 ///
@@ -55,7 +53,7 @@ class _StationScreenState extends ConsumerState<StationScreen>
         });
         _loadServingTrains(station.id);
       case Err():
-        // Handle error
+      // Handle error
     }
   }
 
@@ -68,14 +66,14 @@ class _StationScreenState extends ConsumerState<StationScreen>
           _servingTrains = trains;
         });
       case Err():
-        // Handle error
+      // Handle error
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     final station = _station;
 
@@ -88,7 +86,10 @@ class _StationScreenState extends ConsumerState<StationScreen>
                 children: [
                   Text(
                     station.nameEn,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -196,9 +197,8 @@ class _MapTab extends StatelessWidget {
                       const SizedBox(width: RBSpace.s),
                       Text(
                         station?.code ?? 'CODE',
-                        style: RBTypography.mono(context).copyWith(
-                          color: colors.onSurfaceMuted,
-                        ),
+                        style: RBTypography.mono(context)
+                            .copyWith(color: colors.onSurfaceMuted),
                       ),
                     ],
                   ),
@@ -221,7 +221,9 @@ class _MapTab extends StatelessWidget {
                         : const LatLng(23.7373, 90.4056),
                     initialZoom: 14,
                     interactionOptions: const InteractionOptions(
-                      flags: InteractiveFlag.pinchZoom | InteractiveFlag.doubleTapZoom,
+                      flags:
+                          InteractiveFlag.pinchZoom |
+                          InteractiveFlag.doubleTapZoom,
                     ),
                   ),
                   children: [
@@ -261,8 +263,6 @@ class _InfoTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = RBColors.of(context);
-
     return SingleChildScrollView(
       padding: const EdgeInsets.all(RBSpace.m),
       child: Column(
@@ -275,15 +275,17 @@ class _InfoTab extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'স্টেশন তথ্য',
-                    style: RBTypography.heading3(context),
-                  ),
+                  Text('স্টেশন তথ্য', style: RBTypography.heading3(context)),
                   const SizedBox(height: RBSpace.m),
-                  _InfoRow(context, Icons.code, 'কোড', station?.code ?? '---'),
-                  _InfoRow(context, Icons.place, 'জেলা', station?.district ?? '---'),
-                  _InfoRow(context, Icons.phone, 'কন্ট্যাক্ট', 'N/A'),
-                  _InfoRow(context, Icons.access_time, 'সার্ভিস', '২৪ ঘণ্টা'),
+                  _infoRow(context, Icons.code, 'কোড', station?.code ?? '---'),
+                  _infoRow(
+                    context,
+                    Icons.place,
+                    'জেলা',
+                    station?.district ?? '---',
+                  ),
+                  _infoRow(context, Icons.phone, 'কন্ট্যাক্ট', 'N/A'),
+                  _infoRow(context, Icons.access_time, 'সার্ভিস', '২৪ ঘণ্টা'),
                 ],
               ),
             ),
@@ -296,10 +298,7 @@ class _InfoTab extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'সুবিধা',
-                    style: RBTypography.heading3(context),
-                  ),
+                  Text('সুবিধা', style: RBTypography.heading3(context)),
                   const SizedBox(height: RBSpace.m),
                   const SizedBox(
                     child: Text(
@@ -323,10 +322,7 @@ class _InfoTab extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'মন্তব্য',
-                    style: RBTypography.heading3(context),
-                  ),
+                  Text('মন্তব্য', style: RBTypography.heading3(context)),
                   const SizedBox(height: RBSpace.m),
                   const SizedBox(
                     child: Text(
@@ -343,8 +339,12 @@ class _InfoTab extends StatelessWidget {
     );
   }
 
-  Widget _InfoRow(BuildContext context, IconData icon, String label, String value) {
-    final colors = RBColors.of(context);
+  Widget _infoRow(
+    BuildContext context,
+    IconData icon,
+    String label,
+    String value,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: RBSpace.xs),
       child: Row(
@@ -360,12 +360,7 @@ class _InfoTab extends StatelessWidget {
             ),
           ),
           const SizedBox(width: RBSpace.s),
-          Expanded(
-            child: Text(
-              value,
-              style: RBTypography.body(context),
-            ),
-          ),
+          Expanded(child: Text(value, style: RBTypography.body(context))),
         ],
       ),
     );
@@ -380,7 +375,6 @@ class _ServingTrainsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = RBColors.of(context);
-    final l10n = AppLocalizations.of(context)!;
 
     if (trains.isEmpty) {
       return const RBEmptyState(
@@ -395,38 +389,38 @@ class _ServingTrainsTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ...trains.map((train) => Card(
-            elevation: 0,
-            margin: const EdgeInsets.only(bottom: RBSpace.m),
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(RBSpace.m),
-              leading: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: colors.surfaceElevated,
-                  borderRadius: BorderRadius.circular(RBRadius.sm),
+          ...trains.map(
+            (train) => Card(
+              elevation: 0,
+              margin: const EdgeInsets.only(bottom: RBSpace.m),
+              child: ListTile(
+                contentPadding: const EdgeInsets.all(RBSpace.m),
+                leading: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: colors.surfaceElevated,
+                    borderRadius: BorderRadius.circular(RBRadius.sm),
+                  ),
+                  child: Icon(Icons.train, size: 24, color: colors.accent),
                 ),
-                child: Icon(Icons.train, size: 24, color: colors.accent),
-              ),
-              title: Text(
-                train.nameEn,
-                style: RBTypography.body(context).copyWith(
-                  fontWeight: FontWeight.w700,
+                title: Text(
+                  train.nameEn,
+                  style: RBTypography.body(context)
+                      .copyWith(fontWeight: FontWeight.w700),
                 ),
-              ),
-              subtitle: Text(
-                '#${train.trainNo} • ${train.departureTime} → ${train.arrivalTime}',
-                style: RBTypography.caption(context).copyWith(
-                  color: colors.onSurfaceMuted,
+                subtitle: Text(
+                  '#${train.trainNo} • ${train.departureTime} → ${train.arrivalTime}',
+                  style: RBTypography.caption(context)
+                      .copyWith(color: colors.onSurfaceMuted),
                 ),
+                trailing: RBStatusChip(status: TrainStatus.onTime),
+                onTap: () {
+                  // Navigate to train details.
+                },
               ),
-              trailing: RBStatusChip(status: TrainStatus.onTime),
-              onTap: () {
-                // Navigate to train details.
-              },
             ),
-          )).toList(),
+          ),
         ],
       ),
     );

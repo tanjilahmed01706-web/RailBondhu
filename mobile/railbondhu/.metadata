@@ -18,6 +18,12 @@ migration:
     - platform: android
       create_revision: 9b15ba0b01ee13c52667161791be8e76c1f2c3e2
       base_revision: 9b15ba0b01ee13c52667161791be8e76c1f2c3e2
+    - platform: windows
+      create_revision: 9b15ba0b01ee13c52667161791be8e76c1f2c3e2
+      base_revision: 9b15ba0b01ee13c52667161791be8e76c1f2c3e2
+    - platform: web
+      create_revision: 9b15ba0b01ee13c52667161791be8e76c1f2c3e2
+      base_revision: 9b15ba0b01ee13c52667161791be8e76c1f2c3e2
 
   # User provided section
 

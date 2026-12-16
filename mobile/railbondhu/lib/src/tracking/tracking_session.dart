@@ -7,10 +7,15 @@
 //
 // Explicit opt-in, never a condition for unrelated functionality.
 
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../data/failures.dart';
+import '../data/models.dart';
+import '../data/repositories.dart';
 import '../design/components.dart';
 import '../design/theme.dart';
 import '../design/tokens.dart';
@@ -58,8 +63,12 @@ final class TrackingSessionModel {
 ///
 /// Persistent state indicator: once active, every screen that watches the
 /// provider sees the same state, and a visible stop control is always
-/// available.
+/// available. Sessions are persisted to Supabase via
+/// [TrackingSessionRepository].
 class TrackingSessionNotifier extends Notifier<TrackingSessionModel> {
+  TrackingSessionRepository get _sessionRepo =>
+      ref.read(trackingSessionRepositoryProvider);
+
   @override
   TrackingSessionModel build() {
     return TrackingSessionModel(
@@ -71,25 +80,42 @@ class TrackingSessionNotifier extends Notifier<TrackingSessionModel> {
 
   /// Start sharing for a journey. Requires location permission granted.
   ///
-  /// Returns true when sharing started, false otherwise.
+  /// Creates a tracking session in Supabase and returns true when started.
   Future<bool> startSharing({required String trainId}) async {
     final permission = ref.read(locationPermissionNotifierProvider);
     if (permission is! LocationPermissionGranted) {
       return false;
     }
 
-    final sessionId = 'session_${DateTime.now().millisecondsSinceEpoch}';
-    state = TrackingSessionModel(
-      sessionId: sessionId,
-      status: TrackingSessionStatus.active,
-      startedAt: DateTime.now(),
+    final user = ref.read(authRepositoryProvider).currentUser;
+    final session = TrackingSession(
+      id: '',
+      userId: user?.id,
       trainId: trainId,
+      status: 'active',
+      startedAt: DateTime.now(),
+      consentVersion: '1.0',
     );
-    return true;
+
+    final result = await _sessionRepo.createSession(session);
+    if (result is Ok<TrackingSession, Failure>) {
+      final created = result.value;
+      state = TrackingSessionModel(
+        sessionId: created.id,
+        status: TrackingSessionStatus.active,
+        startedAt: created.startedAt,
+        trainId: created.trainId,
+      );
+      return true;
+    }
+    return false;
   }
 
-  /// Stop sharing immediately.
-  void stopSharing() {
+  /// Stop sharing immediately. Persists the stopped state to Supabase.
+  Future<void> stopSharing() async {
+    if (state.sessionId.isNotEmpty) {
+      await _sessionRepo.stopSession(state.sessionId);
+    }
     state = state.copyWith(
       status: TrackingSessionStatus.stopped,
       stoppedAt: DateTime.now(),
@@ -124,7 +150,7 @@ class TrackingSessionScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final colors = RBColors.of(context);
     final session = ref.watch(trackingSessionNotifierProvider);
 
@@ -236,11 +262,12 @@ class TrackingSessionScreen extends ConsumerWidget {
                     height: kRBTouchTarget,
                     child: FilledButton.icon(
                       onPressed: () async {
+                        final messenger = ScaffoldMessenger.of(context);
                         final started = await ref
                             .read(trackingSessionNotifierProvider.notifier)
                             .startSharing(trainId: trainId);
                         if (!started) {
-                          ScaffoldMessenger.of(context).showSnackBar(
+                          messenger.showSnackBar(
                             SnackBar(content: Text(l10n.locationDeniedBn)),
                           );
                         }
@@ -294,7 +321,7 @@ class _PermissionStateCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final colors = RBColors.of(context);
     final permission = ref.watch(locationPermissionNotifierProvider);
 
@@ -370,7 +397,7 @@ class _ActiveSharingCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final colors = RBColors.of(context);
 
     return Card(
