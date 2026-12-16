@@ -1,8 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CheckCircle2, LogOut, User } from 'lucide-react';
+import { IconLogout2, IconUser, IconMapPin, IconBuilding2, IconShield2 } from './icons';
+import { IconCalendar, IconBell, IconMoon, IconCheck } from './icons';
 import 'leaflet/dist/leaflet.css';
 import './index.css';
+import { ThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+import { lightTheme, darkTheme } from './theme';
 import type { Train, Lang, ThemeMode, StrKey } from './data';
 import { STR, TRAINS, toISODate } from './data';
 import { supabase, getProfile, type Profile } from './lib/supabase';
@@ -141,17 +145,22 @@ function App() {
   const showNav = ['home', 'map', 'saved', 'settings', 'details', 'station', 'search', 'admin'].includes(screen);
 
   return (
-    <div className="stage">
-      {/* Desktop side panel (hidden on small screens) */}
-      <aside className="stage-side" aria-hidden>
+    <ThemeProvider theme={state.dark ? darkTheme : lightTheme}>
+      <CssBaseline />
+      <div className="stage">
+        {/* Desktop side panel (hidden on small screens) */}
+        <aside className="stage-side" aria-hidden>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Logo size={72} />
         </div>
         <p>Your Train. Your Journey. Live.<br />Bangladesh railway companion — live tracking, schedules, stations and saved journeys in Bangla &amp; English.</p>
         <div className="stage-feats">
-          <div>📍 Live Tracking</div><div>🗓 Train Schedule</div>
-          <div>🏛 Station Info</div><div>🔔 Smart Alerts</div>
-          <div>🛡 Trusted &amp; Secure</div><div>🌙 Dark Mode</div>
+          <div><IconMapPin size={14} color="var(--teal)" style={{ flexShrink: 0 }} /> Live Tracking</div>
+          <div><IconCalendar size={14} color="var(--teal)" style={{ flexShrink: 0 }} /> Train Schedule</div>
+          <div><IconBuilding2 size={14} color="var(--teal)" style={{ flexShrink: 0 }} /> Station Info</div>
+          <div><IconBell size={14} color="var(--teal)" style={{ flexShrink: 0 }} /> Smart Alerts</div>
+          <div><IconShield2 size={14} color="var(--teal)" style={{ flexShrink: 0 }} /> Trusted &amp; Secure</div>
+          <div><IconMoon size={14} color="var(--teal)" style={{ flexShrink: 0 }} /> Dark Mode</div>
         </div>
         <p className="stage-note">Interactive prototype built to the approved 10-screen reference board. Sample timetable data is labelled “Demo data — not live” in-app; connect a verified Bangladesh Railway API for production data.</p>
       </aside>
@@ -227,9 +236,10 @@ function App() {
         )}
 
         {showNav && <BottomNav screen={screen} lang={state.lang} t={t} go={go} savedCount={state.savedIds.length} />}
-        {toastMsg && <div className="toast" role="status"><CheckCircle2 size={17} color="#00d2b8" />{toastMsg}</div>}
+        {toastMsg && <div className="toast" role="status"><IconCheck size={17} color="#00d2b8" />{toastMsg}</div>}
       </main>
-    </div>
+      </div>
+    </ThemeProvider>
   );
 }
 

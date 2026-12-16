@@ -1,0 +1,115 @@
+name: railbondhu
+description: "RailBondhu — Your Train. Your Journey. Live. A Bangladesh railway companion for train discovery, station information, live tracking, and journey management."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.15.0-256.0.dev
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Design & UI
+  material_ui: ^1.1.0
+  cupertino_icons: ^2.0.0
+
+  # Internationalization (Bangla / English)
+  intl: ^0.20.3
+  flutter_localizations:
+    sdk: flutter
+
+  # State management & DI
+  riverpod: ^2.6.0
+  hooks_riverpod: ^2.6.0
+
+  # Routing
+  go_router: ^14.2.0
+
+  # Backend: Supabase (PostgreSQL + Realtime + RLS)
+  supabase_flutter: ^2.7.0
+
+  # Maps (OpenStreetMap via flutter_map)
+  flutter_map: ^7.0.1
+  latlong2: ^0.9.0
+
+  # Location (foreground GPS, permission-driven)
+  geolocator: ^13.0.0
+  permission_handler: ^11.3.0
+
+  # Local persistence (session + preferences)
+  shared_preferences: ^2.3.0
+
+  # URL launching (station on external map, mailto, etc.)
+  url_launcher: ^6.3.0
+
+  # Icons (consistent stroke family — Material Icons built in; brand SVG icons via flutter_svg)
+  flutter_svg: ^2.0.10
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  custom_lint: ^0.7.0
+
+  # Launcher icon generation from brand image
+  flutter_launcher_icons: ^0.14.1
+
+  # Codegen
+  intl_utils: ^2.8.0
+  build_runner: ^2.4.0
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/railbondhu_logo.webp"
+  adaptive_icon_background: "#062a4d"
+  adaptive_icon_foreground: "assets/images/railbondhu_logo.webp"
+
+flutter:
+  uses-material-design: true
+
+  # Local fonts (Per reference APK / brand design system)
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+    - family: NotoSansBengali
+      fonts:
+        - asset: assets/fonts/NotoSansBengali-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansBengali-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansBengali-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansBengali-Bold.ttf
+          weight: 700
+    - family: IBMPlexMono
+      fonts:
+        - asset: assets/fonts/IBMPlexMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexMono-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexMono-Bold.ttf
+          weight: 700
+
+  assets:
+    - assets/images/
+
+  # Enable generation of localized String from arb files
+  generate: true
+
+flutter_intl:
+  enabled: true
+  main_locale: en
+  package_name: intl_utils

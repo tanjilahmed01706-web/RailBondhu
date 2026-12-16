@@ -6,6 +6,7 @@ import { supabase } from './lib/supabase';
 import type { Database } from './lib/supabase';
 import { STATIONS as APK_STATIONS } from './stations.gen';
 import { RAIL_LINES } from './railLines.gen';
+import { validateReport, type GpsReport as EngineGpsReport } from './tracking-engine';
 
 export type Lang = 'en' | 'bn';
 export type ThemeMode = 'system' | 'light' | 'dark';
@@ -221,6 +222,89 @@ export async function fetchStationTrains(stationId: string): Promise<Train[]> {
   }
 }
 
+/* ---------- Crowdsourced GPS reporting (§7) ----------
+ *
+ * Voluntary, opt-in passenger location reports. Submissions are validated
+ * server-side (see tracking-engine.validateReport) before being accepted.
+ * Reports carry a pseudonymous session id — no persistent individual
+ * passenger trail is published to other users.
+ */
+
+export interface SubmitReportInput {
+  sessionId: string;
+  trainId?: string | null;
+  lat: number;
+  lng: number;
+  accuracyMeters?: number | null;
+  speedKmh?: number | null;
+  headingDeg?: number | null;
+  deviceTs: number; // epoch seconds
+}
+
+/** Submit a validated GPS report for an active tracking session. */
+export async function submitGpsReport(input: SubmitReportInput): Promise<{ ok: boolean; error?: string }> {
+  // Client-side pre-validation (fast failure before network).
+  const pre = validateReport({
+    lat: input.lat,
+    lng: input.lng,
+    speedKmh: input.speedKmh ?? null,
+    accuracyMeters: input.accuracyMeters ?? null,
+    deviceTs: input.deviceTs,
+    receivedTs: Math.floor(Date.now() / 1000),
+  });
+  if (!pre.ok) {
+    return { ok: false, error: `rejected: ${pre.reason}` };
+  }
+
+  const { data, error } = await supabase
+    .from('gps_reports')
+    .insert([
+      {
+        session_id: input.sessionId,
+        train_id: input.trainId ?? null,
+        lat: input.lat,
+        lng: input.lng,
+        accuracy_meters: input.accuracyMeters ?? null,
+        speed_kmh: input.speedKmh ?? null,
+        heading_deg: input.headingDeg ?? null,
+        device_ts: new Date(input.deviceTs * 1000).toISOString(),
+        source: 'passenger',
+        validation_status: 'pending',
+      },
+    ])
+    .select()
+    .single();
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+/** Start an opt-in tracking session. Returns the session id or null. */
+export async function startTrackingSession(trainId?: string | null, routeKey?: string | null): Promise<{ ok: boolean; sessionId?: string; error?: string }> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    return { ok: false, error: 'not-authenticated' };
+  }
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(); // 24h default
+  const { data, error } = await supabase
+    .from('tracking_sessions')
+    .insert([{ user_id: user.id, train_id: trainId ?? null, route_key: routeKey ?? null, status: 'active', expires_at: expiresAt }])
+    .select('id')
+    .single();
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, sessionId: data.id };
+}
+
+/** Stop an active tracking session. */
+export async function stopTrackingSession(sessionId: string): Promise<{ ok: boolean; error?: string }> {
+  const { error } = await supabase
+    .from('tracking_sessions')
+    .update({ status: 'stopped', stopped_at: new Date().toISOString() })
+    .eq('id', sessionId);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
 /* ---------- i18n ---------- */
 export const STR = {
   en: {
@@ -262,7 +346,7 @@ export const STR = {
     searchTrainsHint: 'Search by train name or number', noMatch: 'No trains match your search.',
     passedStation: 'Passed', enRoute: 'En route', notStarted: 'Not started',
     admin: 'Admin', dashboard: 'Dashboard', audit: 'Audit Log',
-    signin: 'Sign In', signup: 'Sign Up',
+    signin: 'Sign In', signup: 'Sign Up', signInFailed: 'Sign in failed',
     /* Auth screens */
     welcome: 'Welcome', welcomeBn: 'স্বাগতম', journeyStarts: 'Your Journey Starts Here',
     journeyStartsBn: 'আপনার যাত্রা শুরু হচ্ছে', discoverTrains: 'Discover trains, explore routes and stay connected throughout your journey.',
@@ -353,7 +437,7 @@ export const STR = {
     searchTrainsHint: 'ট্রেনের নাম বা নম্বর দিয়ে খুঁজুন', noMatch: 'আপনার অনুসন্ধানের সাথে কোনো ট্রেন মিলছে না।',
     passedStation: 'অতিক্রান্ত', enRoute: 'চলমান', notStarted: 'শুরু হয়নি',
     admin: 'অ্যাডমিন', dashboard: 'ড্যাশবোর্ড', audit: 'অডিট লগ',
-    signin: 'সাইন ইন', signup: 'সাইন আপ',
+    signin: 'সাইন ইন', signup: 'সাইন আপ', signInFailed: 'সাইন ইন ব্যর্থ হয়েছে',
     /* Auth screens */
     welcome: 'স্বাগতম', welcomeBn: 'স্বাগতম', journeyStarts: 'আপনার যাত্রা শুরু হচ্ছে',
     journeyStartsBn: 'আপনার যাত্রা শুরু হচ্ছে', discoverTrains: 'ট্রেন খুঁজুন, রুট অন্বেষণ করুন এবং আপনার যাত্রার সময় সংযুক্ত থাকুন।',

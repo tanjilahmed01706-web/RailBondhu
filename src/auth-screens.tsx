@@ -1,9 +1,11 @@
 /* ---------- Auth & Profile Screens (RailBondhu) ---------- */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertCircle, ArrowLeft, Bell, Bookmark, ChevronLeft, ChevronRight, Clock, Globe, LogOut, Mail,
+  AlertCircle, ArrowLeft, Bell, Bookmark, ChevronLeft, ChevronRight, Clock, Globe, LogOut,
   MapPin, Moon, Sun, Shield, ShieldCheck, Star, Trash2, User, UserCheck, UserX,
 } from 'lucide-react';
+import { Button, Box, Typography } from '@mui/material';
+import { IconMail, IconLock, IconClock, IconBell } from './icons';
 import type { Lang, StrKey } from './data';
 import { STR, bnNum, fmtDate } from './data';
 import { supabase, getProfile, upsertProfile, uploadAvatar, type Profile } from './lib/supabase';
@@ -94,12 +96,12 @@ export function WelcomeScreen({ lang, t, nav }: { lang: Lang; t: TFunc; nav: Aut
         <Divider text={t('orContinueWith')} />
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-          <button className="btn-navy" style={{ padding: '15px 24px', fontSize: 15, borderRadius: 16 }} onClick={() => nav.go('login')}>
+          <Button variant="contained" size="large" fullWidth onClick={() => nav.go('login')} sx={{ px: 3, py: 1.5, fontSize: 15, borderRadius: 16 }}>
             {t('signIn')}
-          </button>
-          <button className="btn-ghost" style={{ padding: '14px 24px', fontSize: 15, borderRadius: 16 }} onClick={() => nav.go('register')}>
+          </Button>
+          <Button variant="outlined" size="large" fullWidth onClick={() => nav.go('register')} sx={{ px: 3, py: 1.5, fontSize: 15, borderRadius: 16 }}>
             {t('createAccount')}
-          </button>
+          </Button>
         </div>
 
         {authError && <ValidationMessage message={authError} type="error" />}
@@ -171,25 +173,34 @@ export function LoginScreen({ lang, t, nav }: { lang: Lang; t: TFunc; nav: AuthN
         <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: 'var(--text)' }}>{t('welcomeBack')}</h2>
         <p style={{ margin: '4px 0 0', fontSize: 14, color: 'var(--text2)' }}>{t('signInSubtitle')}</p>
 
+        {error && (
+          <div role="alert" tabIndex={-1} aria-labelledby="login-error-title" style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12.5, color: 'var(--red)', marginBottom: 10 }}>
+            <AlertCircle size={14} />
+            <div>
+              <h2 id="login-error-title" style={{ margin: 0, fontSize: 14, fontWeight: 800, color: 'var(--red)' }}>{t('signInFailed')}</h2>
+              <span>{error}</span>
+            </div>
+          </div>
+        )}
         <form onSubmit={handleEmailSignIn} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <AuthField
             label={t('email')} value={email} onChange={setEmail} type="email"
-            placeholder="you@example.com" icon={<Mail size={16} />} error={error && !password ? error : undefined} disabled={loading}
+            placeholder="you@example.com" icon={<IconMail size={16} color="var(--teal)" />} error={error && !password ? error : undefined} disabled={loading}
+            autoComplete="email"
           />
           <AuthPasswordField
             label={t('password')} value={password} onChange={setPassword}
             placeholder="••••••••" error={error && password ? error : undefined} disabled={loading}
+            autoComplete="current-password"
           />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
             <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ width: 16, height: 16, accentColor: 'var(--teal)', flexShrink: 0 }} />
             <span style={{ color: 'var(--text2)' }}>{t('rememberMe')}</span>
           </div>
-          <button className="btn-primary" disabled={loading || !email || !password} style={{ padding: '12px', fontSize: 15, fontWeight: 700 }}>
+          <Button variant="contained" size="large" disabled={loading || !email || !password} onClick={handleEmailSignIn} sx={{ px: 3, py: 1.25, fontSize: 15, borderRadius: 16 }}>
             {loading ? t('loading') : t('signInButton')}
-          </button>
+          </Button>
         </form>
-
-        {error && <ValidationMessage message={error} type="error" />}
 
         <Divider text={t('orContinueWith')} />
 
@@ -294,12 +305,12 @@ export function RegisterScreen({ lang, t, nav }: { lang: Lang; t: TFunc; nav: Au
           />
           <AuthField
             label={t('emailAddress')} value={email} onChange={setEmail} type="email"
-            placeholder="you@example.com" icon={<Mail size={16} />} error={error && !email ? error : undefined} disabled={loading}
+            placeholder="you@example.com" icon={<IconMail size={16} color="var(--teal)" />} error={error && !email ? error : undefined} disabled={loading}
           />
           <AuthField
             label={t('phoneNumber')} value={phone} onChange={setPhone} type="tel"
-            placeholder="1XXX-XXXXXX" icon={<MapPin size={16} />} disabled={loading}
-            prefix={<><span aria-hidden>🇧🇩</span><span>+880</span></>}
+            placeholder="1XXX-XXXXXX" icon={<IconLock size={16} color="var(--teal)" />} disabled={loading}
+            prefix={<span>+880</span>}
           />
           <AuthPasswordField
             label={t('password')} value={password} onChange={setPassword}
@@ -310,9 +321,9 @@ export function RegisterScreen({ lang, t, nav }: { lang: Lang; t: TFunc; nav: Au
             placeholder="••••••••" error={error && password !== confirmPassword ? t('passwordsMustMatch') : undefined} disabled={loading}
           />
           <ConsentRow checked={consent} onChange={setConsent} t={t} lang={lang} />
-          <button className="btn-primary" disabled={loading || !consent} style={{ padding: '12px', fontSize: 15, fontWeight: 700 }}>
+          <Button variant="contained" size="large" disabled={loading || !consent} onClick={handleRegister} sx={{ px: 3, py: 1.25, fontSize: 15, borderRadius: 16 }}>
             {loading ? t('loading') : t('createAccountButton')}
-          </button>
+          </Button>
         </form>
 
         {error && <ValidationMessage message={error} type="error" />}
@@ -355,13 +366,13 @@ export function ForgotPasswordScreen({ lang, t, nav }: { lang: Lang; t: TFunc; n
     return (
       <div className="screen-scroll" style={{ padding: '2px 18px 26px', display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
         <div style={{ width: 64, height: 64, borderRadius: 32, background: 'var(--surface2)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
-          <Mail size={28} color="var(--teal)" />
+          <IconMail size={28} color="var(--teal)" />
         </div>
         <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: 'var(--text)' }}>{t('verifyEmail')}</h2>
         <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6, maxWidth: 280, margin: '8px 0 20px' }}>
           {t('verifyEmailSub')} <strong style={{ color: 'var(--text)' }}>{email}</strong>.
         </p>
-        <button className="btn-ghost" onClick={() => nav.go('login')} style={{ padding: '10px 24px' }}>{t('backToLogin')}</button>
+        <Button variant="outlined" size="large" onClick={() => nav.go('login')} sx={{ px: 2, py: 1, fontSize: 13, borderRadius: 14, minWidth: 160 }}>{t('backToLogin')}</Button>
       </div>
     );
   }
@@ -389,11 +400,11 @@ export function ForgotPasswordScreen({ lang, t, nav }: { lang: Lang; t: TFunc; n
           <form onSubmit={handleSend} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <AuthField
               label={t('email')} value={email} onChange={setEmail} type="email"
-              placeholder="you@example.com" icon={<Mail size={16} />} error={error ? error : undefined} disabled={loading}
+              placeholder="you@example.com" icon={<IconMail size={16} color="var(--teal)" />} error={error ? error : undefined} disabled={loading}
             />
-            <button className="btn-primary" disabled={loading || !email} style={{ padding: '12px', fontSize: 15, fontWeight: 700 }}>
+            <Button variant="contained" size="large" disabled={loading || !email} onClick={handleSend} sx={{ px: 3, py: 1.25, fontSize: 15, borderRadius: 16 }}>
               {loading ? t('loading') : t('sendResetLink')}
-            </button>
+            </Button>
           </form>
 
           {error && <ValidationMessage message={error} type="error" />}
@@ -448,7 +459,7 @@ export function VerifyEmailScreen({ lang, t, nav }: { lang: Lang; t: TFunc; nav:
         </div>
         <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: 'var(--text)' }}>{t('emailVerified')}</h2>
         <p style={{ fontSize: 14, color: 'var(--text2)', marginBottom: 20 }}>{t('accountCreatedSuccess')}</p>
-        <button className="btn-primary" onClick={() => nav.go('profile')} style={{ padding: '12px 24px' }}>{t('signInButton')}</button>
+        <Button variant="contained" size="large" onClick={() => nav.go('profile')} sx={{ px: 3, py: 1.25, borderRadius: 16, minWidth: 200 }}>{t('signInButton')}</Button>
       </div>
     );
   }
@@ -471,9 +482,9 @@ export function VerifyEmailScreen({ lang, t, nav }: { lang: Lang; t: TFunc; nav:
       <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6, maxWidth: 280, margin: '8px 0 20px' }}>
         {t('verifyEmailSub')}
       </p>
-      <button className="btn-primary" disabled={loading} onClick={handleResend} style={{ padding: '12px 24px', fontSize: 15 }}>
+      <Button variant="contained" size="large" disabled={loading} onClick={handleResend} sx={{ px: 3, py: 1.25, fontSize: 15, borderRadius: 16, minWidth: 200 }}>
         {loading ? t('loading') : t('resendVerification')}
-      </button>
+      </Button>
       <div style={{ display: 'flex', gap: 12, fontSize: 13, color: 'var(--text2)' }}>
         <a onClick={() => nav.go('change-email')} style={{ color: 'var(--teal)', textDecoration: 'underline', cursor: 'pointer' }}>{t('changeEmail')}</a>
         <span style={{ color: 'var(--text3)' }}>·</span>
@@ -492,7 +503,9 @@ export function ProfileScreen({ lang, t, nav, user, profile, savedCount, recentC
   return (
     <div className="screen-scroll" style={{ padding: '2px 18px 26px', display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <button className="icon-btn" onClick={() => nav.goBack()} aria-label="Back"><ChevronLeft size={22} /></button>
+        <Button size="small" variant="outlined" onClick={() => nav.goBack()} aria-label="Back" sx={{ px: 1, py: 0.5, borderRadius: 12, minWidth: 0 }}>
+          <ChevronLeft size={20} /> Back
+        </Button>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 800, fontSize: 18, color: 'var(--text)' }}>{t('userProfile')}</div>
           <div style={{ fontSize: 12, color: 'var(--text2)' }}>{t('myTravelActivity')}</div>
@@ -520,9 +533,9 @@ export function ProfileScreen({ lang, t, nav, user, profile, savedCount, recentC
             </div>
             <div style={{ fontSize: 13, color: '#bcd6ee', marginTop: 2 }}>{user?.email ?? '—'}</div>
           </div>
-          <button className="btn-ghost" style={{ padding: '8px 14px', fontSize: 13 }} onClick={() => nav.go('edit-profile')}>
+          <Button variant="outlined" size="small" onClick={() => nav.go('edit-profile')} sx={{ px: 1.5, py: 0.75, fontSize: 13, borderRadius: 12, minWidth: 0 }}>
             {t('editProfile')}
-          </button>
+          </Button>
         </div>
         <div style={{ display: 'flex', gap: 10, fontSize: 11.5, color: '#bcd6ee', marginTop: 10 }}>
           <span>{t('emailLabel')}: {user?.email ?? '—'}</span>
@@ -538,7 +551,7 @@ export function ProfileScreen({ lang, t, nav, user, profile, savedCount, recentC
         {[
           { label: t('savedTrains'), icon: <Bookmark size={18} />, value: bnNum(savedCount, lang), sub: savedCount === 0 ? t('emptySaved') : `${bnNum(savedCount, lang)}` },
           { label: t('savedStations'), icon: <MapPin size={18} />, value: bnNum(0, lang), sub: t('emptySaved') },
-          { label: t('recentSearches'), icon: <Clock size={18} />, value: bnNum(recentCount, lang), sub: recentCount === 0 ? t('noResultsSub') : `${bnNum(recentCount, lang)}` },
+          { label: t('recentSearches'), icon: <IconClock size={18} color="var(--teal)" />, value: bnNum(recentCount, lang), sub: recentCount === 0 ? t('noResultsSub') : `${bnNum(recentCount, lang)}` },
           { label: t('myJourneys'), icon: <Shield size={18} />, value: bnNum(journeyCount, lang), sub: journeyCount === 0 ? t('emptySaved') : `${bnNum(journeyCount, lang)}` },
         ].map((item, i) => (
           <div key={i} className="card" style={{ padding: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -557,17 +570,15 @@ export function ProfileScreen({ lang, t, nav, user, profile, savedCount, recentC
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
         {[
           { label: t('savedTrains'), icon: <Bookmark size={18} />, onClick: () => nav.go('saved') },
-          { label: t('notificationsLabel'), icon: <Bell size={18} />, onClick: () => nav.go('settings') },
+          { label: t('notificationsLabel'), icon: <IconBell size={18} color="var(--teal)" />, onClick: () => nav.go('settings') },
           { label: t('privacySecurity'), icon: <ShieldCheck size={18} />, onClick: () => nav.go('security') },
           { label: t('settingsTitle'), icon: <Globe size={18} />, onClick: () => nav.go('settings') },
         ].map((item, i) => (
-          <button key={i} className="card" style={{ padding: 14, display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left' }} onClick={item.onClick}>
-            <div style={{ width: 40, height: 40, borderRadius: 10, background: 'var(--surface2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teal)', flexShrink: 0 }}>{item.icon}</div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--text)' }}>{item.label}</div>
-            </div>
-            <ChevronRight size={16} color="var(--text3)" />
-          </button>
+          <Button key={i} variant="outlined" size="large" onClick={item.onClick} sx={{ px: 2, py: 1.5, borderRadius: 14, minWidth: 0, justifyContent: 'flex-start', textAlign: 'left', '& .MuiButton-startIcon': { mr: 1 } }}>
+            <Box sx={{ width: 40, height: 40, borderRadius: 10, background: 'var(--surface2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teal)', flexShrink: 0, mr: 1 }}>{item.icon}</Box>
+            <Box sx={{ flex: 1, minWidth: 0 }}><Typography variant="body2" sx={{ fontWeight: 700, fontSize: 14, color: 'var(--text)', mb: 0 }}>{item.label}</Typography></Box>
+            <ChevronRight size={16} style={{ color: 'var(--text3)', marginLeft: 'auto' }} />
+          </Button>
         ))}
       </div>
 
@@ -649,7 +660,9 @@ export function EditProfileScreen({ lang, t, nav, user, profile }: { lang: Lang;
   return (
     <div className="screen-scroll" style={{ padding: '2px 18px 26px', display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <button className="icon-btn" onClick={() => nav.goBack()} aria-label="Back"><ChevronLeft size={22} /></button>
+        <Button size="small" variant="outlined" onClick={() => nav.goBack()} aria-label="Back" sx={{ px: 1, py: 0.5, borderRadius: 12, minWidth: 0 }}>
+          <ChevronLeft size={20} /> Back
+        </Button>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 800, fontSize: 18, color: 'var(--text)' }}>{t('editProfileTitle')}</div>
           <div style={{ fontSize: 12, color: 'var(--text2)' }}>{t('accountInformation')}</div>
@@ -666,12 +679,12 @@ export function EditProfileScreen({ lang, t, nav, user, profile }: { lang: Lang;
           />
           <AuthField
             label={t('emailLabel')} value={user?.email ?? ''} onChange={() => {}} placeholder="Read-only"
-            icon={<Mail size={16} />} disabled
+            icon={<IconMail size={16} color="var(--teal)" />} disabled
           />
           <div style={{ fontSize: 11, color: 'var(--text3)', marginTop: -6 }}>{t('emailReadOnly')}</div>
           <AuthField
             label={t('phoneNumber')} value={phone} onChange={setPhone} type="tel"
-            placeholder="+880 1XXX-XXXXXX" icon={<MapPin size={16} />} disabled={loading}
+            placeholder="+880 1XXX-XXXXXX" icon={<IconLock size={16} color="var(--teal)" />} disabled={loading}
           />
           <div style={{ fontSize: 11, color: 'var(--text3)', marginTop: -6 }}>{t('phoneVerification')}</div>
 
@@ -679,18 +692,9 @@ export function EditProfileScreen({ lang, t, nav, user, profile }: { lang: Lang;
             <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--text3)' }}>{t('preferredLanguage')}</label>
             <div style={{ display: 'flex', gap: 8 }}>
               {(['en', 'bn'] as const).map(code => (
-                <button
-                  key={code}
-                  onClick={() => setLanguage(code)}
-                  style={{
-                    flex: 1, padding: '10px 12px', borderRadius: 10,
-                    border: `1px solid ${language === code ? 'var(--teal)' : 'var(--border)'}`,
-                    background: language === code ? 'rgba(0,191,166,.1)' : 'var(--surface)',
-                    color: 'var(--text)', fontSize: 14, fontWeight: language === code ? 800 : 600,
-                  }}
-                >
+                <Button key={code} variant="outlined" size="small" onClick={() => setLanguage(code)} sx={{ flex: 1, px: 1, py: 1, borderRadius: 10, fontSize: 14, fontWeight: language === code ? 800 : 600, borderColor: language === code ? 'primary.main' : 'divider', color: language === code ? 'primary.main' : 'text.secondary', backgroundColor: language === code ? 'rgba(0,191,166,.1)' : 'transparent', '&:hover': { backgroundColor: language === code ? 'rgba(0,191,166,.15)' : 'rgba(0,0,0,.04)' } }}>
                   {code === 'bn' ? 'বাংলা' : 'English'}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -699,27 +703,18 @@ export function EditProfileScreen({ lang, t, nav, user, profile }: { lang: Lang;
             <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--text3)' }}>{t('theme')}</label>
             <div style={{ display: 'flex', gap: 8 }}>
               {(['system', 'light', 'dark'] as const).map(code => (
-                <button
-                  key={code}
-                  onClick={() => setTheme(code)}
-                  style={{
-                    flex: 1, padding: '10px 12px', borderRadius: 10,
-                    border: `1px solid ${theme === code ? 'var(--teal)' : 'var(--border)'}`,
-                    background: theme === code ? 'rgba(0,191,166,.1)' : 'var(--surface)',
-                    color: 'var(--text)', fontSize: 14, fontWeight: theme === code ? 800 : 600,
-                  }}
-                >
+                <Button key={code} variant="outlined" size="small" onClick={() => setTheme(code)} sx={{ flex: 1, px: 1, py: 1, borderRadius: 10, fontSize: 14, fontWeight: theme === code ? 800 : 600, borderColor: theme === code ? 'primary.main' : 'divider', color: theme === code ? 'primary.main' : 'text.secondary', backgroundColor: theme === code ? 'rgba(0,191,166,.1)' : 'transparent', '&:hover': { backgroundColor: theme === code ? 'rgba(0,191,166,.15)' : 'rgba(0,0,0,.04)' } }}>
                   {code === 'system' ? t('themeSystem') : code === 'light' ? t('themeLight') : t('themeDark')}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
 
           <div style={{ fontSize: 11, color: 'var(--text3)', marginTop: -6 }}>{t('optionalPreferences')}</div>
 
-          <button className="btn-primary" disabled={loading} style={{ padding: '12px', fontSize: 15, fontWeight: 700 }}>
+          <Button variant="contained" size="large" disabled={loading} onClick={handleSave} sx={{ px: 3, py: 1.25, fontSize: 15, borderRadius: 16 }}>
             {loading ? t('uploadProgress') : t('saveChanges')}
-          </button>
+          </Button>
         </form>
 
         {error && <ValidationMessage message={error} type="error" />}
@@ -798,9 +793,9 @@ export function SecurityScreen({ lang, t, nav, user }: { lang: Lang; t: TFunc; n
             label={t('confirmNewPassword')} value={confirmNewPassword} onChange={setConfirmNewPassword}
             placeholder="••••••••" disabled={loading}
           />
-          <button className="btn-primary" disabled={loading || !currentPassword || !newPassword || newPassword !== confirmNewPassword} style={{ padding: '12px', fontSize: 15, fontWeight: 700 }}>
+          <Button variant="contained" size="large" disabled={loading || !currentPassword || !newPassword || newPassword !== confirmNewPassword} onClick={handleChangePassword} sx={{ px: 3, py: 1.25, fontSize: 15, borderRadius: 16 }}>
             {loading ? t('loading') : t('updatePassword')}
-          </button>
+          </Button>
         </form>
         {error && <ValidationMessage message={error} type="error" />}
         {success && <ValidationMessage message={success} type="success" />}
@@ -825,14 +820,14 @@ export function SecurityScreen({ lang, t, nav, user }: { lang: Lang; t: TFunc; n
       </div>
 
       {/* Sign Out */}
-      <button className="btn-ghost" style={{ color: 'var(--red)', borderColor: 'var(--red)', width: '100%', padding: '12px', fontSize: 15, fontWeight: 700 }} onClick={() => nav.signOut()}>
-        <LogOut size={18} /> {t('signOut')}
-      </button>
+      <Button variant="outlined" size="large" color="error" onClick={() => nav.signOut()} sx={{ width: '100%', px: 3, py: 1.25, fontSize: 15, borderRadius: 16, borderColor: 'var(--red)', color: 'var(--red)', '&:hover': { borderColor: 'var(--red)', backgroundColor: 'rgba(255,86,48,.08)' } }}>
+        <LogOut size={18} style={{ marginRight: 8 }} /> {t('signOut')}
+      </Button>
 
       {/* Delete Account */}
-      <button className="btn-ghost" style={{ color: 'var(--red)', borderColor: 'var(--red)', width: '100%', padding: '12px', fontSize: 15, fontWeight: 700, marginTop: 8 }} onClick={() => setDeleteConfirm(true)}>
-        <Trash2 size={18} /> {t('deleteAccount')}
-      </button>
+      <Button variant="outlined" size="large" color="error" onClick={() => setDeleteConfirm(true)} sx={{ width: '100%', px: 3, py: 1.25, fontSize: 15, borderRadius: 16, marginTop: 8, borderColor: 'var(--red)', color: 'var(--red)', '&:hover': { borderColor: 'var(--red)', backgroundColor: 'rgba(255,86,48,.08)' } }}>
+        <Trash2 size={18} style={{ marginRight: 8 }} /> {t('deleteAccount')}
+      </Button>
 
       {deleteConfirm && (
         <div className="modal-back" onClick={() => setDeleteConfirm(false)}>
@@ -842,8 +837,8 @@ export function SecurityScreen({ lang, t, nav, user }: { lang: Lang; t: TFunc; n
               <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--text)' }}>{t('deleteAccountTitle')}</div>
               <p style={{ fontSize: 13.5, color: 'var(--text2)', lineHeight: 1.6, margin: '8px 0 20px' }}>{t('deleteAccountSub')}</p>
               <div style={{ display: 'flex', gap: 10, width: '100%' }}>
-                <button className="btn-ghost" style={{ flex: 1 }} onClick={() => setDeleteConfirm(false)}>{t('cancel')}</button>
-                <button className="btn-primary" style={{ flex: 1, background: 'linear-gradient(90deg,#e53935,#c62828)', boxShadow: '0 10px 22px rgba(229,57,53,.3)' }} onClick={handleDeleteAccount}>{t('confirmDelete')}</button>
+                <Button variant="outlined" size="large" onClick={() => setDeleteConfirm(false)} sx={{ flex: 1, px: 2, py: 1.25, borderRadius: 14, fontSize: 14 }}>{t('cancel')}</Button>
+                <Button variant="contained" size="large" onClick={handleDeleteAccount} sx={{ flex: 1, px: 2, py: 1.25, borderRadius: 14, fontSize: 14, background: 'linear-gradient(135deg,#FF5630,#e53935)', color: '#fff', boxShadow: '0 8px 20px rgba(255,86,48,.35)', '&:hover': { background: 'linear-gradient(135deg,#e53935,#FF5630)', boxShadow: '0 12px 28px rgba(255,86,48,.45)' }, '&:active': { transform: 'scale(.985)' } }}>{t('confirmDelete')}</Button>
               </div>
             </div>
           </div>
@@ -873,12 +868,8 @@ export function LoggedOutScreen({ lang, t, nav }: { lang: Lang; t: TFunc; nav: A
         </div>
         <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: '.01em' }}>{t('loggedOutTitle')}</div>
         <p style={{ fontSize: 14, color: '#a9c4de', lineHeight: 1.65, margin: '10px 0 34px', maxWidth: 260 }}>{t('loggedOutSub')}</p>
-        <button className="btn-primary" style={{ width: '100%', maxWidth: 280, padding: '14px 24px', fontSize: 15 }} onClick={() => nav.go('home')}>
-          {t('backToHome')}
-        </button>
-        <button className="btn-ghost" style={{ width: '100%', maxWidth: 280, padding: '12px 24px', fontSize: 14, marginTop: 12, background: 'rgba(255,255,255,.08)', borderColor: 'rgba(255,255,255,.18)', color: '#eaf4ff' }} onClick={() => nav.go('login')}>
-          {t('signIn')}
-        </button>
+        <Button variant="contained" size="large" onClick={() => nav.go('home')} sx={{ width: '100%', maxWidth: 280, px: 3, py: 1.5, fontSize: 15, borderRadius: 16 }}>{t('backToHome')}</Button>
+        <Button variant="outlined" size="large" onClick={() => nav.go('login')} sx={{ width: '100%', maxWidth: 280, px: 3, py: 1.5, fontSize: 14, borderRadius: 16, marginTop: 12, borderColor: 'rgba(255,255,255,.35)', color: '#eaf4ff', '&:hover': { borderColor: '#fff', backgroundColor: 'rgba(255,255,255,.1)' } }}>{t('signIn')}</Button>
       </div>
       <div style={{ position: 'absolute', bottom: 26, left: 0, right: 0, textAlign: 'center', fontSize: 11, color: '#6f8dab' }}>
         RailBondhu · {lang === 'bn' ? 'রেলবন্ধু' : 'Your Train. Your Journey. Live.'}

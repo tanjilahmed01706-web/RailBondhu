@@ -1,0 +1,961 @@
+{
+  "@appTitle": {
+    "description": "Product name in English (kept as-is in Bangla locale)"
+  },
+  "@appTitleBn": {
+    "description": "Product name in Bengali"
+  },
+  "@tagline": {
+    "description": "English tagline"
+  },
+  "@taglineBn": {
+    "description": "Bengali tagline"
+  },
+  "@home": {
+    "description": "Bottom nav label"
+  },
+  "@map": {
+    "description": "Bottom nav label"
+  },
+  "@saved": {
+    "description": "Bottom nav label"
+  },
+  "@settings": {
+    "description": "Bottom nav label"
+  },
+  "@admin": {
+    "description": "Bottom nav label"
+  },
+  "@searchPlaceholder": {
+    "description": "Search field placeholder"
+  },
+  "@from": {
+    "description": "Origin station label"
+  },
+  "@to": {
+    "description": "Destination station label"
+  },
+  "@date": {
+    "description": "Journey date label"
+  },
+  "@searchTrains": {
+    "description": "Search button label"
+  },
+  "@onTime": {
+    "description": "Train status value"
+  },
+  "@delayed": {
+    "description": "Train status value"
+  },
+  "@confOperator": {
+    "description": "Confidence label for operator-provided data"
+  },
+  "@confPassenger": {
+    "description": "Confidence label for passenger-reported data"
+  },
+  "@demoData": {
+    "description": "Demo data warning label"
+  },
+  "@demoNote": {
+    "description": "Demo data explanatory note"
+  },
+  "@trackLive": {
+    "description": "Track live button label"
+  },
+  "@viewOnMap": {
+    "description": "View station on map label"
+  },
+  "@language": {
+    "description": "Settings language label"
+  },
+  "@theme": {
+    "description": "Settings theme label"
+  },
+  "@notifications": {
+    "description": "Settings notifications label"
+  },
+  "@locationAccess": {
+    "description": "Settings location permission label"
+  },
+  "@privacy": {
+    "description": "Settings privacy label"
+  },
+  "@help": {
+    "description": "Settings help label"
+  },
+  "@aboutApp": {
+    "description": "Settings about label"
+  },
+  "@logout": {
+    "description": "Sign out label"
+  },
+  "@login": {
+    "description": "Sign in label"
+  },
+  "@signup": {
+    "description": "Sign up label"
+  },
+  "@getStarted": {
+    "description": "Onboarding CTA label"
+  },
+  "@skip": {
+    "description": "Skip onboarding label"
+  },
+  "@next": {
+    "description": "Next page label"
+  },
+  "@cancel": {
+    "description": "Cancel action label"
+  },
+  "@clear": {
+    "description": "Clear action label"
+  },
+  "@saveChanges": {
+    "description": "Save changes label"
+  },
+  "@confirmDelete": {
+    "description": "Confirm delete label"
+  },
+  "@retry": {
+    "description": "Retry button label"
+  },
+  "@loading": {
+    "description": "Loading indicator text"
+  },
+  "@offline": {
+    "description": "Offline state title"
+  },
+  "@offlineSub": {
+    "description": "Offline state subtitle"
+  },
+  "@noResults": {
+    "description": "Empty results title"
+  },
+  "@noResultsSub": {
+    "description": "Empty results subtitle"
+  },
+  "@serviceUnavailable": {
+    "description": "Service unavailable title"
+  },
+  "@trackingUnavailable": {
+    "description": "Tracking unavailable title"
+  },
+  "@trackingUnavailableSub": {
+    "description": "Tracking unavailable subtitle"
+  },
+  "@dashboard": {
+    "description": "Admin dashboard tab label"
+  },
+  "@audit": {
+    "description": "Admin audit tab label"
+  },
+  "@stations": {
+    "description": "Admin stations tab label"
+  },
+  "@trains": {
+    "description": "Admin trains tab label"
+  },
+  "@liveTrains": {
+    "description": "Admin live trains tab label"
+  },
+  "@welcome": {
+    "description": "Welcome heading"
+  },
+  "@journeyStarts": {
+    "description": "Welcome subheading"
+  },
+  "@discoverTrains": {
+    "description": "Welcome body text"
+  },
+  "@continueGuest": {
+    "description": "Continue as guest label"
+  },
+  "@terms": {
+    "description": "Terms link label"
+  },
+  "@welcomeBack": {
+    "description": "Login welcome heading"
+  },
+  "@signInSubtitle": {
+    "description": "Login subtitle"
+  },
+  "@email": {
+    "description": "Email field label"
+  },
+  "@password": {
+    "description": "Password field label"
+  },
+  "@signInButton": {
+    "description": "Sign in button"
+  },
+  "@createAccount": {
+    "description": "Create account heading / button"
+  },
+  "@noAccount": {
+    "description": "No account prompt"
+  },
+  "@haveAccount": {
+    "description": "Have account prompt"
+  },
+  "@signInLink": {
+    "description": "Sign in link text"
+  },
+  "@createAccountLink": {
+    "description": "Create account link text"
+  },
+  "@continueGoogle": {
+    "description": "Google sign-in button"
+  },
+  "@orContinueWith": {
+    "description": "Divider text"
+  },
+  "@fullName": {
+    "description": "Full name field label"
+  },
+  "@emailAddress": {
+    "description": "Email address field label"
+  },
+  "@phoneNumber": {
+    "description": "Phone number field label"
+  },
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "@createAccountButton": {
+    "description": "Create account button"
+  },
+  "@termsConsent": {
+    "description": "Terms consent checkbox label"
+  },
+  "@invalidCredentials": {
+    "description": "Invalid credentials error"
+  },
+  "@emailRequired": {
+    "description": "Email required error"
+  },
+  "@invalidEmail": {
+    "description": "Invalid email error"
+  },
+  "@passwordRequired": {
+    "description": "Password required error"
+  },
+  "@passwordTooShort": {
+    "description": "Password too short error"
+  },
+  "@passwordsMustMatch": {
+    "description": "Passwords must match error"
+  },
+  "@verified": {
+    "description": "Verified badge label"
+  },
+  "@myJourneys": {
+    "description": "My journeys label"
+  },
+  "@appearance": {
+    "description": "Appearance label"
+  },
+  "@profileUpdated": {
+    "description": "Profile updated success"
+  },
+  "@accountDeleted": {
+    "description": "Account deleted success"
+  },
+  "@accountCreatedSuccess": {
+    "description": "Account created success"
+  },
+  "@emailVerified": {
+    "description": "Email verified success"
+  },
+  "@networkError": {
+    "description": "Network error message"
+  },
+  "@rateLimit": {
+    "description": "Rate limit error"
+  },
+  "@expiredSession": {
+    "description": "Expired session error"
+  },
+  "@stationInfo": {
+    "description": "Station info label"
+  },
+  "@code": {
+    "description": "Station code label"
+  },
+  "@location": {
+    "description": "Station location label"
+  },
+  "@facilities": {
+    "description": "Station facilities label"
+  },
+  "@noStationTrains": {
+    "description": "No station trains title"
+  },
+  "@routeToStation": {
+    "description": "Route to station label"
+  },
+  "@popularTrains": {
+    "description": "Popular trains heading"
+  },
+  "@popularRoutes": {
+    "description": "Popular routes heading"
+  },
+  "@seeAll": {
+    "description": "See all label"
+  },
+  "@planJourney": {
+    "description": "Plan journey label"
+  },
+  "@goodMorning": {
+    "description": "Good morning greeting"
+  },
+  "@sameStation": {
+    "description": "Same station validation error"
+  },
+  "@pickStations": {
+    "description": "Pick stations validation error"
+  },
+  "@upcomingTrains": {
+    "description": "Upcoming trains heading"
+  },
+  "@guestUser": {
+    "description": "Guest user label"
+  },
+  "@guestSub": {
+    "description": "Guest subtitle"
+  },
+  "@searchTrainsHint": {
+    "description": "Search hint text"
+  },
+  "@noMatch": {
+    "description": "No match title"
+  },
+  "@noMatchBn": {
+    "description": "No match subtitle"
+  },
+  "@passedStation": {
+    "description": "Passed station state"
+  },
+  "@enRoute": {
+    "description": "En route state"
+  },
+  "@notStarted": {
+    "description": "Not started state"
+  },
+  "@searchTitle": {
+    "description": "Search screen title"
+  },
+  "@filters": {
+    "description": "Filters label"
+  },
+  "@reset": {
+    "description": "Reset label"
+  },
+  "@all": {
+    "description": "All filter label"
+  },
+  "@sendResetLink": {
+    "description": "Send reset link button"
+  },
+  "@backToLogin": {
+    "description": "Back to login link"
+  },
+  "@verifyEmail": {
+    "description": "Verify email heading"
+  },
+  "@verifyEmailSub": {
+    "description": "Verify email subtitle"
+  },
+  "@resendVerification": {
+    "description": "Resend verification button"
+  },
+  "@changeEmail": {
+    "description": "Change email link"
+  },
+  "@userProfile": {
+    "description": "User profile heading"
+  },
+  "@editProfile": {
+    "description": "Edit profile label"
+  },
+  "@myTravelActivity": {
+    "description": "My travel activity label"
+  },
+  "@savedRoutes": {
+    "description": "Saved routes label"
+  },
+  "@activeJourney": {
+    "description": "Active journey label"
+  },
+  "@journeyAlerts": {
+    "description": "Journey alerts label"
+  },
+  "@quickActions": {
+    "description": "Quick actions label"
+  },
+  "@accountInformation": {
+    "description": "Account information label"
+  },
+  "@emailReadOnly": {
+    "description": "Email read-only note"
+  },
+  "@phoneVerification": {
+    "description": "Phone verification note"
+  },
+  "@preferredLanguage": {
+    "description": "Preferred language label"
+  },
+  "@optionalPreferences": {
+    "description": "Optional preferences label"
+  },
+  "@removePhoto": {
+    "description": "Remove photo label"
+  },
+  "@uploadProgress": {
+    "description": "Uploading label"
+  },
+  "@accountSecurity": {
+    "description": "Account security label"
+  },
+  "@changePassword": {
+    "description": "Change password label"
+  },
+  "@verifiedEmail": {
+    "description": "Verified email label"
+  },
+  "@verifiedPhone": {
+    "description": "Verified phone label"
+  },
+  "@activeSessions": {
+    "description": "Active sessions label"
+  },
+  "@privacySecurity": {
+    "description": "Privacy & security label"
+  },
+  "@deleteAccount": {
+    "description": "Delete account label"
+  },
+  "@currentPassword": {
+    "description": "Current password field"
+  },
+  "@newPassword": {
+    "description": "New password field"
+  },
+  "@confirmNewPassword": {
+    "description": "Confirm new password field"
+  },
+  "@updatePassword": {
+    "description": "Update password button"
+  },
+  "@deleteAccountTitle": {
+    "description": "Delete account dialog title"
+  },
+  "@deleteAccountSub": {
+    "description": "Delete account dialog subtitle"
+  },
+  "@accountCreated": {
+    "description": "Account created label"
+  },
+  "@savedStations": {
+    "description": "Saved stations label"
+  },
+  "@name": {
+    "description": "Name label"
+  },
+  "@phoneLabel": {
+    "description": "Phone label"
+  },
+  "@editProfileTitle": {
+    "description": "Edit profile title"
+  },
+  "@loggedOutTitle": {
+    "description": "Logged out title"
+  },
+  "@loggedOutSub": {
+    "description": "Logged out subtitle"
+  },
+  "@backToHome": {
+    "description": "Back to home button"
+  },
+  "@helpSupport": {
+    "description": "Help & support label"
+  },
+  "@aboutRailBondhu": {
+    "description": "About RailBondhu label"
+  },
+  "@logoutConfirm": {
+    "description": "Logout confirm title"
+  },
+  "@logoutConfirmSub": {
+    "description": "Logout confirm subtitle"
+  },
+  "@settingsTitle": {
+    "description": "Settings title"
+  },
+  "@themeSystem": {
+    "description": "System theme option"
+  },
+  "@themeLight": {
+    "description": "Light theme option"
+  },
+  "@themeDark": {
+    "description": "Dark theme option"
+  },
+  "@notificationsLabel": {
+    "description": "Notifications label"
+  },
+  "@locationPermission": {
+    "description": "Location permission label"
+  },
+  "@privacyAndSecurity": {
+    "description": "Privacy & security label"
+  },
+  "@helpAndSupport": {
+    "description": "Help & support label"
+  },
+  "@appTitle": "RailBondhu",
+  "appTitleBn": "রেলবন্ধু",
+  "@tagline": "Your Train. Your Journey. Live.",
+  "taglineBn": "আপনার ট্রেন। আপনার যাত্রা। লাইভ।",
+  "@home": "Home",
+  "homeBn": "হোম",
+  "@map": "Map",
+  "mapBn": "ম্যাপ",
+  "@saved": "Saved",
+  "savedBn": "সংরক্ষিত",
+  "@settings": "Settings",
+  "settingsBn": "সেটিংস",
+  "@admin": "Admin",
+  "adminBn": "অ্যাডমিন",
+  "@searchPlaceholder": "Search train, station…",
+  "searchPlaceholderBn": "ট্রেন, স্টেশন খুঁজুন…",
+  "@from": "From",
+  "fromBn": "থেকে",
+  "@to": "To",
+  "toBn": "যেখানে",
+  "@date": "Date",
+  "dateBn": "তারিখ",
+  "@searchTrains": "Search Trains",
+  "searchTrainsBn": "ট্রেন খুঁজুন",
+  "@onTime": "On Time",
+  "onTimeBn": "সময়মতো",
+  "@delayed": "Delayed",
+  "delayedBn": "বিলম্বিত",
+  "@early": "Early",
+  "earlyBn": "আগে",
+  "@statusUnknown": "Status unknown",
+  "statusUnknownBn": "অজানা অবস্থা",
+  "@live": "Live",
+  "liveBn": "লাইভ",
+  "@stale": "Stale",
+  "staleBn": "পুরনো",
+  "@confidence": "Data source",
+  "confidenceBn": "তথ্যের উৎস",
+  "@confOperator": "Operator-provided",
+  "confOperatorBn": "অপারেটর প্রদত্ত",
+  "@confPassenger": "Passenger-reported",
+  "confPassengerBn": "যাত্রী রিপোর্ট",
+  "@confEstimated": "Estimated",
+  "confEstimatedBn": "আনুমানিক",
+  "@nextStation": "Next Station",
+  "nextStationBn": "পরবর্তী স্টেশন",
+  "@eta": "ETA",
+  "etaBn": "আনুমানিক পৌঁছানো",
+  "@speed": "Speed",
+  "speedBn": "গতি",
+  "@lastUpdated": "Updated",
+  "lastUpdatedBn": "আপডেট",
+  "@justNow": "just now",
+  "justNowBn": "এইমাত্র",
+  "@minAgo": "min ago",
+  "minAgoBn": "মিনিট আগে",
+  "@kmph": "km/h",
+  "kmphBn": "কিমি/ঘণ্টা",
+  "@demoData": "Demo data — not live",
+  "demoDataBn": "ডেমো ডেটা — লাইভ নয়",
+  "@demoNote": "Sample timetable for design preview. Not verified railway data.",
+  "demoNoteBn": "নকশা প্রিভিউয়ের জন্য নমুনা সময়সূচি। যাচাইকৃত রেলওয়ে ডেটা নয়।",
+  "@trackLive": "Track Live",
+  "trackLiveBn": "লাইভ ট্র্যাক করুন",
+  "@viewOnMap": "View on Map",
+  "viewOnMapBn": "ম্যাপে দেখুন",
+  "@schedule": "Schedule",
+  "scheduleBn": "সময়সূচি",
+  "@route": "Route",
+  "routeBn": "রুট",
+  "@about": "About",
+  "aboutBn": "সম্পর্কে",
+  "@trainNo": "Train No",
+  "trainNoBn": "ট্রেন নং",
+  "@category": "Category",
+  "categoryBn": "ধরন",
+  "@direction": "Direction",
+  "directionBn": "দিক",
+  "@up": "Up",
+  "upBn": "আপ",
+  "@down": "Down",
+  "downBn": "ডাউন",
+  "@operatingDays": "Operating days",
+  "operatingDaysBn": "চলাচলের দিন",
+  "@platform": "Platform",
+  "platformBn": "প্ল্যাটফর্ম",
+  "@scheduled": "Scheduled",
+  "scheduledBn": "নির্ধারিত",
+  "@estimated": "Estimated",
+  "estimatedBn": "আনুমানিক",
+  "@actual": "Actual",
+  "actualBn": "প্রকৃত",
+  "@delay": "Delay",
+  "delayBn": "বিলম্ব",
+  "@passed": "Passed",
+  "passedBn": "অতিক্রান্ত",
+  "@current": "Current",
+  "currentBn": "বর্তমান",
+  "@upcoming": "Upcoming",
+  "upcomingBn": "আসন্ন",
+  "@savedJourneys": "Saved Journeys",
+  "savedJourneysBn": "সংরক্ষিত যাত্রা",
+  "@savedTrains": "Saved Trains",
+  "savedTrainsBn": "সংরক্ষিত ট্রেন",
+  "@recentSearches": "Recent Searches",
+  "recentSearchesBn": "সাম্প্রতিক অনুসন্ধান",
+  "@clearAll": "Clear All",
+  "clearAllBn": "সব মুছুন",
+  "@trackAlerts": "Track Alerts",
+  "trackAlertsBn": "অ্যালার্ট চালু করুন",
+  "@removeSaved": "Remove",
+  "removeSavedBn": "সরান",
+  "@addSaved": "Save journey",
+  "addSavedBn": "যাত্রা সংরক্ষণ করুন",
+  "@emptySaved": "No saved journeys yet",
+  "emptySavedBn": "এখনো কোনো যাত্রা সংরক্ষিত নেই",
+  "@emptySavedSub": "Tap the bookmark on any train to save it here.",
+  "emptySavedSubBn": "যেকোনো ট্রেনে বুকমার্কে ট্যাপ করে এখানে সংরক্ষণ করুন।",
+  "@language": "Language",
+  "languageBn": "ভাষা",
+  "@theme": "Theme",
+  "themeBn": "থিম",
+  "@notifications": "Notifications",
+  "notificationsBn": "বিজ্ঞপ্তি",
+  "@locationAccess": "Location Access",
+  "locationAccessBn": "অবস্থান অনুমতি",
+  "@privacy": "Privacy & Security",
+  "privacyBn": "গোপনীয়তা ও নিরাপত্তা",
+  "@help": "Help & Support",
+  "helpBn": "সাহায্য ও সহায়তা",
+  "@aboutApp": "About RailBondhu",
+  "aboutAppBn": "রেলবন্ধু সম্পর্কে",
+  "@logout": "Log Out",
+  "logoutBn": "লগ আউট",
+  "@alwaysAllow": "Always Allow",
+  "alwaysAllowBn": "সবসময় অনুমোদিত",
+  "@denied": "Denied",
+  "deniedBn": "প্রত্যাখ্যাত",
+  "@notAsked": "Not asked",
+  "notAskedBn": "জিজ্ঞাসা করা হয়নি",
+  "@light": "Light",
+  "lightBn": "লাইট",
+  "@dark": "Dark",
+  "darkBn": "ডার্ক",
+  "@system": "System",
+  "systemBn": "সিস্টেম",
+  "@bangla": "বাংলা",
+  "@english": "English",
+  "@login": "Sign In",
+  "loginBn": "সাইন ইন",
+  "@signup": "Sign Up",
+  "signupBn": "সাইন আপ",
+  "@continueGoogle": "Continue with Google",
+  "continueGoogleBn": "গুগল দিয়ে চালু করুন",
+  "@welcomeBack": "Welcome Back!",
+  "welcomeBackBn": "ফিরে আসার জন্য স্বাগতম!",
+  "@signInSubtitle": "Sign in to continue your journey.",
+  "signInSubtitleBn": "আপনার যাত্রা চালু করতে সাইন ইন করুন।",
+  "@email": "Email",
+  "emailBn": "ইমেইল",
+  "@password": "Password",
+  "passwordBn": "পাসওয়ার্ড",
+  "@signInButton": "Sign In",
+  "signInButtonBn": "সাইন ইন",
+  "@createAccount": "Create Account",
+  "createAccountBn": "অ্যাকাউন্ট তৈরি করুন",
+  "@noAccount": "Don't have an account?",
+  "noAccountBn": "অ্যাকাউন্ট নেই?",
+  "@haveAccount": "Already have an account?",
+  "haveAccountBn": "পূর্বে অ্যাকাউন্ট আছে?",
+  "@signInLink": "Sign In",
+  "signInLinkBn": "সাইন ইন করুন",
+  "@createAccountLink": "Create Account",
+  "createAccountLinkBn": "অ্যাকাউন্ট তৈরি করুন",
+  "@invalidCredentials": "Invalid email or password.",
+  "invalidCredentialsBn": "অবৈধ ইমেইল বা পাসওয়ার্ড।",
+  "@emailRequired": "Email is required.",
+  "emailRequiredBn": "ইমেইল প্রয়োজন।",
+  "@invalidEmail": "Please enter a valid email address.",
+  "invalidEmailBn": "অনুগ্রহ করে একটি বৈধ ইমেইল ঠিকানা দিন।",
+  "@passwordRequired": "Password is required.",
+  "passwordRequiredBn": "পাসওয়ার্ড প্রয়োজন।",
+  "@passwordTooShort": "Password must be at least 6 characters.",
+  "passwordTooShortBn": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+  "@passwordsMustMatch": "Passwords must match",
+  "passwordsMustMatchBn": "পাসওয়ার্ড মিলছে না",
+  "@getStarted": "Get Started",
+  "getStartedBn": "শুরু করুন",
+  "@skip": "Skip",
+  "skipBn": "এড়িয়ে যান",
+  "@next": "Next",
+  "nextBn": "পরবর্তী",
+  "@cancel": "Cancel",
+  "cancelBn": "বাতিল",
+  "@clear": "Clear",
+  "clearBn": "মুছুন",
+  "@saveChanges": "Save Changes",
+  "saveChangesBn": "পরিবর্তন সংরক্ষণ করুন",
+  "@confirmDelete": "Confirm Delete",
+  "confirmDeleteBn": "মুছে ফেলার নিশ্চিত করুন",
+  "@retry": "Retry",
+  "retryBn": "আবার চেষ্টা করুন",
+  "@loading": "Loading…",
+  "loadingBn": "লোড হচ্ছে…",
+  "@offline": "You are offline",
+  "offlineBn": "আপনি অফলাইনে আছেন",
+  "@offlineSub": "Showing saved information. Live updates are paused.",
+  "offlineSubBn": "সংরক্ষিত তথ্য দেখানো হচ্ছে। লাইভ আপডেট বন্ধ।",
+  "@noResults": "No trains found",
+  "noResultsBn": "কোনো ট্রেন পাওয়া যায়নি",
+  "@noResultsSub": "Try a different route or date.",
+  "noResultsSubBn": "অন্য রুট বা তারিখ চেষ্টা করুন।",
+  "@serviceUnavailable": "Service unavailable",
+  "serviceUnavailableBn": "সেবা অনুপলব্দ",
+  "@trackingUnavailable": "Live tracking is not available for this train yet.",
+  "trackingUnavailableBn": "এই ট্রেনের লাইভ ট্র্যাকিং এখনো উপলব্ধ নয়।",
+  "@trackingUnavailableSub": "We will show the button here as soon as a verified position feed is connected.",
+  "trackingUnavailableSubBn": "যাচাইকৃত অবস্থান ফিড সংযুক্ত হলেই এখানে বোতামটি দেখানো হবে।",
+  "@zoomIn": "Zoom in",
+  "zoomInBn": "জুম ইন",
+  "@zoomOut": "Zoom out",
+  "zoomOutBn": "জুম আউট",
+  "@recenter": "Recenter on train",
+  "recenterBn": "ট্রেনে ফিরুন",
+  "@pauseLive": "Pause live updates",
+  "pauseLiveBn": "লাইভ বন্ধ করুন",
+  "@resumeLive": "Resume live updates",
+  "resumeLiveBn": "লাইভ চালু করুন",
+  "@notificationsOn": "On",
+  "notificationsOnBn": "চালু",
+  "@notificationsOff": "Off",
+  "notificationsOffBn": "বন্ধ",
+  "@dashboard": "Dashboard",
+  "dashboardBn": "ড্যাশবোর্ড",
+  "@audit": "Audit Log",
+  "auditBn": "অডিট লগ",
+  "@stations": "Stations",
+  "stationsBn": "স্টেশন",
+  "@trains": "Trains",
+  "trainsBn": "ট্রেন",
+  "@liveTrains": "Live Trains",
+  "liveTrainsBn": "লাইভ ট্রেন",
+  "@welcome": "Welcome",
+  "welcomeBn": "স্বাগতম",
+  "@journeyStarts": "Your Journey Starts Here",
+  "journeyStartsBn": "আপনার যাত্রা শুরু হচ্ছে",
+  "@discoverTrains": "Discover trains, explore routes and stay connected throughout your journey.",
+  "discoverTrainsBn": "ট্রেন খুঁজুন, রুট অন্বেষণ করুন এবং আপনার যাত্রার সময় সংযুক্ত থাকুন।",
+  "@continueGuest": "Continue as Guest",
+  "continueGuestBn": "অতিথি হিসাবে চালু করুন",
+  "@terms": "Terms",
+  "termsBn": "শর্তাবলী",
+  "@rememberMe": "Remember Me",
+  "rememberMeBn": "আমাকে মনে রাখুন",
+  "@forgotPassword": "Forgot Password?",
+  "forgotPasswordBn": "পাসওয়ার্ড ভুলে গেছেন?",
+  "@orContinueWith": "OR CONTINUE WITH",
+  "orContinueWithBn": "অথবা চালু করুন",
+  "@fullName": "Full Name",
+  "fullNameBn": "পুরো নাম",
+  "@emailAddress": "Email Address",
+  "emailAddressBn": "ইমেইল ঠিকানা",
+  "@phoneNumber": "Phone Number",
+  "phoneNumberBn": "ফোন নম্বর",
+  "@createAccountButton": "Create Account",
+  "createAccountButtonBn": "অ্যাকাউন্ট তৈরি করুন",
+  "@termsConsent": "I agree to the Terms and Privacy Policy",
+  "termsConsentBn": "আমি শর্তাবলী ও গোপনীয়তা নীতিতে সম্মত",
+  "@verified": "Verified",
+  "verifiedBn": "যাচাইকৃত",
+  "@myJourneys": "My Journeys",
+  "myJourneysBn": "আমার যাত্রা",
+  "@appearance": "Appearance",
+  "appearanceBn": "চেহারা",
+  "@profileUpdated": "Profile updated successfully.",
+  "profileUpdatedBn": "প্রোফাইল সফলভাবে আপডেট করা হয়েছে।",
+  "@accountDeleted": "Account deleted successfully.",
+  "accountDeletedBn": "অ্যাকাউন্ট সফলভাবে মুছে ফেলা হয়েছে।",
+  "@accountCreatedSuccess": "Account created successfully.",
+  "accountCreatedSuccessBn": "অ্যাকাউন্ট সফলভাবে তৈরি করা হয়েছে।",
+  "@emailVerified": "Email verified successfully.",
+  "emailVerifiedBn": "ইমেইল সফলভাবে যাচাই করা হয়েছে।",
+  "@networkError": "Network error. Please try again.",
+  "networkErrorBn": "নেটওয়ার্ক ত্রুটি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "@rateLimit": "Too many attempts. Please try again later.",
+  "rateLimitBn": "অতিরিক্ত চেষ্টা। পরে আবার চেষ্টা করুন।",
+  "@expiredSession": "Your session has expired. Please sign in again.",
+  "expiredSessionBn": "আপনার সেশন মেয়াদ শেষ হয়েছে। অনুগ্রহ করে সাইন ইন করুন।",
+  "@stationInfo": "Station Information",
+  "stationInfoBn": "স্টেশনের তথ্য",
+  "@code": "Code",
+  "codeBn": "কোড",
+  "@location": "Location",
+  "locationBn": "অবস্থান",
+  "@facilities": "Facilities",
+  "facilitiesBn": "সুবিধা",
+  "@noStationTrains": "No trains scheduled here right now.",
+  "noStationTrainsBn": "এখন এখানে কোনো ট্রেন নির্ধারিত নেই।",
+  "@routeToStation": "Route to station",
+  "routeToStationBn": "স্টেশনে রুট",
+  "@popularTrains": "Popular Trains",
+  "popularTrainsBn": "জনপ্রিয় ট্রেন",
+  "@popularRoutes": "Popular Routes",
+  "popularRoutesBn": "জনপ্রিয় রুট",
+  "@seeAll": "See All",
+  "seeAllBn": "সব দেখুন",
+  "@planJourney": "Plan your journey",
+  "planJourneyBn": "আপনার যাত্রা পরিকল্পনা করুন",
+  "@goodMorning": "Good Morning!",
+  "goodMorningBn": "সুপ্রভাত!",
+  "@sameStation": "From and To stations cannot be the same.",
+  "sameStationBn": "থেকে ও যেখানে স্টেশন এক হতে পারে না।",
+  "@pickStations": "Please select both stations.",
+  "pickStationsBn": "অনুগ্রহ করে দুটি স্টেশনই নির্বাচন করুন।",
+  "@upcomingTrains": "Upcoming Trains",
+  "upcomingTrainsBn": "আসন্ন ট্রেন",
+  "@guestUser": "RailBondhu User",
+  "guestUserBn": "রেলবন্ধু ব্যবহারকারী",
+  "@guestSub": "guest@railbondhu.app",
+  "guestSubBn": "guest@railbondhu.app",
+  "@searchTrainsHint": "Search by train name or number",
+  "searchTrainsHintBn": "ট্রেনের নাম বা নম্বর দিয়ে খুঁজুন",
+  "@noMatch": "No trains match your search.",
+  "noMatchBn": "আপনার অনুসন্ধানের সাথে কোনো ট্রেন মিলছে না।",
+  "@passedStation": "Passed",
+  "passedStationBn": "অতিক্রান্ত",
+  "@enRoute": "En route",
+  "enRouteBn": "চলমান",
+  "@notStarted": "Not started",
+  "notStartedBn": "শুরু হয়নি",
+  "@searchTitle": "Search Trains",
+  "searchTitleBn": "ট্রেন খুঁজুন",
+  "@filters": "Filters",
+  "filtersBn": "ফিল্টার",
+  "@reset": "Reset",
+  "resetBn": "রিসেট",
+  "@all": "All",
+  "allBn": "সব",
+  "@sendResetLink": "Send Reset Link",
+  "sendResetLinkBn": "রিসেট লিঙ্ক পাঠান",
+  "@backToLogin": "Back to Login",
+  "backToLoginBn": "লগইন স্ক্রিনে ফিরে যান",
+  "@verifyEmail": "Verify Your Email",
+  "verifyEmailBn": "আপনার ইমেইল যাচাই করুন",
+  "@verifyEmailSub": "A verification link has been sent to",
+  "verifyEmailSubBn": "একটি যাচাইকরণ লিঙ্ক পাঠানো হয়েছে",
+  "@resendVerification": "Resend Verification Email",
+  "resendVerificationBn": "যাচাইকরণ ইমেইল আবার পাঠান",
+  "@changeEmail": "Change Email",
+  "changeEmailBn": "ইমেইল পরিবর্তন করুন",
+  "@userProfile": "User Profile",
+  "userProfileBn": "ব্যবহারকারী প্রোফাইল",
+  "@editProfile": "Edit Profile",
+  "editProfileBn": "প্রোফাইল সম্পাদনা করুন",
+  "@myTravelActivity": "My Travel Activity",
+  "myTravelActivityBn": "আমার ভ্রমণ কার্যক্রম",
+  "@savedRoutes": "Saved Routes",
+  "savedRoutesBn": "সংরক্ষিত রুট",
+  "@activeJourney": "Active Journey",
+  "activeJourneyBn": "সক্রিয় যাত্রা",
+  "@journeyAlerts": "Journey Alerts",
+  "journeyAlertsBn": "যাত্রার অ্যালার্ট",
+  "@quickActions": "Quick actions",
+  "quickActionsBn": "দ্রুত কাজ",
+  "@accountInformation": "Account information",
+  "accountInformationBn": "অ্যাকাউন্ট তথ্য",
+  "@emailReadOnly": "Email (read-only)",
+  "emailReadOnlyBn": "ইমেইল (শুধুমাত্র পাঠযোগ্য)",
+  "@phoneVerification": "Phone verification",
+  "phoneVerificationBn": "ফোন যাচাইকরণ",
+  "@preferredLanguage": "Preferred language",
+  "preferredLanguageBn": "পছন্দের ভাষা",
+  "@optionalPreferences": "Optional preferences",
+  "optionalPreferencesBn": "ঐচ্ছিক পছন্দ",
+  "@removePhoto": "Remove photo",
+  "removePhotoBn": "ছবি সরান",
+  "@uploadProgress": "Uploading…",
+  "uploadProgressBn": "আপলোড হচ্ছে…",
+  "@accountSecurity": "Account Security",
+  "accountSecurityBn": "অ্যাকাউন্ট নিরাপত্তা",
+  "@changePassword": "Change Password",
+  "changePasswordBn": "পাসওয়ার্ড পরিবর্তন করুন",
+  "@verifiedEmail": "Verified Email",
+  "verifiedEmailBn": "যাচাইকৃত ইমেইল",
+  "@verifiedPhone": "Verified Phone",
+  "verifiedPhoneBn": "যাচাইকৃত ফোন",
+  "@activeSessions": "Active Sessions",
+  "activeSessionsBn": "সক্রিয় সেশন",
+  "@privacySecurity": "Privacy & Security",
+  "privacySecurityBn": "গোপনীয়তা ও নিরাপত্তা",
+  "@deleteAccount": "Delete Account",
+  "deleteAccountBn": "অ্যাকাউন্ট মুছুন",
+  "@currentPassword": "Current Password",
+  "currentPasswordBn": "বর্তমান পাসওয়ার্ড",
+  "@newPassword": "New Password",
+  "newPasswordBn": "নতুন পাসওয়ার্ড",
+  "@confirmNewPassword": "Confirm New Password",
+  "confirmNewPasswordBn": "নতুন পাসওয়ার্ড নিশ্চিত করুন",
+  "@updatePassword": "Update Password",
+  "updatePasswordBn": "পাসওয়ার্ড আপডেট করুন",
+  "@deleteAccountTitle": "Delete Account",
+  "deleteAccountTitleBn": "অ্যাকাউন্ট মুছুন",
+  "@deleteAccountSub": "This will permanently delete your account and all associated data. This cannot be undone.",
+  "deleteAccountSubBn": "এটি আপনার অ্যাকাউন্ট এবং সব সংশ্লিষ্ট ডেটা স্থায়ীভাবে মুছে ফেলবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।",
+  "@accountCreated": "Account created",
+  "accountCreatedBn": "অ্যাকাউন্ট তৈরি করা হয়েছে",
+  "@savedStations": "Saved Stations",
+  "savedStationsBn": "সংরক্ষিত স্টেশন",
+  "@name": "Name",
+  "nameBn": "নাম",
+  "@phoneLabel": "Phone",
+  "phoneLabelBn": "ফোন",
+  "@editProfileTitle": "Edit Profile",
+  "editProfileTitleBn": "প্রোফাইল সম্পাদনা করুন",
+  "@loggedOutTitle": "Logged Out",
+  "loggedOutTitleBn": "সাইন আউট হয়েছে",
+  "@loggedOutSub": "You have been successfully signed out.",
+  "loggedOutSubBn": "আপনি সফলভাবে সাইন আউট করেছেন।",
+  "@backToHome": "Back to Home",
+  "backToHomeBn": "হোমে ফিরে যান",
+  "@helpSupport": "Help & Support",
+  "helpSupportBn": "সাহায্য ও সহায়তা",
+  "@aboutRailBondhu": "About RailBondhu",
+  "aboutRailBondhuBn": "রেলবন্ধু সম্পর্কে",
+  "@logoutConfirm": "Are you sure you want to sign out?",
+  "logoutConfirmBn": "আপনি কি সাইন আউট করতে চান?",
+  "@logoutConfirmSub": "Your account and saved data will remain intact.",
+  "logoutConfirmSubBn": "আপনার অ্যাকাউন্ট এবং সংরক্ষিত ডেটা অক্ষুণ্ন থাকবে।",
+  "@settingsTitle": "Settings",
+  "settingsTitleBn": "সেটিংস",
+  "@themeSystem": "System",
+  "themeSystemBn": "সিস্টেম",
+  "@themeLight": "Light",
+  "themeLightBn": "লাইট",
+  "@themeDark": "Dark",
+  "themeDarkBn": "ডার্ক",
+  "@notificationsLabel": "Notifications",
+  "notificationsLabelBn": "বিজ্ঞপ্তি",
+  "@locationPermission": "Location permission",
+  "locationPermissionBn": "অবস্থান অনুমতি",
+  "@privacyAndSecurity": "Privacy & Security",
+  "privacyAndSecurityBn": "গোপনীয়তা ও নিরাপত্তা",
+  "@helpAndSupport": "Help & Support",
+  "helpAndSupportBn": "সাহায্য ও সহায়তা",
+  "@aboutRailBondhu": "About RailBondhu",
+  "aboutRailBondhuBn": "রেলবন্ধু সম্পর্কে"
+}

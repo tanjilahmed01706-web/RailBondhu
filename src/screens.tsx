@@ -1,10 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Bell, Menu, Search, ArrowLeftRight, CalendarDays, Map as MapIcon, TrainFront, Building2, CalendarClock,
-  ChevronRight, ChevronLeft, Bookmark, Home, Settings as SettingsIcon, Star, Clock, MapPin, Navigation,
-  Globe, Moon, Sun, Monitor, BellRing, ShieldCheck, CircleHelp, Info, LogOut, Trash2, X, Pause, Play,
-  LocateFixed, Plus, Minus, TrainTrack, BadgeCheck, WifiOff, ArrowRight, Check, Sparkles, Shield, SearchX, User,
-} from 'lucide-react';
+  Box, Button, Card, CardContent, Chip, CircularProgress, Dialog, DialogContent, DialogTitle,
+  IconButton, InputAdornment, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem,
+  Paper, Select, Skeleton, Snackbar, Switch, Tab, Tabs, TextField, Toolbar, Typography,
+} from '@mui/material';
+import { IconMenu, IconSearch2, IconArrowLeftRight, IconMapIcon, IconTrain, IconBuilding2, IconCalendarClock,
+  IconChevronRight, IconChevronLeft, IconBookmark, IconMapPin, IconNavigation,
+  IconGlobe, IconMonitor2, IconBellRing, IconShieldCheck, IconCircleHelp, IconInfo2, IconLogout2, IconTrash2, IconX2, IconPause2, IconPlay2,
+  IconLocateFixed, IconPlus2, IconMinus2, IconTrainTrack, IconBadgeCheck, IconWifiOff, IconArrowRight2, IconSparkles, IconShield2, IconSearchX, IconUser,
+  IconBell, IconSearch, IconCalendar, IconHome, IconSettings2, IconStar, IconClock, IconMoon, IconSun, IconCheck,
+} from './icons';
 import type { Train, Station, Lang, ThemeMode, StrKey } from './data';
 import { supabase } from './lib/supabase';
 import type { Database } from './lib/supabase';
@@ -89,10 +94,10 @@ export function OnboardingScreen({ lang, t, onDone }: { lang: Lang; t: T; onDone
             <div style={{ width: '100%', maxWidth: 330, display: 'flex', justifyContent: 'center' }}>
               <div style={{ position: 'relative' }}>
                 <div style={{ width: 150, height: 150, borderRadius: '50%', background: 'linear-gradient(135deg,#00bfa6,#2196f3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', boxShadow: '0 20px 40px rgba(0,191,166,.35)' }}>
-                  <BellRing size={68} />
+                  <IconBellRing size={68} />
                 </div>
-                <span style={{ position: 'absolute', top: 8, right: -6 }} className="chip chip-amber"><Clock size={11} /> ETA</span>
-                <span style={{ position: 'absolute', bottom: 14, left: -22 }} className="chip chip-green"><Check size={11} /> {t('onTime')}</span>
+                <span style={{ position: 'absolute', top: 8, right: -6 }} className="chip chip-amber"><IconClock size={11} color="#c26a00" /> ETA</span>
+                <span style={{ position: 'absolute', bottom: 14, left: -22 }} className="chip chip-green"><IconCheck size={11} color="#0d8a4c" /> {t('onTime')}</span>
               </div>
             </div>
           )}
@@ -105,7 +110,7 @@ export function OnboardingScreen({ lang, t, onDone }: { lang: Lang; t: T; onDone
           {pages.map((_, i) => <span key={i} className={i === page ? 'on' : ''} />)}
         </div>
         <button className="btn-primary" onClick={() => (page < 2 ? setPage(page + 1) : onDone())}>
-          {page < 2 ? t('next') : t('getStarted')} <ArrowRight size={18} />
+          {page < 2 ? t('next') : t('getStarted')} <IconArrowRight2 size={18} />
         </button>
       </div>
     </div>
@@ -130,41 +135,50 @@ export function AppBar({ lang, t, onBell, onMenu, title, subtitle, back, onBack 
   lang: Lang; t: T; onBell?: () => void; onMenu?: () => void; title?: string; subtitle?: string; back?: boolean; onBack?: () => void;
 }) {
   return (
-    <div className="appbar">
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 1.5, py: 1, borderBottom: 1, borderColor: 'divider' }}>
       {back ? (
-        <button className="icon-btn" onClick={onBack} aria-label="Back"><ChevronLeft size={22} /></button>
+        <IconButton size="small" onClick={onBack} aria-label="Back" sx={{ p: 1 }}>
+          <IconChevronLeft size={22} />
+        </IconButton>
       ) : (
-        <Logo size={44} />
+        <Logo size={40} />
       )}
-      <div style={{ flex: 1, minWidth: 0 }}>
-        {title && <div style={{ fontWeight: 800, fontSize: 18, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</div>}
-        {subtitle && <div style={{ fontSize: 12, color: 'var(--text2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{subtitle}</div>}
-      </div>
-      {onBell && <button className="icon-btn" onClick={onBell} aria-label={t('notifications')}><Bell size={20} /><span className="dot" /></button>}
-      {onMenu && <button className="icon-btn" onClick={onMenu} aria-label="Menu"><Menu size={20} /></button>}
-    </div>
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        {title && <Typography variant="h6" sx={{ fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', mb: 0.5 }}>{title}</Typography>}
+        {subtitle && <Typography variant="body2" sx={{ fontSize: '0.875rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', mb: 0, color: 'text.secondary' }}>{subtitle}</Typography>}
+      </Box>
+      {onBell && (
+        <IconButton size="small" onClick={onBell} aria-label={t('notifications')} sx={{ p: 1, position: 'relative' }}>
+          <IconBell size={20} />
+          <Box sx={{ position: 'absolute', top: 0, right: 0, width: 8, height: 8, borderRadius: '50%', bgcolor: 'error.main', border: '2px solid', borderColor: 'background.paper' }} />
+        </IconButton>
+      )}
+      {onMenu && <IconButton size="small" onClick={onMenu} aria-label="Menu" sx={{ p: 1 }}><IconMenu size={20} /></IconButton>}
+    </Box>
   );
 }
 
 export function BottomNav({ screen, lang, t, go, savedCount }: { screen: Screen; lang: Lang; t: T; go: (s: Screen) => void; savedCount: number }) {
   const items: { id: Screen; label: string; icon: React.ReactNode; badge?: number }[] = [
-    { id: 'home', label: t('home'), icon: <Home size={22} /> },
-    { id: 'map', label: t('map'), icon: <MapIcon size={22} /> },
-    { id: 'saved', label: t('saved'), icon: <Bookmark size={22} />, badge: savedCount },
-    { id: 'settings', label: t('settings'), icon: <SettingsIcon size={22} /> },
+    { id: 'home', label: t('home'), icon: <IconHome size={22} /> },
+    { id: 'map', label: t('map'), icon: <IconMapIcon size={22} /> },
+    { id: 'saved', label: t('saved'), icon: <IconBookmark size={22} />, badge: savedCount },
+    { id: 'settings', label: t('settings'), icon: <IconSettings2 size={22} /> },
   ];
   const activeFor = (id: Screen) =>
     id === 'home' ? ['home', 'details', 'station', 'search'].includes(screen) :
     id === 'map' ? screen === 'map' : screen === id;
   return (
-    <nav className="bottom-nav" aria-label="Primary">
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, px: 1, py: 1, borderTop: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
       {items.map(it => (
-        <button key={it.id} className={activeFor(it.id) ? 'active' : ''} onClick={() => go(it.id)} aria-current={activeFor(it.id) ? 'page' : undefined}>
-          {it.icon}{it.label}
-          {!!it.badge && <span className="nav-badge">{bnNum(it.badge, lang)}</span>}
-        </button>
+        <Button key={it.id} size="small" variant="text" onClick={() => go(it.id)} sx={{ flex: 1, minWidth: 0, textTransform: 'none', py: 1, borderRadius: 10, '&.Mui-active': { bgcolor: 'action.hover' } }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5 }}>{it.icon}
+            <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem' }}>{it.label}</Typography>
+          </Box>
+          {!!it.badge && <Box sx={{ position: 'absolute', top: 2, right: 2, minWidth: 18, height: 16, borderRadius: 8, bgcolor: 'error.main', color: 'error.contrastText', fontSize: '0.65rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', px: 0.5 }}>{bnNum(it.badge, lang)}</Box>}
+        </Button>
       ))}
-    </nav>
+    </Box>
   );
 }
 
@@ -173,23 +187,37 @@ export function SearchCard({ state, setState, lang, t, onSearch, compact }: {
 }) {
   const swap = () => setState({ fromId: state.toId, toId: state.fromId });
   return (
-    <div className="card fade-up" style={{ padding: compact ? 14 : 18 }}>
-      <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
-        <StationSelect label={t('from')} value={state.fromId} lang={lang} excludeId={state.toId} onChange={id => setState({ fromId: id })} />
-        <button className="swap-btn" onClick={swap} aria-label="Swap stations" style={{ marginBottom: 6 }}><ArrowLeftRight size={18} /></button>
-        <StationSelect label={t('to')} value={state.toId} lang={lang} excludeId={state.fromId} onChange={id => setState({ toId: id })} />
-      </div>
-      <div style={{ marginTop: 12 }}>
-        <span className="field-label">{t('date')}</span>
-        <div style={{ position: 'relative' }}>
-          <CalendarDays size={18} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--teal)', pointerEvents: 'none' }} />
-          <input type="date" className="date-input" style={{ paddingLeft: 40 }} value={state.dateISO}
-            min={toISODate(new Date())} onChange={e => e.target.value && setState({ dateISO: e.target.value })} aria-label={t('date')} />
-        </div>
-        <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 6 }}>{fmtDate(new Date(state.dateISO + 'T00:00:00'), lang)}</div>
-      </div>
-      <button className="btn-primary" style={{ marginTop: 14 }} onClick={onSearch}><Search size={19} /> {t('searchTrains')}</button>
-    </div>
+    <Card sx={{ p: compact ? 1.5 : 2, borderRadius: 3, mb: 1 }}>
+      <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-end', mb: 1.5 }}>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography variant="caption" sx={{ textTransform: 'uppercase', fontWeight: 700, fontSize: '0.7rem', mb: 0.5, color: 'text.secondary' }}>{t('from')}</Typography>
+          <StationSelect label={t('from')} value={state.fromId} lang={lang} excludeId={state.toId} onChange={id => setState({ fromId: id })} />
+        </Box>
+        <Button size="small" variant="contained" onClick={swap} sx={{ p: 1, borderRadius: '50%', minWidth: 0, height: 44, width: 44, mb: 1 }} aria-label="Swap stations">
+          <IconArrowLeftRight size={18} />
+        </Button>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography variant="caption" sx={{ textTransform: 'uppercase', fontWeight: 700, fontSize: '0.7rem', mb: 0.5, color: 'text.secondary' }}>{t('to')}</Typography>
+          <StationSelect label={t('to')} value={state.toId} lang={lang} excludeId={state.fromId} onChange={id => setState({ toId: id })} />
+        </Box>
+      </Box>
+      <Box sx={{ mb: 1 }}>
+        <Typography variant="caption" sx={{ textTransform: 'uppercase', fontWeight: 700, fontSize: '0.7rem', mb: 0.5, color: 'text.secondary' }}>{t('date')}</Typography>
+        <TextField
+          type="date"
+          size="small"
+          sx={{ minHeight: 44, borderRadius: 2, '& .MuiOutlinedInput-root': { backgroundColor: 'rgba(255,255,255,.55)', backdropFilter: 'blur(10px)' } }}
+          value={state.dateISO}
+          onChange={e => e.target.value && setState({ dateISO: e.target.value })}
+          aria-label={t('date')}
+          slotProps={{ input: { startAdornment: <InputAdornment position="start"><IconCalendar size={18} /></InputAdornment> } }}
+        />
+        <Typography variant="caption" sx={{ mt: 0.5, color: 'text.secondary' }}>{fmtDate(new Date(state.dateISO + 'T00:00:00'), lang)}</Typography>
+      </Box>
+      <Button variant="contained" size="large" fullWidth onClick={onSearch} sx={{ mt: 1, borderRadius: 2, minHeight: 48 }}>
+        <IconSearch size={19} /> {t('searchTrains')}
+      </Button>
+    </Card>
   );
 }
 
@@ -219,84 +247,92 @@ export function HomeScreen({ state, setState, lang, t, nav, toggleSave }: {
   const greeting = hour < 12 ? t('goodMorning') : lang === 'bn' ? 'শুভ অপরাহ্ন!' : 'Good Afternoon!';
 
   const quick = [
-    { label: t('liveMap'), icon: <MapIcon size={21} />, bg: 'linear-gradient(135deg,#00bfa6,#00c853)', act: () => { const tr = TRAINS.find(x => x.live); if (tr) nav.openMap(tr); } },
-    { label: t('trains'), icon: <TrainFront size={21} />, bg: 'linear-gradient(135deg,#2196f3,#1565c0)', act: () => nav.go('search') },
-    { label: t('stations'), icon: <Building2 size={21} />, bg: 'linear-gradient(135deg,#7c4dff,#512da8)', act: () => nav.openStation(state.fromId) },
-    { label: t('timetable'), icon: <CalendarClock size={21} />, bg: 'linear-gradient(135deg,#ff9800,#f4511e)', act: () => nav.go('search') },
+    { label: t('liveMap'), icon: <IconMapIcon size={21} />, bg: 'linear-gradient(135deg,#00bfa6,#00c853)', act: () => { const tr = TRAINS.find(x => x.live); if (tr) nav.openMap(tr); } },
+    { label: t('trains'), icon: <IconTrain size={21} />, bg: 'linear-gradient(135deg,#2196f3,#1565c0)', act: () => nav.go('search') },
+    { label: t('stations'), icon: <IconBuilding2 size={21} />, bg: 'linear-gradient(135deg,#7c4dff,#512da8)', act: () => nav.openStation(state.fromId) },
+    { label: t('timetable'), icon: <IconCalendarClock size={21} />, bg: 'linear-gradient(135deg,#ff9800,#f4511e)', act: () => nav.go('search') },
   ];
 
   return (
     <div className="screen-scroll">
       <AppBar lang={lang} t={t} onBell={() => nav.toast(t('notificationsOn') + ' · ' + t('trackAlerts'))} onMenu={() => nav.go('settings')} />
-      <div style={{ padding: '2px 18px 26px', display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <Box sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
         {/* Hero */}
-        <div className="fade-up" style={{ borderRadius: 24, overflow: 'hidden', background: 'linear-gradient(120deg,#062a4d,#0a3a66 55%,#065f56)', color: '#fff', padding: '18px 18px 6px', boxShadow: 'var(--shadow-lg)', position: 'relative' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 1 }}>
-            <div>
-              <div style={{ fontSize: 21, fontWeight: 800 }}>{greeting}</div>
-              <div style={{ fontSize: 13, color: '#bcd6ee', marginTop: 2 }}>{t('planJourney')}</div>
-              <div style={{ marginTop: 10 }}><DemoTag t={t} /></div>
-            </div>
-            <span className="chip" style={{ background: 'rgba(255,255,255,.14)', color: '#fff' }}><span className="live-dot" /> {t('live')}</span>
-          </div>
-          <div style={{ margin: '2px -8px 0' }}><TrainArt height={104} /></div>
-        </div>
+        <Card sx={{ borderRadius: 3, overflow: 'hidden', color: 'common.white', p: 2, mb: 1, position: 'relative', boxShadow: 'var(--shadow-lg)' }} style={{ background: 'linear-gradient(120deg,#062a4d,#0a3a66 55%,#065f56)' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 1 }}>
+            <Box>
+              <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5 }}>{greeting}</Typography>
+              <Typography variant="body2" sx={{ fontSize: '0.875rem', opacity: 0.85, mt: 0.5, mb: 1 }}>{t('planJourney')}</Typography>
+              <DemoTag t={t} />
+            </Box>
+            <Chip label={t('live')} icon={<IconCircleHelp size={14} />} size="small" sx={{ color: 'common.white', bgcolor: 'rgba(255,255,255,.14)', '& .MuiChip-icon': { color: 'common.white' } }} />
+          </Box>
+          <Box sx={{ mt: 1, mx: -1 }}><TrainArt height={104} /></Box>
+        </Card>
 
         {/* Search box */}
-        <div className="card fade-up" style={{ padding: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <Search size={19} color="var(--teal)" />
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder={t('searchPlaceholder')}
-            aria-label={t('searchPlaceholder')} style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontSize: 15, color: 'var(--text)', minWidth: 0 }} />
-          {query && <button onClick={() => setQuery('')} aria-label="Clear"><X size={17} color="var(--text3)" /></button>}
-        </div>
+        <Card sx={{ p: 1.5, display: 'flex', alignItems: 'center', gap: 1, borderRadius: 2, mb: 1 }}>
+          <IconSearch size={19} style={{ color: 'primary.main' }} />
+          <TextField
+            size="small"
+            sx={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontSize: 15, '& .MuiOutlinedInput-root': { border: 'none', background: 'transparent', boxShadow: 'none' } }}
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder={t('searchPlaceholder')}
+            aria-label={t('searchPlaceholder')}
+            slotProps={{ input: { readOnly: true } }}
+          />
+          {query && <IconButton size="small" onClick={() => setQuery('')} aria-label="Clear" sx={{ p: 0.5 }}><IconX2 size={17} /></IconButton>}
+        </Card>
 
         {/* Journey planner */}
         <SearchCard state={state} setState={setState} lang={lang} t={t} onSearch={() => nav.go('search')} />
 
         {/* Quick actions */}
-        <div className="quick-grid fade-up">
+        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 1, mb: 1 }}>
           {quick.map(q => (
-            <button key={q.label} className="quick-tile" onClick={q.act}>
-              <span className="qic" style={{ background: q.bg }}>{q.icon}</span>{q.label}
-            </button>
+            <Button key={q.label} variant="contained" size="large" onClick={q.act} sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', px: 2, py: 1.5, borderRadius: 2, textTransform: 'none', fontWeight: 700, gap: 1, background: q.bg, color: 'common.white', '&:hover': { background: q.bg, opacity: 0.9 } }}>
+              <Box sx={{ p: 0.5, borderRadius: 1, bgcolor: 'rgba(255,255,255,.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{q.icon}</Box>
+              {q.label}
+            </Button>
           ))}
-        </div>
+        </Box>
 
         {/* Popular routes */}
-        <section>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 11 }}>
-            <h3 className="section-title">{t('popularRoutes')}</h3>
-            <button className="see-all" onClick={() => nav.go('search')}>{t('seeAll')} <ChevronRight size={15} /></button>
-          </div>
-          <div style={{ display: 'flex', gap: 9, overflowX: 'auto', paddingBottom: 4, margin: '0 -18px', paddingLeft: 18, paddingRight: 18 }}>
+        <Box sx={{ mb: 0.5 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5 }}>
+            <Typography variant="h6" sx={{ fontWeight: 800, mb: 0 }}>{t('popularRoutes')}</Typography>
+            <Button size="small" variant="text" onClick={() => nav.go('search')} sx={{ p: 0, minWidth: 0 }}>{t('seeAll')} <IconChevronRight size={15} /></Button>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 0.5, overflowX: 'auto', px: -1, pb: 0.5, scrollbarWidth: 'none' }}>
             {POPULAR_ROUTES.map(([f, to]) => (
-              <button key={f + to} className="route-chip" onClick={() => { setState({ fromId: f, toId: to }); nav.go('search'); }}>
-                <MapPin size={14} color="#00bfa6" /> {lang === 'bn' ? stationById(f).bn : stationById(f).en}
-                <ArrowRight size={13} color="var(--text3)" /> {lang === 'bn' ? stationById(to).bn : stationById(to).en}
-              </button>
+              <Button key={f + to} variant="outlined" size="small" onClick={() => { setState({ fromId: f, toId: to }); nav.go('search'); }} sx={{ px: 1.5, py: 0.75, borderRadius: '999px', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
+                <IconMapPin size={14} style={{ color: 'info.main' }} /> {lang === 'bn' ? stationById(f).bn : stationById(f).en}
+                <IconArrowRight2 size={13} style={{ color: 'text.secondary' }} /> {lang === 'bn' ? stationById(to).bn : stationById(to).en}
+              </Button>
             ))}
-          </div>
-        </section>
+          </Box>
+        </Box>
 
         {/* Live / popular trains */}
-        <section>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 11 }}>
-            <h3 className="section-title">{t('liveTrains')}</h3>
-            <button className="see-all" onClick={() => nav.go('search')}>{t('seeAll')} <ChevronRight size={15} /></button>
-          </div>
-          {!online && <div style={{ marginBottom: 12 }}><ErrorState t={t} offline onRetry={load} /></div>}
+        <Box sx={{ mb: 0.5 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5 }}>
+            <Typography variant="h6" sx={{ fontWeight: 800, mb: 0 }}>{t('liveTrains')}</Typography>
+            <Button size="small" variant="text" onClick={() => nav.go('search')} sx={{ p: 0, minWidth: 0 }}>{t('seeAll')} <IconChevronRight size={15} /></Button>
+          </Box>
+          {!online && <Box sx={{ mb: 1 }}><ErrorState t={t} offline onRetry={load} /></Box>}
           {loading ? <SkeletonCards n={3} /> : error ? <ErrorState t={t} onRetry={load} /> :
             filtered.length === 0 ? <NoResults t={t} /> : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                 {filtered.map(tr => (
                   <TrainCard key={tr.id} train={tr} lang={lang} t={t} saved={state.savedIds.includes(tr.id)}
                     onToggleSave={toggleSave} onOpen={nav.openTrain} />
                 ))}
-              </div>
+              </Box>
             )}
-          <div style={{ fontSize: 11, color: 'var(--text3)', marginTop: 12, lineHeight: 1.5 }}>{t('demoNote')}</div>
-        </section>
-      </div>
+          <Typography variant="caption" sx={{ mt: 1, color: 'text.secondary' }}>{t('demoNote')}</Typography>
+        </Box>
+      </Box>
     </div>
   );
 }
@@ -334,38 +370,49 @@ export function SearchScreen({ state, setState, lang, t, nav, toggleSave }: {
   return (
     <div className="screen-scroll">
       <AppBar lang={lang} t={t} back onBack={() => nav.go('home')} title={t('searchTitle')} subtitle={`${lang === 'bn' ? stationById(state.fromId).bn : stationById(state.fromId).en} → ${lang === 'bn' ? stationById(state.toId).bn : stationById(state.toId).en}`} />
-      <div style={{ padding: '4px 18px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <Box sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
         <SearchCard state={state} setState={setState} lang={lang} t={t} onSearch={() => run()} />
-        <div className="card" style={{ padding: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <Search size={18} color="var(--teal)" />
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder={t('searchTrainsHint')} aria-label={t('searchTrainsHint')}
-            style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontSize: 14, color: 'var(--text)', minWidth: 0 }} />
-          {query && <button onClick={() => setQuery('')} aria-label="Clear"><X size={16} color="var(--text3)" /></button>}
-        </div>
-        <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 9 }}>
-            <span className="field-label" style={{ margin: 0 }}>{t('filters')}</span>
-            <button className="see-all" onClick={() => { setCat('All'); setQuery(''); }}>{t('reset')}</button>
-          </div>
-          <div className="fchips">
-            {cats.map(c => <button key={c} className={cat === c ? 'active' : ''} onClick={() => setCat(c)}>{c === 'All' ? t('all') : c}</button>)}
-          </div>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text2)' }}>
+        <Card sx={{ p: 1.5, display: 'flex', alignItems: 'center', gap: 1, borderRadius: 2, mb: 0.5 }}>
+          <IconSearch2 size={18} style={{ color: 'primary.main' }} />
+          <TextField
+            size="small"
+            sx={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', fontSize: 14, '& .MuiOutlinedInput-root': { border: 'none', background: 'transparent', boxShadow: 'none' } }}
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder={t('searchTrainsHint')}
+            aria-label={t('searchTrainsHint')}
+            slotProps={{ input: { readOnly: true } }}
+          />
+          {query && <IconButton size="small" onClick={() => setQuery('')} aria-label="Clear" sx={{ p: 0.5 }}><IconX2 size={16} /></IconButton>}
+        </Card>
+        <Box sx={{ mb: 0.5 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5 }}>
+            <Typography variant="caption" sx={{ textTransform: 'uppercase', fontWeight: 700, fontSize: '0.7rem', mb: 0, color: 'text.secondary' }}>{t('filters')}</Typography>
+            <Button size="small" variant="text" onClick={() => { setCat('All'); setQuery(''); }} sx={{ p: 0, minWidth: 0 }}>{t('reset')}</Button>
+          </Box>
+          <Box sx={{ display: 'flex', gap: 0.5, overflowX: 'auto', px: -0.5, pb: 0.5 }}>
+            {cats.map(c => (
+              <Button key={c} variant={cat === c ? 'contained' : 'outlined'} size="small" onClick={() => setCat(c)} sx={{ px: 1, py: 0.5, borderRadius: '999px', whiteSpace: 'nowrap', minWidth: 0 }}>
+                {c === 'All' ? t('all') : c}
+              </Button>
+            ))}
+          </Box>
+        </Box>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mb: 0.5 }}>
+          <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.875rem', color: 'text.secondary', whiteSpace: 'nowrap' }}>
             {loading ? t('loading') : `${bnNum(shown.length, lang)} ${lang === 'bn' ? 'টি ট্রেন' : 'trains'}`}
-          </span>
+          </Typography>
           <DemoTag t={t} />
-        </div>
+        </Box>
         {loading ? <SkeletonCards n={3} /> : error ? <ErrorState t={t} onRetry={() => run()} /> :
-          shown.length === 0 ? <EmptyState icon={<SearchX size={32} />} title={query ? t('noMatch') : t('noResults')} sub={t('noResultsSub')} /> : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          shown.length === 0 ? <EmptyState icon={<IconSearchX size={32} />} title={query ? t('noMatch') : t('noResults')} sub={t('noResultsSub')} /> : (
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               {shown.map(tr => (
                 <TrainCard key={tr.id} train={tr} lang={lang} t={t} saved={state.savedIds.includes(tr.id)} onToggleSave={toggleSave} onOpen={nav.openTrain} />
               ))}
-            </div>
+            </Box>
           )}
-      </div>
+      </Box>
     </div>
   );
 }
@@ -389,136 +436,130 @@ export function TrainDetailsScreen({ train, lang, t, nav, saved, onToggleSave, o
   return (
     <div className="screen-scroll">
       <AppBar lang={lang} t={t} back onBack={onBack} title={name} subtitle={`#${bnNum(train.no, lang)} · ${train.category}`} />
-      <div style={{ padding: '2px 18px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <Box sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
         {/* Header card */}
-        <div className="fade-up" style={{ borderRadius: 22, overflow: 'hidden', background: 'linear-gradient(120deg,#062a4d,#0a3a66 60%,#065f56)', color: '#fff', padding: '16px 18px 4px', boxShadow: 'var(--shadow-lg)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: 19, fontWeight: 800, lineHeight: 1.25 }}>{name}</div>
-              <div className="bn" style={{ fontSize: 13, color: '#8fd8ff', marginTop: 2 }}>{lang === 'bn' ? train.en : train.bn}</div>
-            </div>
-            <span className="chip" style={{ background: '#ffb300', color: '#3e2723', fontSize: 13, padding: '5px 12px' }}>#{bnNum(train.no, lang)}</span>
-          </div>
-          <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+        <Card sx={{ borderRadius: 3, overflow: 'hidden', color: 'common.white', p: 2, mb: 0.5, position: 'relative', boxShadow: 'var(--shadow-lg)' }} style={{ background: 'linear-gradient(120deg,#062a4d,#0a3a66 60%,#065f56)' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 1 }}>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography variant="h5" sx={{ fontWeight: 800, lineHeight: 1.25, mb: 0.5 }}>{name}</Typography>
+              <Typography variant="body2" sx={{ fontSize: '0.875rem', opacity: 0.85, mt: 0.5, mb: 0, color: 'common.white' }}>{lang === 'bn' ? train.en : train.bn}</Typography>
+            </Box>
+            <Chip label={`#${bnNum(train.no, lang)}`} size="small" sx={{ color: '#3e2723', bgcolor: '#ffb300', fontSize: 13, px: 1.5, py: 0.5 }} />
+          </Box>
+          <Box sx={{ display: 'flex', gap: 0.5, mt: 1, flexWrap: 'wrap' }}>
             <StatusChip status={train.status} delayMin={train.delayMin} t={t} lang={lang} />
-            <span className="chip" style={{ background: 'rgba(255,255,255,.15)', color: '#fff' }}>{train.category}</span>
+            <Chip label={train.category} size="small" sx={{ color: 'common.white', bgcolor: 'rgba(255,255,255,.15)' }} />
             <DemoTag t={t} />
-          </div>
-          <div style={{ margin: '4px -10px 0' }}><TrainArt height={92} /></div>
-        </div>
+          </Box>
+          <Box sx={{ mt: 0.5, mx: -0.5 }}><TrainArt height={92} /></Box>
+        </Card>
 
         {/* Meta grid */}
-        <div className="card fade-up" style={{ padding: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 16px' }}>
-          {[
-            [t('trainNo'), bnNum(train.no, lang)],
-            [t('category'), train.category],
-            [t('route'), `${lang === 'bn' ? from.bn : from.en} → ${lang === 'bn' ? to.bn : to.en}`],
-            [t('direction'), dirLabel],
-            [t('operatingDays'), train.days.map(d => bnNum(d, lang)).join(' · ')],
-            [t('lastUpdated'), train.live ? `${bnNum(train.live.updatedMinAgo, lang)} ${t('minAgo')}` : '—'],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <div className="field-label" style={{ marginBottom: 3 }}>{k}</div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{v}</div>
-            </div>
-          ))}
-        </div>
+        <Card sx={{ p: 2, borderRadius: 2, mb: 0.5 }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 16px' }}>
+            {[
+              [t('trainNo'), bnNum(train.no, lang)],
+              [t('category'), train.category],
+              [t('route'), `${lang === 'bn' ? from.bn : from.en} → ${lang === 'bn' ? to.bn : to.en}`],
+              [t('direction'), dirLabel],
+              [t('operatingDays'), train.days.map(d => bnNum(d, lang)).join(' · ')],
+              [t('lastUpdated'), train.live ? `${bnNum(train.live.updatedMinAgo, lang)} ${t('minAgo')}` : '—'],
+            ].map(([k, v], idx) => (
+              <Box key={k}>
+                <Typography variant="caption" sx={{ textTransform: 'uppercase', fontWeight: 700, fontSize: '0.7rem', mb: 0.25, color: 'text.secondary' }}>{k}</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 14, mb: 0 }}>{v}</Typography>
+              </Box>
+            ))}
+          </Box>
+        </Card>
 
         {/* Track live / save */}
         {train.live ? (
-          <button className="btn-primary" onClick={() => nav.openMap(train)}><MapIcon size={19} /> {t('trackLive')} · {bnNum(train.live.speedKmh, lang)} {t('kmph')}</button>
+          <Button variant="contained" size="large" fullWidth onClick={() => nav.openMap(train)} sx={{ mb: 0.5, borderRadius: 2, minHeight: 48 }}>
+            <IconMapIcon size={19} /> {t('trackLive')} · {bnNum(train.live.speedKmh, lang)} {t('kmph')}
+          </Button>
         ) : (
-          <div className="card" style={{ padding: 15, display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-            <span style={{ color: 'var(--amber)', marginTop: 1 }}><Info size={20} /></span>
-            <div>
-              <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--text)' }}>{t('trackingUnavailable')}</div>
-              <div style={{ fontSize: 12.5, color: 'var(--text2)', marginTop: 3, lineHeight: 1.55 }}>{t('trackingUnavailableSub')}</div>
-            </div>
-          </div>
+          <Card sx={{ p: 1.5, display: 'flex', gap: 1, alignItems: 'flex-start', borderRadius: 2, mb: 0.5 }}>
+            <Box sx={{ color: 'warning.main', mt: 0.25 }}><IconInfo2 size={20} /></Box>
+            <Box>
+              <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 14, mb: 0.25 }}>{t('trackingUnavailable')}</Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.55, mb: 0 }}>{t('trackingUnavailableSub')}</Typography>
+            </Box>
+          </Card>
         )}
-        <button className="btn-ghost" onClick={() => onToggleSave(train)} aria-pressed={saved}>
-          <Bookmark size={18} color={saved ? 'var(--pink)' : 'var(--text2)'} fill={saved ? 'currentColor' : 'none'} />
+        <Button variant="outlined" size="large" fullWidth onClick={() => onToggleSave(train)} aria-pressed={saved} sx={{ mb: 0.5, borderRadius: 2, minHeight: 48, color: saved ? 'secondary.main' : 'text.secondary', borderColor: saved ? 'secondary.main' : 'divider' }}>
+          <IconBookmark size={18} style={{ color: saved ? 'secondary.main' : 'text.secondary' }} />
           {saved ? t('removeSaved') : t('addSaved')}
-        </button>
+        </Button>
 
         {/* Tabs */}
-        <div className="tabs" role="tablist">
+        <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 0.5, borderRadius: 2, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }} variant="scrollable">
           {(['schedule', 'route', 'about'] as const).map(tb => (
-            <button key={tb} role="tab" aria-selected={tab === tb} className={tab === tb ? 'active' : ''} onClick={() => setTab(tb)}>
-              {tb === 'schedule' ? t('schedule') : tb === 'route' ? t('route') : t('about')}
-            </button>
+            <Tab key={tb} label={tb === 'schedule' ? t('schedule') : tb === 'route' ? t('route') : t('about')} />
           ))}
-        </div>
+        </Tabs>
 
         {tab === 'schedule' && (
-          <div className="card fade-up" style={{ padding: '16px 16px 10px' }}>
-            <div className="tl">
+          <Card sx={{ p: 1.5, borderRadius: 2, mb: 0.5 }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               {train.stops.map((s, i) => {
                 const st = stationById(s.stationId);
                 const stt = stateOf(i);
                 return (
-                  <div key={i} className="tl-row">
-                    <span className={`tl-dot ${stt}`} />
-                    <button style={{ flex: 1, textAlign: 'left', minWidth: 0 }} onClick={() => nav.openStation(s.stationId)} aria-label={lang === 'bn' ? st.bn : st.en}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline' }}>
-                        <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--text)' }}>{lang === 'bn' ? st.bn : st.en}</span>
-                        <span className={`chip ${stt === 'passed' ? 'chip-green' : stt === 'current' ? 'chip-blue' : 'chip-grey'}`}>
-                          {stt === 'passed' ? t('passed') : stt === 'current' ? t('current') : t('upcoming')}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: 12.5, color: 'var(--text2)', marginTop: 3, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                        <span>{t('arrivals')} <b style={{ color: 'var(--text)' }}>{bnNum(s.arr, lang)}</b></span>
-                        <span>{t('departures')} <b style={{ color: 'var(--text)' }}>{bnNum(s.dep, lang)}</b></span>
-                        {s.platform && <span>{t('platform')} <b style={{ color: 'var(--text)' }}>{bnNum(s.platform, lang)}</b></span>}
-                      </div>
-                    </button>
-                  </div>
+                  <Box key={i} sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+                    <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: stt === 'passed' ? 'success.main' : stt === 'current' ? 'primary.main' : 'text.disabled' }} />
+                    <Button variant="text" startIcon={<></>} onClick={() => nav.openStation(s.stationId)} aria-label={lang === 'bn' ? st.bn : st.en} sx={{ flex: 1, textAlign: 'left', minWidth: 0, p: 0, justifyContent: 'flex-start', color: 'inherit' }}>
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 0.5, alignItems: 'baseline', mb: 0.25 }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 15, mb: 0 }}>{lang === 'bn' ? st.bn : st.en}</Typography>
+                        <Chip label={stt === 'passed' ? t('passed') : stt === 'current' ? t('current') : t('upcoming')} size="small" sx={{ color: stt === 'passed' ? 'success.main' : stt === 'current' ? 'primary.main' : 'text.secondary', borderColor: stt === 'passed' ? 'success.light' : stt === 'current' ? 'primary.light' : 'divider' }} />
+                      </Box>
+                      <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', fontSize: '0.875rem', color: 'text.secondary' }}>
+                        <Typography sx={{ mb: 0 }}>{t('arrivals')} <b>{bnNum(s.arr, lang)}</b></Typography>
+                        <Typography sx={{ mb: 0 }}>{t('departures')} <b>{bnNum(s.dep, lang)}</b></Typography>
+                        {s.platform && <Typography sx={{ mb: 0 }}>{t('platform')} <b>{bnNum(s.platform, lang)}</b></Typography>}
+                      </Box>
+                    </Button>
+                  </Box>
                 );
               })}
-            </div>
-            <div style={{ fontSize: 11, color: 'var(--text3)', padding: '8px 0 6px', lineHeight: 1.55 }}>
-              {t('scheduled')} · {t('estimated')} · {t('actual')} — {t('demoNote')}
-            </div>
-          </div>
+            </Box>
+            <Typography variant="caption" sx={{ mt: 0.5, color: 'text.secondary', lineHeight: 1.55, mb: 0 }}>{t('scheduled')} · {t('estimated')} · {t('actual')} — {t('demoNote')}</Typography>
+          </Card>
         )}
 
         {tab === 'route' && (
-          <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div className="card" style={{ padding: 16 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span style={{ fontWeight: 800, fontSize: 16, color: 'var(--text)' }}>{lang === 'bn' ? from.bn : from.en}</span>
-                <span style={{ flex: 1, height: 3, borderRadius: 99, background: 'linear-gradient(90deg,var(--green),var(--blue))' }} />
-                <span style={{ fontWeight: 800, fontSize: 16, color: 'var(--text)' }}>{lang === 'bn' ? to.bn : to.en}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text2)', marginTop: 6 }}>
-                <span>{bnNum(train.dep, lang)}</span><span>{bnNum(train.duration, lang)}</span><span>{bnNum(train.arr, lang)}</span>
-              </div>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mb: 0.5 }}>
+            <Card sx={{ p: 1.5, borderRadius: 2 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Typography variant="body2" sx={{ fontWeight: 800, fontSize: 16, mb: 0 }}>{lang === 'bn' ? from.bn : from.en}</Typography>
+                <Box sx={{ flex: 1, height: 3, borderRadius: '99px', background: 'linear-gradient(90deg,success.main,primary.main)' }} />
+                <Typography variant="body2" sx={{ fontWeight: 800, fontSize: 16, mb: 0 }}>{lang === 'bn' ? to.bn : to.en}</Typography>
+              </Box>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'text.secondary', mt: 0.5 }}>
+                <Typography>{bnNum(train.dep, lang)}</Typography><Typography>{bnNum(train.duration, lang)}</Typography><Typography>{bnNum(train.arr, lang)}</Typography>
+              </Box>
+            </Card>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {train.stops.map((s, i) => {
                 const st = stationById(s.stationId);
-                return <button key={i} className="route-chip" onClick={() => nav.openStation(s.stationId)}><MapPin size={13} color="#00bfa6" />{lang === 'bn' ? st.bn : st.en}</button>;
+                return <Button key={i} variant="outlined" size="small" onClick={() => nav.openStation(s.stationId)} sx={{ px: 1, py: 0.5, borderRadius: '999px', whiteSpace: 'nowrap', minWidth: 0, display: 'flex', alignItems: 'center', gap: 0.5 }}><IconMapPin size={13} style={{ color: 'info.main' }} />{lang === 'bn' ? st.bn : st.en}</Button>;
               })}
-            </div>
-            <button className="btn-primary btn-navy" onClick={() => nav.openMap(train)} disabled={!train.live}>
-              <MapIcon size={18} /> {train.live ? t('trackLive') : t('trackingUnavailable')}
-            </button>
-          </div>
+            </Box>
+            <Button variant="contained" size="large" fullWidth onClick={() => nav.openMap(train)} disabled={!train.live} sx={{ mt: 0.5, borderRadius: 2, minHeight: 48 }}>
+              <IconMapIcon size={18} /> {train.live ? t('trackLive') : t('trackingUnavailable')}
+            </Button>
+          </Box>
         )}
 
         {tab === 'about' && (
-          <div className="card fade-up" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 13, fontSize: 14, color: 'var(--text2)', lineHeight: 1.65 }}>
-            <p style={{ margin: 0 }}>
-              <b style={{ color: 'var(--text)' }}>{name}</b> ({train.category}, #{bnNum(train.no, lang)}) runs from{' '}
-              <b style={{ color: 'var(--text)' }}>{lang === 'bn' ? from.bn : from.en}</b> to{' '}
-              <b style={{ color: 'var(--text)' }}>{lang === 'bn' ? to.bn : to.en}</b> in about {bnNum(train.duration, lang)}.
-            </p>
-            <p style={{ margin: 0 }}>{t('operatingDays')}: {train.days.map(d => bnNum(d, lang)).join(', ')}.</p>
-            <p style={{ margin: 0 }}>{t('demoNote')}</p>
-            <div><DemoTag t={t} /></div>
-          </div>
+          <Card sx={{ p: 2, borderRadius: 2, mb: 0.5, display: 'flex', flexDirection: 'column', gap: 1, fontSize: 14, color: 'text.secondary', lineHeight: 1.65 }}>
+            <Typography sx={{ mb: 0.5 }}><b>{name}</b> ({train.category}, #{bnNum(train.no, lang)}) runs from{' '}<b>{lang === 'bn' ? from.bn : from.en}</b> to{' '}<b>{lang === 'bn' ? to.bn : to.en}</b> in about {bnNum(train.duration, lang)}.</Typography>
+            <Typography sx={{ mb: 0.5 }}>{t('operatingDays')}: {train.days.map(d => bnNum(d, lang)).join(', ')}.</Typography>
+            <Typography sx={{ mb: 0.5 }}>{t('demoNote')}</Typography>
+            <DemoTag t={t} />
+          </Card>
         )}
-      </div>
+      </Box>
     </div>
   );
 }
@@ -556,88 +597,80 @@ export function StationScreen({ stationId, lang, t, nav, onBack, savedIds, toggl
       <AppBar lang={lang} t={t} back onBack={onBack} title={lang === 'bn' ? st.bn : st.en} subtitle={t('stationInfo')} />
       <div style={{ padding: '2px 18px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
         {/* Hero */}
-        <div className="fade-up" style={{ borderRadius: 22, overflow: 'hidden', background: 'linear-gradient(120deg,#062a4d,#0a3a66 60%,#065f56)', color: '#fff', padding: '18px 18px 14px', boxShadow: 'var(--shadow-lg)' }}>
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <span style={{ width: 54, height: 54, borderRadius: 16, background: 'rgba(255,255,255,.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Building2 size={28} /></span>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: 20, fontWeight: 800, lineHeight: 1.2 }}>{lang === 'bn' ? st.bn : st.en}</div>
-              <div className="bn" style={{ fontSize: 14, color: '#8fd8ff' }}>{lang === 'bn' ? st.en : st.bn}</div>
-            </div>
-            <span className="chip" style={{ marginLeft: 'auto', background: '#ffb300', color: '#3e2723' }}>{st.code}</span>
-          </div>
-          <div style={{ display: 'flex', gap: 14, marginTop: 13, fontSize: 12.5, color: '#bcd6ee', flexWrap: 'wrap' }}>
-            <span style={{ display: 'inline-flex', gap: 5, alignItems: 'center' }}><MapPin size={14} /> {t('location')}: {st.district}, Bangladesh</span>
-            <span style={{ display: 'inline-flex', gap: 5, alignItems: 'center' }}><Navigation size={14} /> {st.lat.toFixed(4)}°, {st.lng.toFixed(4)}°</span>
-          </div>
-          <div style={{ marginTop: 12 }}><DemoTag t={t} /></div>
-        </div>
+        <Card sx={{ borderRadius: 3, overflow: 'hidden', color: 'common.white', p: 2, mb: 0.5, position: 'relative', boxShadow: 'var(--shadow-lg)' }} style={{ background: 'linear-gradient(120deg,#062a4d,#0a3a66 60%,#065f56)' }}>
+          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+            <Box sx={{ width: 54, height: 54, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, bgcolor: 'rgba(255,255,255,.14)' }}><IconBuilding2 size={28} /></Box>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography variant="h5" sx={{ fontWeight: 800, lineHeight: 1.2, mb: 0.25 }}>{lang === 'bn' ? st.bn : st.en}</Typography>
+              <Typography variant="body2" sx={{ fontSize: '0.875rem', opacity: 0.85, mb: 0 }}>{lang === 'bn' ? st.en : st.bn}</Typography>
+            </Box>
+            <Chip label={st.code} size="small" sx={{ ml: 'auto', color: '#3e2723', bgcolor: '#ffb300', fontSize: 13, px: 1.5, py: 0.5 }} />
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1, mt: 1, flexWrap: 'wrap', fontSize: '0.875rem', opacity: 0.85 }}>
+            <Box sx={{ display: 'inline-flex', gap: 0.5, alignItems: 'center' }}><IconMapPin size={14} /> {t('location')}: {st.district}, Bangladesh</Box>
+            <Box sx={{ display: 'inline-flex', gap: 0.5, alignItems: 'center' }}><IconNavigation size={14} /> {st.lat.toFixed(4)}°, {st.lng.toFixed(4)}°</Box>
+          </Box>
+          <Box sx={{ mt: 1 }}><DemoTag t={t} /></Box>
+        </Card>
 
-        <div className="tabs" role="tablist">
+        <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 0.5, borderRadius: 2, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }} variant="scrollable">
           {(['arrivals', 'departures', 'info'] as const).map(tb => (
-            <button key={tb} role="tab" aria-selected={tab === tb} className={tab === tb ? 'active' : ''} onClick={() => setTab(tb)}>
-              {tb === 'arrivals' ? t('arrivals') : tb === 'departures' ? t('departures') : t('info')}
-            </button>
+            <Tab key={tb} label={tb === 'arrivals' ? t('arrivals') : tb === 'departures' ? t('departures') : t('info')} />
           ))}
-        </div>
+        </Tabs>
 
         {tab !== 'info' ? (
           <>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 className="section-title">{t('upcomingTrains')}</h3>
-              <span className="chip chip-blue">{bnNum(rows.length, lang)}</span>
-            </div>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, mb: 0 }}>{t('upcomingTrains')}</Typography>
+              <Chip label={bnNum(rows.length, lang)} size="small" sx={{ color: 'primary.main', borderColor: 'primary.light' }} />
+            </Box>
             {loading ? <SkeletonCards n={3} /> : error ? <ErrorState t={t} onRetry={load} /> :
-              rows.length === 0 ? <EmptyState icon={<TrainFront size={32} />} title={t('noStationTrains')} sub={t('noResultsSub')} /> : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              rows.length === 0 ? <EmptyState icon={<IconTrain size={32} />} title={t('noStationTrains')} sub={t('noResultsSub')} /> : (
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                   {rows.map(({ tr, stop }) => (
-                    <div key={tr.id} className="train-card fade-up" role="button" tabIndex={0} onClick={() => nav.openTrain(tr)}
-                      onKeyDown={e => { if (e.key === 'Enter') nav.openTrain(tr); }}>
-                      <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                        <div className="train-thumb"><TrainFront size={32} color="#00d2b8" /></div>
-                        <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                            {lang === 'bn' ? tr.bn : tr.en} <span style={{ color: 'var(--text3)', fontWeight: 600 }}>#{bnNum(tr.no, lang)}</span>
-                          </div>
-                          <div style={{ fontSize: 12.5, color: 'var(--text2)', marginTop: 2 }}>
-                            {tab === 'arrivals' ? t('arrivals') : t('departures')}: <b style={{ color: 'var(--text)' }}>{bnNum(tab === 'arrivals' ? stop.arr : stop.dep, lang)}</b>
-                            {stop.platform && <> · {t('platform')} {bnNum(stop.platform, lang)}</>}
-                          </div>
-                        </div>
+                    <Card key={tr.id} sx={{ p: 1.5, borderRadius: 2, cursor: 'pointer', '&:hover': { bgcolor: 'action.hover' } }} onClick={() => nav.openTrain(tr)} onKeyDown={e => { if (e.key === 'Enter') nav.openTrain(tr); }} role="button" tabIndex={0}>
+                      <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                        <Box sx={{ p: 0.5, borderRadius: 1, bgcolor: 'rgba(0,210,184,.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><IconTrain size={32} style={{ color: 'info.main' }} /></Box>
+                        <Box sx={{ flex: 1, minWidth: 0 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 15, mb: 0.25, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lang === 'bn' ? tr.bn : tr.en} <Typography sx={{ fontWeight: 600, color: 'text.secondary', display: 'inline', ml: 0.5 }}>{`#${bnNum(tr.no, lang)}`}</Typography></Typography>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0 }}>
+                            {tab === 'arrivals' ? t('arrivals') : t('departures')}: <b>{bnNum(tab === 'arrivals' ? stop.arr : stop.dep, lang)}</b>{stop.platform && ` · ${t('platform')} ${bnNum(stop.platform, lang)}`}
+                          </Typography>
+                        </Box>
                         <StatusChip status={tr.status} delayMin={tr.delayMin} t={t} lang={lang} />
-                      </div>
-                    </div>
+                      </Box>
+                    </Card>
                   ))}
-                </div>
+                </Box>
               )}
           </>
         ) : (
-          <div className="card fade-up" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <Card sx={{ p: 2, borderRadius: 2, mb: 0.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
             {[
               [t('code'), st.code],
               [t('location'), `${st.district}, Bangladesh`],
               [t('stationInfo'), `${lang === 'bn' ? st.bn : st.en} (${st.code})`],
             ].map(([k, v]) => (
-              <div key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                <span style={{ color: 'var(--text2)', fontSize: 13.5 }}>{k}</span>
-                <b style={{ color: 'var(--text)', fontSize: 13.5, textAlign: 'right' }}>{v}</b>
-              </div>
+              <Box key={k} sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.875rem', mb: 0 }}>{k}</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: '0.875rem', mb: 0, textAlign: 'right' }}>{v}</Typography>
+              </Box>
             ))}
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 13 }}>
-              <div className="field-label">{t('facilities')}</div>
-              <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.6 }}>{t('demoNote')}</div>
-            </div>
-          </div>
+            <Box sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 1, mt: 0.5 }}>
+              <Typography variant="caption" sx={{ textTransform: 'uppercase', fontWeight: 700, fontSize: '0.7rem', mb: 0.5, color: 'text.secondary' }}>{t('facilities')}</Typography>
+              <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, mb: 0 }}>{t('demoNote')}</Typography>
+            </Box>
+          </Card>
         )}
 
-        <div style={{ display: 'flex', gap: 10 }}>
-          <button className="btn-primary" style={{ flex: 1 }} onClick={() => {
+        <Box sx={{ display: 'flex', gap: 0.5, mt: 0.5 }}>
+          <Button variant="contained" size="large" fullWidth onClick={() => {
             const tr = trains.find(x => x.live) ?? TRAINS.find(x => x.live);
             if (tr) nav.openMap(tr); else nav.toast(t('trackingUnavailable'));
-          }}><MapIcon size={18} /> {t('viewOnMap')}</button>
-          <button className="btn-ghost" style={{ flex: 1 }} onClick={() => nav.toast(`${t('routeToStation')}: ${lang === 'bn' ? st.bn : st.en}`)}>
-            <Navigation size={17} color="var(--teal)" /> {t('routeToStation')}
-          </button>
-        </div>
+          }} sx={{ borderRadius: 2, minHeight: 48 }}><IconMapIcon size={18} /> {t('viewOnMap')}</Button>
+          <Button variant="outlined" size="large" fullWidth onClick={() => nav.toast(`${t('routeToStation')}: ${lang === 'bn' ? st.bn : st.en}`)} sx={{ borderRadius: 2, minHeight: 48 }}><IconNavigation size={17} style={{ color: 'primary.main' }} /> {t('routeToStation')}</Button>
+        </Box>
       </div>
     </div>
   );
@@ -656,75 +689,67 @@ export function SavedScreen({ state, lang, t, nav, toggleSave, clearSaved, setAl
     <div className="screen-scroll">
       <AppBar lang={lang} t={t} title={t('savedJourneys')} subtitle={t('savedTrains')} />
       <div style={{ padding: '2px 18px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <div className="tabs" role="tablist">
-          <button role="tab" aria-selected={tab === 'trains'} className={tab === 'trains' ? 'active' : ''} onClick={() => setTab('trains')}>{t('savedTrains')}</button>
-          <button role="tab" aria-selected={tab === 'recent'} className={tab === 'recent' ? 'active' : ''} onClick={() => setTab('recent')}>{t('recentSearches')}</button>
-        </div>
+        <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 0.5, borderRadius: 2, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }} variant="scrollable">
+          <Tab label={t('savedTrains')} value="trains" />
+          <Tab label={t('recentSearches')} value="recent" />
+        </Tabs>
 
         {tab === 'trains' ? (
           savedTrains.length === 0 ? (
-            <EmptyState icon={<Bookmark size={32} />} title={t('emptySaved')} sub={t('emptySavedSub')}
-              action={<button className="btn-primary" style={{ width: 'auto', padding: '12px 26px' }} onClick={() => nav.go('search')}>{t('searchTrains')}</button>} />
+            <EmptyState icon={<IconBookmark size={32} />} title={t('emptySaved')} sub={t('emptySavedSub')}
+              action={<Button variant="contained" size="large" onClick={() => nav.go('search')} sx={{ mt: 1, borderRadius: 2, minHeight: 48 }}>{t('searchTrains')}</Button>} />
           ) : (
             <>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                 {savedTrains.map(tr => {
                   const alertOn = !!state.alerts[tr.id];
                   return (
-                    <div key={tr.id} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <Box key={tr.id} sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                       <TrainCard train={tr} lang={lang} t={t} saved onToggleSave={toggleSave} onOpen={nav.openTrain} />
-                      <div className="card" style={{ padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <BellRing size={17} color={alertOn ? 'var(--teal)' : 'var(--text3)'} />
-                        <span style={{ flex: 1, fontSize: 13.5, fontWeight: 600, color: 'var(--text)' }}>{t('trackAlerts')}</span>
-                        <span style={{ fontSize: 12, color: 'var(--text2)' }}>{alertOn ? t('notificationsOn') : t('notificationsOff')}</span>
-                        <button className={`switch ${alertOn ? 'on' : ''}`} role="switch" aria-checked={alertOn} aria-label={t('trackAlerts')}
-                          onClick={() => setAlert(tr.id, !alertOn)} />
-                      </div>
-                    </div>
+                      <Card sx={{ p: 1, display: 'flex', alignItems: 'center', gap: 1, borderRadius: 2 }}>
+                        <IconBellRing size={17} style={{ color: alertOn ? 'primary.main' : 'text.disabled' }} />
+                        <Box sx={{ flex: 1 }}><Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.875rem', mb: 0, color: 'text.primary' }}>{t('trackAlerts')}</Typography><Typography variant="caption" sx={{ color: 'text.secondary', mb: 0 }}>{alertOn ? t('notificationsOn') : t('notificationsOff')}</Typography></Box>
+                        <Switch size="small" checked={alertOn} onChange={() => setAlert(tr.id, !alertOn)} sx={{ color: alertOn ? 'primary.main' : 'text.disabled' }} />
+                      </Card>
+                    </Box>
                   );
                 })}
-              </div>
-              <button className="btn-ghost" style={{ color: 'var(--red)', borderColor: 'var(--red)' }} onClick={() => setConfirm(true)}>
-                <Trash2 size={17} /> {t('clearAll')}
-              </button>
+              </Box>
+              <Button variant="outlined" size="large" fullWidth onClick={() => setConfirm(true)} sx={{ mt: 0.5, borderRadius: 2, minHeight: 48, color: 'error.main', borderColor: 'error.main' }}>
+                <IconTrash2 size={17} /> {t('clearAll')}
+              </Button>
             </>
           )
         ) : state.recent.length === 0 ? (
-          <EmptyState icon={<Clock size={32} />} title={t('noResults')} sub={t('noResultsSub')} />
+          <EmptyState icon={<IconClock size={32} style={{ color: 'primary.main' }} />} title={t('noResults')} sub={t('noResultsSub')} />
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
             {state.recent.map((r, i) => (
-              <button key={i} className="card" style={{ padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left' }}
-                onClick={() => nav.go('search')}>
-                <span style={{ width: 40, height: 40, borderRadius: 12, background: 'var(--surface2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teal)', flexShrink: 0 }}><Clock size={19} /></span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: 'block', fontWeight: 700, fontSize: 14.5, color: 'var(--text)' }}>
-                    {lang === 'bn' ? stationById(r.fromId).bn : stationById(r.fromId).en} → {lang === 'bn' ? stationById(r.toId).bn : stationById(r.toId).en}
-                  </span>
-                  <span style={{ display: 'block', fontSize: 12, color: 'var(--text2)', marginTop: 2 }}>{fmtDate(new Date(r.dateISO + 'T00:00:00'), lang)}</span>
-                </span>
-                <ChevronRight size={18} color="var(--text3)" />
-              </button>
+              <Card key={i} sx={{ p: 1.5, display: 'flex', alignItems: 'center', gap: 1, borderRadius: 2, cursor: 'pointer', '&:hover': { bgcolor: 'action.hover' } }} onClick={() => nav.go('search')} role="button" tabIndex={0}>
+                <Box sx={{ width: 40, height: 40, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, bgcolor: 'background.paper' }}><IconClock size={19} style={{ color: 'primary.main' }} /></Box>
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.875rem', mb: 0.25, color: 'text.primary' }}>{lang === 'bn' ? stationById(r.fromId).bn : stationById(r.fromId).en} → {lang === 'bn' ? stationById(r.toId).bn : stationById(r.toId).en}</Typography>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0 }}>{fmtDate(new Date(r.dateISO + 'T00:00:00'), lang)}</Typography>
+                </Box>
+                <IconChevronRight size={18} style={{ color: 'text.disabled' }} />
+              </Card>
             ))}
-          </div>
+          </Box>
         )}
       </div>
 
       {confirm && (
-        <div className="modal-back" onClick={() => setConfirm(false)}>
-          <div className="modal center fade-up" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t('confirmClear')}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-              <span style={{ width: 58, height: 58, borderRadius: '50%', background: '#fde8e8', color: 'var(--red)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 13 }}><Trash2 size={26} /></span>
-              <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--text)' }}>{t('confirmClear')}</div>
-              <p style={{ fontSize: 13.5, color: 'var(--text2)', lineHeight: 1.6, margin: '8px 0 20px' }}>{t('confirmClearSub')}</p>
-              <div style={{ display: 'flex', gap: 10, width: '100%' }}>
-                <button className="btn-ghost" style={{ flex: 1 }} onClick={() => setConfirm(false)}>{t('cancel')}</button>
-                <button className="btn-primary" style={{ flex: 1, background: 'linear-gradient(90deg,#e53935,#c62828)', boxShadow: '0 10px 22px rgba(229,57,53,.3)' }}
-                  onClick={() => { clearSaved(); setConfirm(false); }}>{t('clear')}</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <Dialog open onClose={() => setConfirm(false)} maxWidth="sm" fullWidth>
+          <DialogContent sx={{ p: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 1 }}>
+            <Box sx={{ width: 58, height: 58, borderRadius: '50%', bgcolor: 'error.light', color: 'error.main', display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 1 }}><IconTrash2 size={26} /></Box>
+            <Typography variant="h6" sx={{ fontWeight: 800, mb: 0.5 }}>{t('confirmClear')}</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, mb: 2 }}>{t('confirmClearSub')}</Typography>
+            <Box sx={{ display: 'flex', gap: 0.5, width: '100%' }}>
+              <Button variant="outlined" size="large" fullWidth onClick={() => setConfirm(false)} sx={{ borderRadius: 2, minHeight: 48 }}>{t('cancel')}</Button>
+              <Button variant="contained" size="large" fullWidth onClick={() => { clearSaved(); setConfirm(false); }} sx={{ borderRadius: 2, minHeight: 48 }}>{t('clear')}</Button>
+            </Box>
+          </DialogContent>
+        </Dialog>
       )}
     </div>
   );
@@ -755,150 +780,78 @@ export function SettingsScreen({ state, setState, lang, t, nav, onReplayOnboardi
   };
 
   const Row = ({ icon, bg, label, value, onClick, chevron = true }: { icon: React.ReactNode; bg: string; label: string; value?: string; onClick?: () => void; chevron?: boolean }) => (
-    <button className="set-row" onClick={onClick}>
-      <span className="sic" style={{ background: bg }}>{icon}</span>
-      <span style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ display: 'block', fontWeight: 700, fontSize: 15, color: 'var(--text)' }}>{label}</span>
-        {value && <span style={{ display: 'block', fontSize: 12.5, color: 'var(--text2)', marginTop: 1 }}>{value}</span>}
-      </span>
-      {chevron && <ChevronRight size={19} color="var(--text3)" />}
-    </button>
+    <Card sx={{ p: 1, display: 'flex', alignItems: 'center', gap: 1, borderRadius: 2, cursor: onClick ? 'pointer' : 'default', '&:hover': { bgcolor: onClick ? 'action.hover' : undefined } }} onClick={onClick} role="button" tabIndex={0}>
+      <Box sx={{ p: 0.5, borderRadius: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: bg }}>{icon}</Box>
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.875rem', mb: 0.125, color: 'text.primary' }}>{label}</Typography>
+        {value && <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0 }}>{value}</Typography>}
+      </Box>
+      {chevron && <IconChevronRight size={18} style={{ color: 'text.disabled' }} />}
+    </Card>
   );
 
   return (
     <div className="screen-scroll">
       <AppBar lang={lang} t={t} title={t('settings')} />
-      <div style={{ padding: '2px 18px 26px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <Box sx={{ p: 1, display: 'flex', flexDirection: 'column', gap: 0.5 }}>
         {/* Profile */}
-        <div className="card fade-up" style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 13 }}>
-          <span style={{ width: 54, height: 54, borderRadius: 50, background: 'linear-gradient(135deg,#00bfa6,#2196f3)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 20, flexShrink: 0 }}>R</span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 800, fontSize: 16, color: 'var(--text)' }}>{t('guestUser')}</div>
-            <div style={{ fontSize: 12.5, color: 'var(--text2)' }}>{t('guestSub')}</div>
-          </div>
-          <span className="chip chip-green"><BadgeCheck size={12} /> {t('demoData')}</span>
-        </div>
+        <Card sx={{ p: 1.5, display: 'flex', alignItems: 'center', gap: 1, borderRadius: 2 }}>
+          <Box sx={{ width: 54, height: 54, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, bgcolor: 'linear-gradient(135deg,#00bfa6,#2196f3)', color: 'common.white', fontWeight: 800, fontSize: 20 }}>R</Box>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Typography variant="body2" sx={{ fontWeight: 800, fontSize: 16, mb: 0.125, color: 'text.primary' }}>{t('guestUser')}</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0 }}>{t('guestSub')}</Typography>
+          </Box>
+          <Chip label={t('demoData')} icon={<IconBadgeCheck size={12} />} size="small" sx={{ color: 'success.main', borderColor: 'success.light' }} />
+        </Card>
 
-        {/* Appearance — segmented control per reference screen 11 */}
-        <div className="card fade-up" style={{ padding: 16 }}>
-          <div className="field-label" style={{ marginBottom: 10 }}>{t('appearance')}</div>
-          <div className="seg" role="radiogroup" aria-label={t('theme')}>
-            {([['light', t('light'), <Sun key="l" size={16} />], ['dark', t('dark'), <Moon key="d" size={16} />], ['system', t('system'), <Monitor key="s" size={16} />]] as const).map(([code, label, icon]) => (
-              <button key={code} role="radio" aria-checked={state.themeMode === code} className={state.themeMode === code ? 'active' : ''}
-                onClick={() => { setState({ themeMode: code }); nav.toast(label); }}>
+        {/* Appearance */}
+        <Card sx={{ p: 1.5, borderRadius: 2 }}>
+          <Typography variant="caption" sx={{ textTransform: 'uppercase', fontWeight: 700, fontSize: '0.7rem', mb: 0.5, color: 'text.secondary' }}>{t('appearance')}</Typography>
+          <Box sx={{ display: 'flex', gap: 0.5, role: 'radiogroup', ariaLabel: t('theme') }}>
+            {([['light', t('light'), <IconSun key="l" size={16} />], ['dark', t('dark'), <IconMoon key="d" size={16} />], ['system', t('system'), <IconMonitor2 key="s" size={16} />]] as const).map(([code, label, icon]) => (
+              <Button key={code} variant="outlined" size="small" onClick={() => { setState({ themeMode: code }); nav.toast(label); }} sx={{ px: 1, py: 0.5, borderRadius: 1, textTransform: 'none', fontWeight: 700, minWidth: 0, display: 'flex', alignItems: 'center', gap: 0.5, color: state.themeMode === code ? 'primary.main' : 'text.secondary', borderColor: state.themeMode === code ? 'primary.main' : 'divider' }}>
                 {icon} {label}
-              </button>
+              </Button>
             ))}
-          </div>
-        </div>
+          </Box>
+        </Card>
 
-        <Row icon={<Globe size={20} />} bg="linear-gradient(135deg,#2196f3,#1565c0)" label={t('language')}
+        <Row icon={<IconGlobe size={20} />} bg="linear-gradient(135deg,#2196f3,#1565c0)" label={t('language')}
           value={lang === 'bn' ? `${t('bangla')} / English` : `বাংলা / ${t('english')}`} onClick={() => setSheet('language')} />
 
-        <div className="set-row" style={{ cursor: 'default' }}>
-          <span className="sic" style={{ background: 'linear-gradient(135deg,#ff9800,#f4511e)' }}><BellRing size={20} /></span>
-          <span style={{ flex: 1 }}>
-            <span style={{ display: 'block', fontWeight: 700, fontSize: 15, color: 'var(--text)' }}>{t('notifications')}</span>
-            <span style={{ display: 'block', fontSize: 12.5, color: 'var(--text2)', marginTop: 1 }}>{state.notifications ? t('notificationsOn') : t('notificationsOff')}</span>
-          </span>
-          <button className={`switch ${state.notifications ? 'on' : ''}`} role="switch" aria-checked={state.notifications} aria-label={t('notifications')}
-            onClick={() => { setState({ notifications: !state.notifications }); nav.toast(!state.notifications ? t('notificationsOn') : t('notificationsOff')); }} />
-        </div>
+        <Card sx={{ p: 1, display: 'flex', alignItems: 'center', gap: 1, borderRadius: 2, cursor: 'default' }}>
+          <Box sx={{ p: 0.5, borderRadius: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: 'linear-gradient(135deg,#ff9800,#f4511e)' }}><IconBellRing size={20} /></Box>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.875rem', mb: 0.125, color: 'text.primary' }}>{t('notifications')}</Typography>
+            <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0 }}>{state.notifications ? t('notificationsOn') : t('notificationsOff')}</Typography>
+          </Box>
+          <Switch size="small" checked={state.notifications} onChange={() => { setState({ notifications: !state.notifications }); nav.toast(!state.notifications ? t('notificationsOn') : t('notificationsOff')); }} />
+        </Card>
 
-        <Row icon={<MapPin size={20} />} bg="linear-gradient(135deg,#00bfa6,#00897b)" label={t('locationAccess')} value={locLabel} onClick={() => setSheet('location')} />
-        <Row icon={<ShieldCheck size={20} />} bg="linear-gradient(135deg,#26a69a,#00695c)" label={t('privacy')} onClick={() => setSheet('privacy')} />
-        <Row icon={<CircleHelp size={20} />} bg="linear-gradient(135deg,#5c6bc0,#283593)" label={t('help')} onClick={() => setSheet('help')} />
-        <Row icon={<Info size={20} />} bg="linear-gradient(135deg,#78909c,#37474f)" label={t('aboutApp')} onClick={() => setSheet('about')} />
-        <Row icon={<Sparkles size={20} />} bg="linear-gradient(135deg,#ec407a,#ad1457)" label={lang === 'bn' ? 'অনবোর্ডিং আবার দেখুন' : 'Replay onboarding'} onClick={onReplayOnboarding} />
+        <Row icon={<IconMapPin size={20} />} bg="linear-gradient(135deg,#00bfa6,#00897b)" label={t('locationAccess')} value={locLabel} onClick={() => setSheet('location')} />
+        <Row icon={<IconShieldCheck size={20} />} bg="linear-gradient(135deg,#26a69a,#00695c)" label={t('privacy')} onClick={() => setSheet('privacy')} />
+        <Row icon={<IconCircleHelp size={20} />} bg="linear-gradient(135deg,#5c6bc0,#283593)" label={t('help')} onClick={() => setSheet('help')} />
+        <Row icon={<IconInfo2 size={20} />} bg="linear-gradient(135deg,#78909c,#37474f)" label={t('aboutApp')} onClick={() => setSheet('about')} />
+        <Row icon={<IconSparkles size={20} />} bg="linear-gradient(135deg,#ec407a,#ad1457)" label={lang === 'bn' ? 'অনবোর্ডিং আবার দেখুন' : 'Replay onboarding'} onClick={onReplayOnboarding} />
 
-        <button className="btn-ghost" style={{ color: 'var(--red)', borderColor: 'var(--red)', marginTop: 6 }} onClick={onLogout}>
-          <LogOut size={18} /> {t('logout')}
-        </button>
-        <div style={{ textAlign: 'center', fontSize: 11, color: 'var(--text3)', marginTop: 4 }}>RailBondhu v1.0.0 · {t('demoNote')}</div>
-      </div>
+        <Button variant="outlined" size="large" fullWidth onClick={onLogout} sx={{ mt: 0.5, borderRadius: 2, minHeight: 48, color: 'error.main', borderColor: 'error.main' }}>
+          <IconLogout2 size={18} /> {t('logout')}
+        </Button>
+        <Typography variant="caption" sx={{ textAlign: 'center', color: 'text.secondary', mt: 0.5, mb: 0 }}>RailBondhu v1.0.0 · {t('demoNote')}</Typography>
+      </Box>
 
       {sheet && (
-        <div className="modal-back" onClick={() => setSheet(null)}>
-          <div className="modal fade-up" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
-            <div className="grab" />
-            {sheet === 'language' && (
-              <>
-                <h3 style={{ margin: '0 0 14px', fontSize: 18, color: 'var(--text)' }}>{t('language')}</h3>
-                {([['bn', 'বাংলা', 'Bangla'], ['en', 'English', 'ইংরেজি']] as const).map(([code, label, sub]) => (
-                  <button key={code} className="set-row" style={{ marginBottom: 10, ...(lang === code ? { borderColor: 'var(--teal)', boxShadow: '0 0 0 2px rgba(0,191,166,.25)' } : {}) }}
-                    onClick={() => { setState({ lang: code }); setSheet(null); }}>
-                    <span className="sic" style={{ background: 'linear-gradient(135deg,#2196f3,#1565c0)' }}><Globe size={19} /></span>
-                    <span style={{ flex: 1 }}><span style={{ display: 'block', fontWeight: 700, color: 'var(--text)' }}>{label}</span><span style={{ fontSize: 12, color: 'var(--text2)' }}>{sub}</span></span>
-                    {lang === code && <Check size={19} color="var(--teal)" />}
-                  </button>
-                ))}
-              </>
-            )}
-            {sheet === 'theme' && (
-              <>
-                <h3 style={{ margin: '0 0 14px', fontSize: 18, color: 'var(--text)' }}>{t('theme')}</h3>
-                {([['system', t('system'), <Monitor key="m" size={19} />], ['light', t('light'), <Sun key="s" size={19} />], ['dark', t('dark'), <Moon key="d" size={19} />]] as const).map(([code, label, icon]) => (
-                  <button key={code} className="set-row" style={{ marginBottom: 10, ...(state.themeMode === code ? { borderColor: 'var(--teal)', boxShadow: '0 0 0 2px rgba(0,191,166,.25)' } : {}) }}
-                    onClick={() => { setState({ themeMode: code }); setSheet(null); }}>
-                    <span className="sic" style={{ background: 'linear-gradient(135deg,#7c4dff,#512da8)' }}>{icon}</span>
-                    <span style={{ flex: 1, fontWeight: 700, color: 'var(--text)' }}>{label}</span>
-                    {state.themeMode === code && <Check size={19} color="var(--teal)" />}
-                  </button>
-                ))}
-              </>
-            )}
-            {sheet === 'location' && (
-              <>
-                <h3 style={{ margin: '0 0 8px', fontSize: 18, color: 'var(--text)' }}>{t('locationAccess')}</h3>
-                <p style={{ fontSize: 13.5, color: 'var(--text2)', lineHeight: 1.65, margin: '0 0 6px' }}>
-                  {lang === 'bn'
-                    ? 'আপনার অবস্থান শুধুমাত্র তখনই ব্যবহার করা হয় যখন আপনি অবস্থান-নির্ভর কোনো ফিচার চালু করেন (যেমন নিকটতম স্টেশন)। ট্রেন ট্র্যাকিং আপনার নিজের GPS ব্যবহার করে না।'
-                    : 'Your location is only used when you invoke a location-dependent feature (such as nearest station). Train tracking never uses your own GPS as the train position.'}
-                </p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', fontSize: 14 }}>
-                  <span style={{ color: 'var(--text2)' }}>{t('locationAccess')}</span><b style={{ color: 'var(--text)' }}>{locLabel}</b>
-                </div>
-                <button className="btn-primary" onClick={() => { requestLoc(); setSheet(null); }}><MapPin size={18} /> {t('alwaysAllow')}</button>
-              </>
-            )}
-            {sheet === 'privacy' && (
-              <>
-                <h3 style={{ margin: '0 0 10px', fontSize: 18, color: 'var(--text)' }}>{t('privacy')}</h3>
-                <p style={{ fontSize: 13.5, color: 'var(--text2)', lineHeight: 1.7, margin: 0 }}>
-                  {lang === 'bn'
-                    ? 'রেলবন্ধু আপনার পছন্দ (ভাষা, থিম, সংরক্ষিত যাত্রা) শুধুমাত্র এই ডিভাইসে সংরক্ষণ করে। কোনো অ্যাকাউন্ট তৈরি হয় না এবং কোনো ব্যক্তিগত তথ্য বিক্রি করা হয় না। অবস্থান অনুমতি শুধুমাত্র আপনার অনুরোধে চাওয়া হয়।'
-                    : 'RailBondhu stores your preferences (language, theme, saved journeys) only on this device. No account is created and no personal data is sold. Location permission is requested only when you ask for a location-dependent feature.'}
-                </p>
-              </>
-            )}
-            {sheet === 'help' && (
-              <>
-                <h3 style={{ margin: '0 0 10px', fontSize: 18, color: 'var(--text)' }}>{t('help')}</h3>
-                <p style={{ fontSize: 13.5, color: 'var(--text2)', lineHeight: 1.7, margin: '0 0 14px' }}>
-                  {lang === 'bn'
-                    ? 'সাহায্যের জন্য: প্রথমে ট্রেন খুঁজুন, তারপর ট্রেন কার্ডে ট্যাপ করে বিবরণ দেখুন। লাইভ ট্র্যাকিং শুধুমাত্র যাচাইকৃত অবস্থান ফিডযুক্ত ট্রেনের জন্য উপলব্ধ।'
-                    : 'Help: search for a train, then tap its card for details. Live tracking is available only for trains with a verified position feed.'}
-                </p>
-                <button className="btn-primary" onClick={() => { setSheet(null); onReplayOnboarding(); }}><Sparkles size={18} /> {lang === 'bn' ? 'অনবোর্ডিং দেখুন' : 'View onboarding'}</button>
-              </>
-            )}
-            {sheet === 'about' && (
-              <div style={{ textAlign: 'center', paddingBottom: 6 }}>
-                <Logo size={96} />
-                <p style={{ fontSize: 13.5, color: 'var(--text2)', lineHeight: 1.65, margin: '12px 0' }}>
-                  {t('tagline')}<br />{t('demoNote')}
-
-                </p>
-                <span className="chip chip-grey">v1.0.0</span>
-                {/* CC BY-SA 4.0 attribution for train photography (Wikimedia Commons) */}
-                <p style={{ fontSize: 10.5, color: 'var(--text3)', lineHeight: 1.6, margin: '14px 0 0' }}>
-                  Train photos: Wasiul Bahar, Rafsanahmed, Tufan Mazhar Khan — Wikimedia Commons, CC BY-SA 4.0
-                </p>
-              </div>
-            )}
-            <button className="btn-ghost" style={{ width: '100%', marginTop: 16 }} onClick={() => setSheet(null)}>{t('cancel')}</button>
-          </div>
-        </div>
+        <Dialog open onClose={() => setSheet(null)} maxWidth="sm" fullWidth>
+          <DialogContent sx={{ p: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 1 }}>
+            <Box sx={{ width: 58, height: 58, borderRadius: '50%', bgcolor: 'error.light', color: 'error.main', display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 1 }}><IconTrash2 size={26} /></Box>
+            <Typography variant="h6" sx={{ fontWeight: 800, mb: 0.5 }}>{t('confirmClear')}</Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, mb: 2 }}>{t('confirmClearSub')}</Typography>
+            <Box sx={{ display: 'flex', gap: 0.5, width: '100%' }}>
+              <Button variant="outlined" size="large" fullWidth onClick={() => setSheet(null)} sx={{ borderRadius: 2, minHeight: 48 }}>{t('cancel')}</Button>
+              <Button variant="contained" size="large" fullWidth onClick={() => { onLogout(); setSheet(null); }} sx={{ borderRadius: 2, minHeight: 48 }}>{t('clear')}</Button>
+            </Box>
+          </DialogContent>
+        </Dialog>
       )}
     </div>
   );
@@ -1160,7 +1113,7 @@ export function SignInScreen({ lang, t, nav }: { lang: Lang; t: T; nav: Nav }) {
 
       <div style={{ display: 'flex', justifyContent: 'center', marginTop: 16 }}>
         <button className="btn-ghost" onClick={() => nav.go('home')}>
-          <User size={16} /> Continue as guest
+          <IconUser size={16} /> Continue as guest
         </button>
       </div>
     </div>

@@ -1,12 +1,9 @@
 import React from 'react';
-import { TrainFront, Bookmark, Clock, AlertTriangle, WifiOff, SearchX, ChevronRight, MapPin } from 'lucide-react';
+import { IconBookmark, IconAlertTriangle, IconWifiOff, IconSearchX, IconChevronRight, IconMapPin, IconClock, IconTrain } from './icons';
 import type { Train, TrainStatus, Lang, StrKey } from './data';
 import { STATIONS, stationById, bnNum } from './data';
 
-/* ---------- Brand logo (official RailBondhu mark: train + location pin + bilingual wordmark) ----------
-   Single source of truth for the brand mark, used across the entire project.
-   The asset carries both English and Bangla wordmarks baked in, so it renders
-   identically in light/dark mode and for both languages — no adjacent text needed. */
+/* ---------- Brand logo (official RailBondhu mark: train + location pin + bilingual wordmark) ---------- */
 export function Logo({ size = 44 }: { size?: number }) {
   return (
     <img
@@ -77,12 +74,12 @@ export function TrainMarkerSVG() {
 export function StatusChip({ status, delayMin, t, lang }: { status: TrainStatus; delayMin?: number; t: (k: StrKey) => string; lang: Lang }) {
   if (status === 'ontime') return <span className="chip chip-green">● {t('onTime')}</span>;
   if (status === 'early') return <span className="chip chip-blue">● {t('early')}</span>;
-  if (status === 'delayed') return <span className="chip chip-amber"><Clock size={11} /> {t('delayed')} {delayMin ? `+${bnNum(delayMin, lang)} ${lang === 'bn' ? 'মিনিট' : 'min'}` : ''}</span>;
+  if (status === 'delayed') return <span className="chip chip-amber"><IconClock size={11} color="#c26a00" /> {t('delayed')} {delayMin ? `+${bnNum(delayMin, lang)} ${lang === 'bn' ? 'মিনিট' : 'min'}` : ''}</span>;
   return <span className="chip chip-grey">● {t('statusUnknown')}</span>;
 }
 
 export function DemoTag({ t }: { t: (k: StrKey) => string }) {
-  return <span className="demo-tag"><AlertTriangle size={11} /> {t('demoData')}</span>;
+  return <span className="demo-tag"><IconAlertTriangle size={11} color="#b26a00" /> {t('demoData')}</span>;
 }
 
 /* ---------- Train card (shared: Home / Search / Saved / Station) ---------- */
@@ -95,7 +92,7 @@ export function TrainCard({ train, lang, t, saved, onToggleSave, onOpen, showSav
     <div className="train-card fade-up" role="button" tabIndex={0} onClick={() => onOpen(train)}
       onKeyDown={e => { if (e.key === 'Enter') onOpen(train); }} aria-label={name}>
       <div style={{ display: 'flex', gap: 12 }}>
-        <div className="train-thumb"><TrainFront size={34} color="#00d2b8" /></div>
+        <div className="train-thumb"><IconTrain size={34} color="#00d2b8" /></div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -108,7 +105,7 @@ export function TrainCard({ train, lang, t, saved, onToggleSave, onOpen, showSav
             {showSave && onToggleSave && (
               <button className={`saved-btn ${saved ? 'on' : ''}`} aria-label={t('addSaved')} aria-pressed={!!saved}
                 onClick={e => { e.stopPropagation(); onToggleSave(train); }}>
-                <Bookmark size={18} fill={saved ? 'currentColor' : 'none'} />
+                <IconBookmark size={18} color={saved ? 'var(--pink)' : 'var(--text3)'} />
               </button>
             )}
           </div>
@@ -136,7 +133,7 @@ export function EmptyState({ icon, title, sub, action }: { icon: React.ReactNode
 }
 export function ErrorState({ t, onRetry, offline }: { t: (k: StrKey) => string; onRetry: () => void; offline?: boolean }) {
   return (
-    <EmptyState icon={offline ? <WifiOff size={32} /> : <AlertTriangle size={32} />}
+    <EmptyState icon={offline ? <IconWifiOff size={32} color="var(--text3)" /> : <IconAlertTriangle size={32} color="var(--amber)" />}
       title={offline ? t('offline') : t('serviceUnavailable')} sub={offline ? t('offlineSub') : t('noResultsSub')}
       action={<button className="btn-primary" style={{ width: 'auto', padding: '12px 26px' }} onClick={onRetry}>{t('retry')}</button>} />
   );
@@ -158,7 +155,7 @@ export function SkeletonCards({ n = 3 }: { n?: number }) {
   );
 }
 export function NoResults({ t }: { t: (k: StrKey) => string }) {
-  return <EmptyState icon={<SearchX size={32} />} title={t('noResults')} sub={t('noResultsSub')} />;
+  return <EmptyState icon={<IconSearchX size={32} color="var(--text3)" />} title={t('noResults')} sub={t('noResultsSub')} />;
 }
 
 /* ---------- Station selector ---------- */
@@ -169,13 +166,13 @@ export function StationSelect({ label, value, onChange, lang, excludeId }: {
     <label style={{ flex: 1, minWidth: 0, display: 'block' }}>
       <span className="field-label">{label}</span>
       <span className="select-wrap">
-        <MapPin size={17} color="#00bfa6" />
+        <IconMapPin size={17} color="#00bfa6" />
         <select value={value} onChange={e => onChange(e.target.value)} aria-label={label}>
           {STATIONS.filter(s => s.id !== excludeId).map(s => (
             <option key={s.id} value={s.id}>{lang === 'bn' ? s.bn : s.en}</option>
           ))}
         </select>
-        <ChevronRight size={16} style={{ transform: 'rotate(90deg)' }} />
+        <IconChevronRight size={16} color="var(--text3)" style={{ transform: 'rotate(90deg)' }} />
       </span>
     </label>
   );

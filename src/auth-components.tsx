@@ -1,6 +1,6 @@
 /* ---------- Shared Auth Components ---------- */
 import React from 'react';
-import { Eye, EyeOff, AlertCircle, Mail, Lock, Phone, User as UserIcon } from 'lucide-react';
+import { IconAlertCircle, IconEyeOff, IconEye, IconUser, IconMail, IconLock } from './icons';
 import type { Lang } from './data';
 import type { T } from './screens';
 
@@ -18,10 +18,10 @@ export function GoogleMark({ size = 20 }: { size?: number }) {
 
 /* ---------- Text field ---------- */
 export function AuthField({
-  label, value, onChange, type = 'text', placeholder, icon, error, disabled, prefix,
+  label, value, onChange, type = 'text', placeholder, icon, error, disabled, prefix, autoComplete,
 }: {
   label: string; value: string; onChange: (v: string) => void; type?: string;
-  placeholder?: string; icon?: React.ReactNode; error?: string; disabled?: boolean; prefix?: React.ReactNode;
+  placeholder?: string; icon?: React.ReactNode; error?: string; disabled?: boolean; prefix?: React.ReactNode; autoComplete?: string;
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -35,6 +35,7 @@ export function AuthField({
           onChange={e => onChange(e.target.value)}
           placeholder={placeholder}
           disabled={disabled}
+          autoComplete={autoComplete}
           style={{
             flex: 1, minWidth: 0,
             padding: prefix ? (icon ? '10px 12px 10px 96px' : '10px 12px 10px 68px') : icon ? '10px 12px 10px 40px' : '10px 12px',
@@ -44,30 +45,31 @@ export function AuthField({
           }}
         />
       </div>
-      {error && <div style={{ fontSize: 11.5, color: 'var(--red)', marginTop: 2 }}><AlertCircle size={12} style={{ marginRight: 4 }} />{error}</div>}
+      {error && <div style={{ fontSize: 11.5, color: 'var(--red)', marginTop: 2 }}><IconAlertCircle size={12} color="var(--red)" style={{ marginRight: 4 }} />{error}</div>}
     </div>
   );
 }
 
 /* ---------- Password field with show/hide ---------- */
 export function AuthPasswordField({
-  label, value, onChange, placeholder, error, disabled, strength,
+  label, value, onChange, placeholder, error, disabled, strength, autoComplete,
 }: {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string;
-  error?: string; disabled?: boolean; strength?: { score: number; label: string };
+  error?: string; disabled?: boolean; strength?: { score: number; label: string }; autoComplete?: string;
 }) {
   const [visible, setVisible] = React.useState(false);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
       <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--text3)' }}>{label}</label>
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-        <Lock size={16} style={{ position: 'absolute', left: 12, color: 'var(--text3)' }} />
+        <IconLock size={16} color="var(--teal)" style={{ position: 'absolute', left: 12 }} />
         <input
           type={visible ? 'text' : 'password'}
           value={value}
           onChange={e => onChange(e.target.value)}
           placeholder={placeholder}
           disabled={disabled}
+          autoComplete={autoComplete}
           style={{
             flex: 1, minWidth: 0, padding: '10px 40px 10px 40px',
             border: error ? '1px solid var(--red)' : '1px solid var(--border)',
@@ -83,10 +85,10 @@ export function AuthPasswordField({
           }}
           aria-label={visible ? 'Hide password' : 'Show password'}
         >
-          {visible ? <EyeOff size={16} /> : <Eye size={16} />}
+          {visible ? <IconEyeOff size={16} color="var(--teal)" /> : <IconEye size={16} color="var(--teal)" />}
         </button>
       </div>
-      {error && <div style={{ fontSize: 11.5, color: 'var(--red)', marginTop: 2 }}><AlertCircle size={12} style={{ marginRight: 4 }} />{error}</div>}
+      {error && <div style={{ fontSize: 11.5, color: 'var(--red)', marginTop: 2 }}><IconAlertCircle size={12} color="var(--red)" style={{ marginRight: 4 }} />{error}</div>}
       {strength && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}>
           <div style={{ flex: 1, height: 6, background: 'var(--surface2)', borderRadius: 3, overflow: 'hidden' }}>
@@ -162,7 +164,7 @@ export function GoogleButton({ onClick, disabled, t, lang }: { onClick: () => vo
 export function ValidationMessage({ message, type = 'error' }: { message: string; type?: 'error' | 'success' }) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12.5, color: type === 'error' ? 'var(--red)' : 'var(--green)', marginTop: 6 }}>
-      {type === 'error' ? <AlertCircle size={14} /> : <Mail size={14} />}
+      {type === 'error' ? <IconAlertCircle size={14} color="currentColor" /> : <IconMail size={14} color="currentColor" />}
       <span>{message}</span>
     </div>
   );
